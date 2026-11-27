@@ -73,22 +73,29 @@ const isCurrent = (target: string) => target !== home && path.startsWith(target)
     top: 0;
     z-index: 100;
     isolation: isolate;
-    padding-top: 12px;
+    padding-top: 14px;
+    pointer-events: none;
     /* L'en-tête reste en place pendant les transitions de page */
     view-transition-name: site-header;
   }
 
   .hdr__bar {
+    pointer-events: auto;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
+    max-width: min(1140px, 100%);
+    margin-inline: auto;
     height: var(--header-h);
-    padding: 0 4px;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    background: var(--hdr-bg, rgb(6 7 9 / 0.94));
-    backdrop-filter: blur(10px);
+    padding: 0 10px 0 18px;
+    border: 1px solid rgb(125 185 255 / 0.22);
+    border-radius: 999px;
+    background: rgb(4 16 36 / 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+      0 20px 44px -18px rgb(0 0 0 / 0.82),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
     transition:
       background-color 320ms var(--ease),
       border-color 320ms var(--ease),
@@ -116,10 +123,10 @@ const isCurrent = (target: string) => target !== home && path.startsWith(target)
     position: relative;
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
-    padding: 0 14px;
-    border-radius: var(--radius-sm);
-    font-size: 0.9375rem;
+    min-height: 38px;
+    padding: 0 13px;
+    border-radius: 999px;
+    font-size: 0.9rem;
     font-weight: 500;
     color: var(--ink-2);
     transition:
@@ -146,17 +153,18 @@ const isCurrent = (target: string) => target !== home && path.startsWith(target)
   .hdr__cta {
     display: none;
     white-space: nowrap;
+    border-radius: 999px;
   }
 
   .hdr__explore {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    min-height: 44px;
-    padding: 0 8px 0 16px;
+    min-height: 40px;
+    padding: 0 8px 0 14px;
     border: 1px solid var(--line-strong);
-    border-radius: var(--radius-sm);
-    font-size: 0.9375rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
     font-weight: 500;
     color: var(--ink);
     transition:

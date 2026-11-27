@@ -1,10 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductScreen from '../components/ProductScreen.astro';
-import ProductTour from '../components/ProductTour.astro';
-import KeyFacts from '../components/KeyFacts.astro';
 import ConstellationScene from '../components/ConstellationScene.astro';
-import UnifiedStackMatrix from '../components/UnifiedStackMatrix.astro';
 import KeyDeviceShowcase from '../components/KeyDeviceShowcase.astro';
 import HumanScene from '../components/HumanScene.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -16,30 +13,33 @@ import { href } from '../i18n/routes';
 
 const demo = `${href('contact')}?sujet=demo`;
 
-const roles = [
-  {
-    title: 'Direction des systèmes d’information',
-    text: 'Un registre unique des identités, des droits et des dépendances applicatives, découplé d’un fournisseur unique et déployable selon vos contraintes d’hébergement.',
-  },
-  {
-    title: 'Sécurité et gouvernance Zero Trust',
-    text: 'Connexions par passkeys résistantes au phishing, blocage natif des attributions incompatibles (SoD), validation hors bande via LUXIA Key et journal en ajout seul.',
-  },
-  {
-    title: 'Exploitation système, DevSecOps et agents IA',
-    text: 'Automatisation de l’enrôlement et des révocations, gouvernance explicite des outils exposés aux agents ALMA et contrôle humain sur chaque action sensible.',
-  },
-  {
-    title: 'Audit, conformité et responsables métier',
-    text: 'Revues d’accès lisibles en quelques secondes et piste forensique reliant identité, politique appliquée, décision d’approbation et horodatage.',
-  },
+const standards = [
+  'WebAuthn / FIDO2',
+  'OpenID Connect',
+  'SAML 2.0',
+  'SCIM 2.0',
+  'Zero Trust',
+  'PostgreSQL RLS',
+  'Journal en ajout seul',
+  'ISO 27001',
 ] as const;
 
-const trustMarks = [
-  { label: 'CSP stricte sans script en ligne', note: 'Zéro cookie publicitaire, zéro traceur tiers, zéro stockage navigateur' },
-  { label: 'Authentification résistante au phishing', note: 'Passkeys WebAuthn / FIDO2 et compagnon applicatif LUXIA Key' },
-  { label: 'Journal en ajout seul', note: 'L’application ne peut ni altérer ni effacer l’historique d’audit' },
-  { label: 'Répartition explicite des responsabilités', note: 'Déploiement managé, sur site client ou périmètre souverain isolé' },
+const whyPillars = [
+  {
+    icon: 'key-round',
+    title: 'Sans mot de passe natif',
+    text: 'Passkeys matérielles et compagnon LUXIA Key pour éliminer le phishing dès la première connexion.',
+  },
+  {
+    icon: 'shield-check',
+    title: 'Agents IA sous contrôle humain',
+    text: 'Chaque agent reçoit une identité dédiée, des outils bornés et une approbation explicite sur les actions critiques.',
+  },
+  {
+    icon: 'clipboard-check',
+    title: 'Preuves vérifiables sur pièces',
+    text: 'Décisions, politiques et journaux en ajout seul reliés en continu, prêts pour l’audit et la conformité.',
+  },
 ] as const;
 
 const advisoryPillars = [
@@ -65,331 +65,326 @@ const advisoryPillars = [
   },
 ] as const;
 
-const worldChapters = [
-  { world: 'command', href: '#hero-title', label: '01 Commande' },
-  { world: 'architecture', href: '#stack-title', label: '02 Architecture' },
-  { world: 'key-studio', href: '#key-showcase-title', label: '03 LUXIA Key' },
-  { world: 'workbench', href: '#visite-title', label: '04 Opérations' },
-  { world: 'vault', href: '#confiance-title', label: '05 Confiance' },
-  { world: 'advisory', href: '#services-title', label: '06 Conseil' },
-] as const;
+const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé'] as const;
 ---
 
 <BaseLayout
   title="Plateforme unifiée de sécurité, identité et IA"
-  description="Plateforme unifiée LUXIA en six niveaux : identités souveraines, LUXIA Key, gouvernance IA et cabinet d’ingénierie cybersécurité, cloud et DevSecOps."
+  description="Plateforme unifiée LUXIA en six produits : Identity, Policy, Trust Graph, Sovereign Runtime, Trust Ledger et AI Security, avec LUXIA Key et conseil d’architecture."
   world="command"
 >
-  <nav class="world-rail" aria-label="Chapitres visuels de la page">
-    {
-      worldChapters.map((c, i) => (
-        <a href={c.href} data-world-link={c.world} aria-current={i === 0 ? 'true' : undefined}>
-          <span class="world-rail__label">{c.label}</span>
-          <span class="world-rail__dot" aria-hidden="true"></span>
-        </a>
-      ))
-    }
-  </nav>
-
-  <!-- Monde 01 : Centre de commande identitaire -->
+  <!-- 1. Hero plein écran sur l'océan WebGL 2 -->
   <section class="hero" data-world-section="command" aria-labelledby="hero-title">
-    <div class="hero__stage">
-      <ConstellationScene variant="identity" />
-      <div class="wrap hero__text">
+    <ConstellationScene variant="identity" />
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="hero__pill">
+          <span class="hero__pill-dot" aria-hidden="true"></span>
+          <span>Plateforme unifiée LUXIA · Six couches souveraines</span>
+        </span>
         <h1 class="t-display hero__title" id="hero-title">
-          Sécurité critique, identités souveraines et systèmes d’IA sous contrôle.
+          Identités souveraines, accès gouvernés et IA sous contrôle.
         </h1>
         <p class="t-lead hero__lead">
-          Luxia-IT conçoit la plateforme unifiée LUXIA en six niveaux, de LUXIA Identity et LUXIA Key jusqu’à la gouvernance
-          des agents IA. Notre cabinet d’architecture et d’ingénierie accompagne également les organisations en cybersécurité,
-          infrastructure cloud et intelligence artificielle.
+          Une seule colonne vertébrale de confiance — de la preuve d’identité jusqu’aux agents IA — complétée par notre
+          cabinet d’architecture cybersécurité, cloud et DevSecOps.
         </p>
         <div class="actions hero__actions">
-          <a class="btn btn--primary" href={demo}>
-            <span>Demander un échange</span>
-            <Icon name="arrow-right" size={18} />
+          <a class="btn btn--primary btn--pill" href={demo} data-open-drawer>
+            <span>Demander une démo</span>
+            <Icon name="arrow-right" size={17} />
           </a>
-          <a class="btn btn--secondary" href="#stack">Explorer les six niveaux</a>
-          <a class="link" href={href('services')}>
-            <span>Découvrir le cabinet de conseil</span>
-            <Icon name="chevron-right" size={16} />
-          </a>
+          <a class="btn btn--secondary btn--pill" href="#stack">Explorer les 6 produits</a>
         </div>
-      </div>
-    </div>
-
-    <div class="wrap">
-      <ProductScreen
-        screen="overview"
-        hero
-        class="hero__screen"
-        caption="Console d’administration LUXIA Identity : synthèse des risques actifs, habilitations en vigueur et contrôle d’audit."
-      />
-    </div>
-  </section>
-
-  <div data-world-section="command">
-    <KeyFacts />
-  </div>
-
-  <!-- Monde 02 : Blueprint Architectural en 6 Niveaux -->
-  <section class="world" data-world-section="architecture" id="stack" aria-labelledby="stack-title">
-    <div class="wrap world__stage">
-      <div class="world__threshold">
-        <span class="world__code">Monde 02 · Architecture</span>
-        <span>Plateforme unifiée en six niveaux</span>
-      </div>
-      <SectionHead
-        id="stack-title"
-        title="La plateforme unifiée LUXIA en six niveaux d’architecture"
-        lead="De la preuve d’identité individuelle jusqu’aux agents autonomes gouvernés : chaque brique couvre une couche opérationnelle précise sans boîte noire."
-      />
-      <UnifiedStackMatrix compact />
-      <div class="section__footer">
-        <a class="btn btn--secondary" href={href('platforms')}>
-          <span>Consulter les spécifications complètes des 6 niveaux</span>
-          <Icon name="arrow-right" size={16} />
+        <a class="link hero__sublink" href={href('services')}>
+          <span>Découvrir le cabinet de conseil et d’ingénierie</span>
+          <Icon name="chevron-right" size={15} />
         </a>
       </div>
+
+      <div class="hero__visual">
+        <ProductScreen
+          screen="overview"
+          hero
+          class="hero__screen"
+          caption="Console d’administration LUXIA Identity : risques actifs, habilitations et piste d’audit."
+        />
+      </div>
+    </div>
+
+    <div class="marquee" aria-label="Standards et protocoles supportés">
+      <div class="marquee__track">
+        {standards.concat(standards).map((item) => <span class="marquee__item">{item}</span>)}
+      </div>
     </div>
   </section>
 
-  <!-- Monde 03 : Studio Matériel Clair Apple (LUXIA Key) -->
+  <!-- 2. Manifeste progressif sur l'océan + Scène humaine -->
+  <section class="world manifesto-band" data-world-section="architecture" aria-label="Vision d’architecture">
+    <div class="wrap world__stage">
+      <p class="manifesto__text">
+        <span>Luxia-IT unifie l’identité humaine, les règles d’accès,</span>{' '}
+        <span class="manifesto__soft">
+          la résilience terrain et la gouvernance des agents IA dans une architecture vérifiable sur pièces.
+        </span>
+      </p>
+
+      <div class="manifesto__human">
+        <HumanScene
+          src="/images/phase-ai-governance-human.jpg"
+          alt="Une responsable sécurité et un ingénieur IA examinent ensemble un point de contrôle humain avant d’autoriser une action critique."
+          phaseTitle="L’humain reste décisionnaire sur chaque action critique"
+          caption="De la connexion sans mot de passe jusqu’à la validation d’un plan d’agent ALMA, aucune exécution sensible ne contourne le contrôle habilité."
+          layout="split"
+          focal="top"
+          ctaHref={href('platforms')}
+          ctaLabel="Voir les spécifications complètes"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Grille Bento unifiée des 6 produits LUXIA -->
+  <section class="world" data-world-section="workbench" id="stack" aria-labelledby="stack-title">
+    <div class="wrap world__stage">
+      <SectionHead
+        id="stack-title"
+        title="Plateforme unifiée LUXIA : six briques complémentaires"
+        lead="Chaque produit couvre une couche opérationnelle précise — des personnes réelles jusqu’à la supervision des agents IA."
+      />
+
+      <div class="bento">
+        <!-- Tuile maîtresse (colonne 1, 2 rangées) -->
+        <article class="bento__card bento__card--tall">
+          <div class="bento__head">
+            <Icon name="users" size={20} stroke={1.7} />
+            <h3 class="t-h3">LUXIA Identity</h3>
+          </div>
+          <p class="bento__desc">
+            Des identités souveraines pour des personnes réelles, partenaires, postes et agents IA. Le registre canonique
+            reste sous votre contrôle, quel que soit votre annuaire.
+          </p>
+          <ul class="bento__tags">
+            <li>Employés &amp; Admins</li>
+            <li>Partenaires</li>
+            <li>Agents IA</li>
+            <li>Passkeys FIDO2</li>
+          </ul>
+          <div class="bento__foot">
+            <a class="link" href={href('identity')}>
+              <span>Découvrir LUXIA Identity</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+        </article>
+
+        <!-- Colonne 2 haut -->
+        <article class="bento__card">
+          <div class="bento__head">
+            <Icon name="lock" size={20} stroke={1.7} />
+            <h3 class="t-h4">LUXIA Policy</h3>
+          </div>
+          <p class="bento__desc">
+            Le bon accès, au bon moment, pour la bonne raison : autorisation contextuelle, moindre privilège et
+            séparation des tâches sur ERP, RH, Finance et APIs.
+          </p>
+        </article>
+
+        <!-- Colonne 3 haut -->
+        <article class="bento__card">
+          <div class="bento__head">
+            <Icon name="building" size={20} stroke={1.7} />
+            <h3 class="t-h4">LUXIA Trust Graph</h3>
+          </div>
+          <p class="bento__desc">
+            Un écosystème de confiance sans frontières reliant filiales, fournisseurs et organisations partenaires avec
+            délégation vérifiée.
+          </p>
+        </article>
+
+        <!-- Colonne 2 bas -->
+        <article class="bento__card">
+          <div class="bento__head">
+            <Icon name="boxes" size={20} stroke={1.7} />
+            <h3 class="t-h4">LUXIA Sovereign Runtime &amp; Edge</h3>
+          </div>
+          <p class="bento__desc">
+            Continuité hors ligne et reprise d’activité du siège jusqu’aux sites distants, datacenters locaux et cloud
+            hybride.
+          </p>
+          <div class="bento__foot">
+            <a class="link" href={href('runtime')}>
+              <span>Architecture d’exécution</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+        </article>
+
+        <!-- Colonne 3 bas -->
+        <article class="bento__card">
+          <div class="bento__head">
+            <Icon name="clipboard-check" size={20} stroke={1.7} />
+            <h3 class="t-h4">LUXIA Trust Ledger</h3>
+          </div>
+          <p class="bento__desc">
+            Journaux d’audit complets en ajout seul, preuves infalsifiables, traçabilité forensique et conformité
+            continue.
+          </p>
+          <div class="bento__foot">
+            <a class="link" href={href('trust')}>
+              <span>Dossier de confiance</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+        </article>
+
+        <!-- Bandeau Bento AI Security (ALMA) -->
+        <article class="bento__card bento__card--wide">
+          <div class="bento__wide-copy">
+            <div class="bento__head">
+              <Icon name="shield-check" size={20} stroke={1.7} />
+              <h3 class="t-h3">LUXIA AI Security · ALMA</h3>
+            </div>
+            <p class="bento__desc">
+              Des agents IA dotés d’identités propres, d’outils gouvernés et d’une boucle d’approbation humaine avant
+              toute action critique.
+            </p>
+            <a class="link" href={href('alma')}>
+              <span>Découvrir ALMA</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+          <div class="alma-flow" aria-label="Chaîne de validation d’une action agent IA">
+            {almaSteps.map((step) => <span class="alma-flow__step">{step}</span>)}
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LUXIA Key : Expérience matérielle réaliste -->
   <section class="world" data-world-section="key-studio" id="luxia-key" aria-labelledby="key-showcase-title">
     <div class="wrap world__stage">
-      <div class="world__threshold">
-        <span class="world__code">Monde 03 · Identité matérielle</span>
-        <span>Studio LUXIA Key · Connexion et approbation sur le terrain</span>
-      </div>
       <SectionHead
         id="key-showcase-title"
-        title="LUXIA Key : compagnon d’entreprise et expérience utilisateur"
-        lead="LUXIA Key accompagne la première brique de LUXIA Identity sur le terrain : authentification sans mot de passe par passkey et validation géolocalisée des connexions sensibles."
+        title="LUXIA Key : authentification matérielle sans mot de passe"
+        lead="Passkeys FIDO2 et validation géolocalisée des accès sensibles directement depuis le terminal de l’utilisateur."
       />
       <KeyDeviceShowcase />
     </div>
   </section>
 
-  <!-- Monde 04 : Atelier d'Exploitation Quotidienne -->
-  <section class="world" data-world-section="workbench" id="visite" aria-labelledby="visite-title">
+  <!-- 5. Pourquoi LUXIA-IT (3 piliers) + Hub interactif par onglets -->
+  <section class="world" data-world-section="advisory" id="hub" aria-labelledby="why-title">
     <div class="wrap world__stage">
-      <div class="world__threshold">
-        <span class="world__code">Monde 04 · Exploitation</span>
-        <span>Cycle de vie des accès, situations métier et responsabilités</span>
-      </div>
       <SectionHead
-        id="visite-title"
-        title="Tout le cycle de vie d’un accès, dans une seule console"
-        lead="Parcourez les vues opérationnelles de LUXIA Identity : pilotage des habilitations, revues d’accès, séparation des tâches, connexion sans mot de passe et journal d’audit."
+        id="why-title"
+        title="Une ingénierie conçue pour durer et être auditée"
+        lead="Trois principes structurels, complétés par notre cabinet d’architecture et nos cas d’usage vérifiables."
       />
-      <ProductTour />
 
-      <div class="world__band" id="cas">
-        <div class="head-bar">
-          <SectionHead
-            id="cas-title"
-            title="Cinq situations opérationnelles maîtrisées dès le socle"
-            lead="Arrivées, départs, accès tiers, incompatibilités métier et contrôle a posteriori : chaque règle repose sur des faits vérifiables."
-          />
-          <a class="more" href={href('solutions')}>
-            <span>Toutes les situations</span>
-            <Icon name="arrow-right" size={16} />
-          </a>
+      <div class="why-grid">
+        {
+          whyPillars.map((p) => (
+            <article class="why-card">
+              <span class="why-card__icon" aria-hidden="true">
+                <Icon name={p.icon} size={20} stroke={1.7} />
+              </span>
+              <h3 class="t-h4">{p.title}</h3>
+              <p>{p.text}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="hub">
+        <div class="hub__tabs" role="tablist" aria-label="Explorer l’offre et les ressources">
+          <button
+            type="button"
+            role="tab"
+            id="tab-conseil"
+            class="hub__tab"
+            aria-selected="true"
+            aria-controls="panel-conseil"
+            data-hub-tab="conseil"
+          >
+            Cabinet de conseil
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-cas"
+            class="hub__tab"
+            aria-selected="false"
+            aria-controls="panel-cas"
+            tabindex="-1"
+            data-hub-tab="cas"
+          >
+            Cas d’usage
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-guides"
+            class="hub__tab"
+            aria-selected="false"
+            aria-controls="panel-guides"
+            tabindex="-1"
+            data-hub-tab="guides"
+          >
+            Guides techniques
+          </button>
         </div>
 
-        <ol class="cases-matrix">
-          {
-            useCases.map((c, i) => (
-              <li class="cases-matrix__item">
-                <span class="cases-matrix__num">{String(i + 1).padStart(2, '0')}</span>
-                <div class="cases-matrix__body">
-                  <h3 class="t-h4">{c.title}</h3>
-                  <p class="cases-matrix__sit">{c.situation}</p>
-                  <p class="cases-matrix__ans">{c.answer[0]}</p>
-                </div>
-                <div class="cases-matrix__link">
-                  <a class="link" href={`${href('solutions')}#${c.id}`}>
-                    <span>Détails</span>
-                    <Icon name="chevron-right" size={15} />
+        <div id="panel-conseil" role="tabpanel" aria-labelledby="tab-conseil" data-hub-panel="conseil" class="hub__panel">
+          <div class="hub__grid hub__grid--2">
+            {
+              advisoryPillars.map((s) => (
+                <article class="hub-card">
+                  <h3 class="t-h4">{s.title}</h3>
+                  <p>{s.text}</p>
+                  <a class="link" href={`${href('services')}${s.anchor}`}>
+                    <span>Détails du pôle</span>
+                    <Icon name="arrow-right" size={14} />
                   </a>
-                </div>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-
-      <div class="world__band" id="roles">
-        <SectionHead
-          id="roles-title"
-          title="Un seul système de vérité pour quatre métiers"
-          lead="Cliquez sur votre rôle pour voir immédiatement ce que la plateforme vous apporte."
-        />
-        <ul class="flip-grid flip-grid--2">
-          {
-            roles.map((r, i) => (
-              <li class="flip-card" data-flip-card data-flipped="false">
-                <div class="flip-card__inner">
-                  <div class="flip-card__face flip-card__face--front">
-                    <span class="role-card__num">0{i + 1}</span>
-                    <h3 class="t-h4">{r.title}</h3>
-                    <button type="button" class="flip-card__hint" data-flip-trigger aria-expanded="false">
-                      <span>Voir ce que cela change pour ce métier</span>
-                      <Icon name="arrow-right" size={14} stroke={1.8} />
-                    </button>
-                  </div>
-                  <div class="flip-card__face flip-card__face--back">
-                    <h3 class="t-h4">{r.title}</h3>
-                    <p class="role-card__text">{r.text}</p>
-                    <button type="button" class="flip-card__hint flip-card__hint--back" aria-label={`Retourner ${r.title}`}>
-                      <span>Revenir</span>
-                    </button>
-                  </div>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Monde 05 : Coffre Cryptographique & Audit -->
-  <section class="world" data-world-section="vault" id="confiance" aria-labelledby="confiance-title">
-    <div class="wrap world__stage">
-      <div class="world__threshold">
-        <span class="world__code">Monde 05 · Preuves et contrôle</span>
-        <span>Durcissement matériel, isolation et vérifications publiées</span>
-      </div>
-
-      <div class="trust-human">
-        <HumanScene
-          src="/images/phase-vault-audit.jpg"
-          alt="Un ingénieur systèmes insère une clé de sécurité matérielle sur un poste d’administration dans une salle serveurs sécurisée."
-          chapter="Contrôle physique et logique"
-          phaseTitle="Ce que la plateforme promet doit pouvoir être vérifié sur pièces"
-          caption="Isolation par ligne PostgreSQL, sauvegardes chiffrées hors du fournisseur principal avec restauration chronométrée et politique stricte sans traceur."
-          layout="split"
-          focal="top"
-        />
-      </div>
-
-      <div class="trust-layout">
-        <div class="trust-layout__intro">
-          <h2 class="t-h2" id="confiance-title">Sécurité conçue pour l’inspection technique</h2>
-          <p class="t-lead">
-            Luxia-IT applique en production les standards d’isolation qu’elle préconise à ses clients : durcissement applicatif strict,
-            télémétrie zéro traceur et transparence totale sur l’état réel de chaque composant.
-          </p>
-          <div class="trust-layout__cta">
-            <a class="btn btn--light" href={href('trust')}>
-              <span>Consulter le dossier de confiance</span>
-              <Icon name="arrow-right" size={16} />
-            </a>
+                </article>
+              ))
+            }
           </div>
         </div>
 
-        <ul class="trust-specs">
-          {
-            trustMarks.map((m) => (
-              <li>
-                <h3>{m.label}</h3>
-                <p>{m.note}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Monde 06 : Cabinet de Conseil & Ingénierie -->
-  <section class="world" data-world-section="advisory" id="services" aria-labelledby="services-title">
-    <div class="wrap world__stage">
-      <div class="world__threshold">
-        <span class="world__code">Monde 06 · Conseil et architecture</span>
-        <span>Accompagnement terrain de la conception jusqu’à la mise en production</span>
-      </div>
-
-      <div class="advisory-human">
-        <HumanScene
-          src="/images/phase-advisory-studio.jpg"
-          alt="Deux architectes principaux analysent ensemble des schémas techniques et des dossiers d’architecture dans un bureau vitré."
-          chapter="Ingénierie et conseil"
-          phaseTitle="Des architectes qui conçoivent, rédigent et déploient à vos côtés"
-          caption="Chaque mission s’appuie sur un cadrage chiffré, une architecture vérifiée en revue par les pairs et un passage en production documenté."
-          layout="wide"
-          focal="top"
-          ctaHref={href('services')}
-          ctaLabel="Explorer tous les services"
-        />
-      </div>
-
-      <div class="head-bar">
-        <SectionHead
-          id="services-title"
-          title="Cabinet de conseil et d’ingénierie technologique"
-          lead="Cliquez sur un pôle pour afficher nos livrables concrets et accéder à l’offre."
-        />
-      </div>
-
-      <ul class="flip-grid flip-grid--2">
-        {
-          advisoryPillars.map((s) => (
-            <li class="flip-card" data-flip-card data-flipped="false">
-              <div class="flip-card__inner">
-                <div class="flip-card__face flip-card__face--front">
-                  <h3 class="t-h4">{s.title}</h3>
-                  <button type="button" class="flip-card__hint" data-flip-trigger aria-expanded="false">
-                    <span>Retourner pour voir l’intervention</span>
-                    <Icon name="arrow-right" size={14} stroke={1.8} />
-                  </button>
-                </div>
-                <div class="flip-card__face flip-card__face--back">
-                  <h3 class="t-h4">{s.title}</h3>
-                  <p class="role-card__text">{s.text}</p>
-                  <div class="advisory-card__foot">
-                    <a class="link" href={`${href('services')}${s.anchor}`}>
-                      <span>Détails du pôle</span>
-                      <Icon name="arrow-right" size={14} stroke={1.8} />
-                    </a>
-                    <button type="button" class="flip-card__hint flip-card__hint--back" aria-label={`Retourner ${s.title}`}>
-                      <span>Revenir</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-
-      <div class="world__band" id="ressources">
-        <div class="head-bar">
-          <SectionHead
-            id="ressources-title"
-            title="Notes techniques et guides de mise en œuvre"
-            lead="Guides pragmatiques rédigés à partir de déploiements et de revues d’architecture réels."
-          />
-          <a class="more" href={href('resources')}>
-            <span>Tous les guides</span>
-            <Icon name="arrow-right" size={16} />
-          </a>
+        <div id="panel-cas" role="tabpanel" aria-labelledby="tab-cas" data-hub-panel="cas" hidden class="hub__panel">
+          <div class="hub__grid hub__grid--2">
+            {
+              useCases.slice(0, 4).map((c) => (
+                <article class="hub-card">
+                  <h3 class="t-h4">{c.title}</h3>
+                  <p>{c.situation}</p>
+                  <a class="link" href={`${href('solutions')}#${c.id}`}>
+                    <span>Voir la réponse technique</span>
+                    <Icon name="arrow-right" size={14} />
+                  </a>
+                </article>
+              ))
+            }
+          </div>
         </div>
 
-        <ul class="guides-list ruled">
-          {
-            guides.slice(0, 3).map((g) => (
-              <li class="guides-list__item">
-                <p class="guides-list__meta">{readingMinutes(g)} min de lecture</p>
-                <h3 class="t-h4">
-                  <a href={guideHref(g.slug)}>{g.title}</a>
-                </h3>
-                <p>{g.description}</p>
-              </li>
-            ))
-          }
-        </ul>
+        <div id="panel-guides" role="tabpanel" aria-labelledby="tab-guides" data-hub-panel="guides" hidden class="hub__panel">
+          <div class="hub__grid hub__grid--3">
+            {
+              guides.slice(0, 3).map((g) => (
+                <article class="hub-card">
+                  <p class="hub-card__meta">{readingMinutes(g)} min de lecture</p>
+                  <h3 class="t-h4">
+                    <a href={guideHref(g.slug)}>{g.title}</a>
+                  </h3>
+                  <p>{g.description}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -408,274 +403,345 @@ const worldChapters = [
 <style>
   .hero {
     position: relative;
-    padding-block: calc(var(--header-h) + clamp(32px, 4.8vw, 68px)) clamp(40px, 6vw, 72px);
-    background-color: var(--paper);
-    color: var(--ink);
-  }
-
-  .hero__stage {
-    position: relative;
+    padding-block: calc(var(--header-h) + clamp(32px, 5vw, 64px)) clamp(28px, 4vw, 48px);
     overflow: hidden;
   }
 
-  .hero__text {
+  .hero__grid {
     position: relative;
     z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 48px);
+    align-items: center;
+  }
+
+  .hero__copy {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 22px;
-    padding-bottom: clamp(32px, 5vw, 56px);
+    gap: 18px;
+  }
+
+  .hero__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid rgb(125 185 255 / 0.24);
+    border-radius: 999px;
+    background: rgb(6 22 48 / 0.68);
+    backdrop-filter: blur(10px);
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+
+  .hero__pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--electric);
   }
 
   .hero__title {
-    max-width: 18ch;
+    max-width: 15ch;
   }
 
   .hero__lead {
-    max-width: 58ch;
+    max-width: 52ch;
   }
 
   .hero__actions {
-    margin-top: 6px;
-    align-items: center;
-    gap: 12px 18px;
-  }
-
-  .world__band {
-    margin-top: clamp(48px, 7vw, 88px);
-    padding-top: clamp(36px, 5vw, 64px);
-    border-top: 1px solid var(--line);
-  }
-
-  .trust-human,
-  .advisory-human {
-    margin-bottom: clamp(32px, 4.5vw, 56px);
-    padding-bottom: clamp(24px, 3.5vw, 42px);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .section__footer {
-    margin-top: 28px;
     display: flex;
-    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
   }
 
-  .head-bar {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: clamp(24px, 3.5vw, 40px);
+  .btn--pill {
+    border-radius: 999px;
   }
 
-  .head-bar :global(.shead) {
-    margin-bottom: 0;
-  }
-
-  .cases-matrix,
-  .roles-list,
-  .advisory-list,
-  .guides-list,
-  .trust-specs {
-    border-top: 1px solid var(--line);
-  }
-
-  .cases-matrix__item {
-    display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr);
-    gap: 14px 20px;
-    padding-block: 22px;
-    border-bottom: 1px solid var(--line);
-    align-items: baseline;
-  }
-
-  .cases-matrix__num {
-    font-family: var(--mono);
-    font-size: var(--fs-meta);
-    color: var(--ink-3);
-  }
-
-  .cases-matrix__body {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .cases-matrix__sit {
-    font-size: var(--fs-small);
+  .hero__sublink {
+    font-size: 0.9rem;
     color: var(--ink-2);
   }
 
-  .cases-matrix__ans {
-    font-size: var(--fs-small);
+  /* Ruban continu des protocoles */
+  .marquee {
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(32px, 5vw, 56px);
+    padding-block: 14px;
+    border-top: 1px solid rgb(125 185 255 / 0.14);
+    border-bottom: 1px solid rgb(125 185 255 / 0.14);
+    background: rgb(4 16 36 / 0.45);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+  }
+
+  .marquee__track {
+    display: flex;
+    gap: clamp(28px, 4vw, 56px);
+    width: max-content;
+    animation: marquee-scroll 34s linear infinite;
+  }
+
+  .marquee__item {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  @keyframes marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Manifeste directement posé sur l'océan */
+  .manifesto-band {
+    padding-block: clamp(56px, 8vw, 108px);
+  }
+
+  .manifesto__text {
+    max-width: 34ch;
+    margin-inline: auto;
+    margin-bottom: clamp(40px, 6vw, 72px);
+    text-align: center;
+    font-family: var(--display);
+    font-size: clamp(1.55rem, 3.1vw, 2.55rem);
+    font-weight: 500;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
     color: var(--ink);
   }
 
-  .cases-matrix__link {
-    grid-column: 2;
+  .manifesto__soft {
+    color: var(--ink-2);
   }
 
-  .roles-list,
-  .advisory-list,
-  .guides-list,
-  .trust-specs {
+  /* Grille Bento unifiée des 6 produits LUXIA */
+  .bento {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 0 var(--gap);
+    gap: 18px;
   }
 
-  .roles-list__item,
-  .advisory-list__item,
-  .guides-list__item,
-  .trust-specs li {
+  .bento__card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(22px, 2.8vw, 30px);
+    border: 1px solid rgb(125 185 255 / 0.2);
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgb(6 26 56 / 0.62) 0%, rgb(3 14 32 / 0.74) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: border-color 260ms var(--ease), transform 260ms var(--ease), box-shadow 260ms var(--ease);
+  }
+
+  .bento__card:hover {
+    border-color: rgb(125 185 255 / 0.45);
+    transform: translateY(-3px);
+    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.78);
+  }
+
+  .bento__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--link);
+  }
+
+  .bento__head h3 {
+    color: var(--ink);
+  }
+
+  .bento__desc {
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .bento__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .bento__tags li {
+    padding: 5px 11px;
+    border: 1px solid rgb(125 185 255 / 0.22);
+    border-radius: 999px;
+    background: rgb(125 185 255 / 0.08);
+    font-size: 0.78rem;
+    color: var(--ink-2);
+  }
+
+  .bento__foot {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .bento__card--wide {
+    gap: 20px;
+  }
+
+  .bento__wide-copy {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding-block: clamp(20px, 2.6vw, 28px);
-    border-bottom: 1px solid var(--line);
   }
 
-  .guides-list__meta {
+  .alma-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .alma-flow__step {
+    padding: 7px 14px;
+    border: 1px solid rgb(45 212 191 / 0.35);
+    border-radius: 999px;
+    background: rgb(20 184 166 / 0.12);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: #99f6e4;
+  }
+
+  /* 3 Piliers + Sélecteur par onglets */
+  .why-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-bottom: clamp(32px, 5vw, 52px);
+  }
+
+  .why-card,
+  .hub-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: clamp(20px, 2.5vw, 26px);
+    border: 1px solid rgb(125 185 255 / 0.18);
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgb(6 26 56 / 0.56) 0%, rgb(3 14 32 / 0.68) 100%);
+    backdrop-filter: blur(12px);
+  }
+
+  .why-card__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgb(59 130 246 / 0.16);
+    color: var(--link);
+  }
+
+  .why-card p,
+  .hub-card p {
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .hub {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hub__tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 5px;
+    border: 1px solid rgb(125 185 255 / 0.22);
+    border-radius: 999px;
+    background: rgb(4 16 36 / 0.72);
+    backdrop-filter: blur(10px);
+  }
+
+  .hub__tab {
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: background-color 220ms var(--ease), color 220ms var(--ease);
+  }
+
+  .hub__tab[aria-selected='true'] {
+    background-color: var(--blue);
+    color: var(--white);
+  }
+
+  .hub__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .hub-card__meta {
     font-family: var(--mono);
     font-size: var(--fs-meta);
     color: var(--ink-3);
   }
 
-  .roles-list__item p:last-child,
-  .advisory-list__item p:last-child,
-  .guides-list__item p:last-child,
-  .trust-specs p {
-    font-size: var(--fs-small);
-    line-height: 1.55;
-    color: var(--ink-2);
-  }
-
-  .advisory-list__link,
-  .guides-list__item a {
-    color: var(--ink);
-    text-decoration: none;
-  }
-
-  .advisory-list__link:hover,
-  .guides-list__item a:hover {
-    color: var(--link);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .role-card__num {
-    font-family: var(--mono);
-    font-size: var(--fs-meta);
-    color: var(--link);
-    font-weight: 600;
-  }
-
-  .role-card__text {
-    font-size: var(--fs-small);
-    line-height: 1.55;
-    color: var(--ink-2);
-  }
-
-  .advisory-card__foot {
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .advisory-card__foot .flip-card__hint {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .trust-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px var(--gap);
-  }
-
-  .trust-layout__intro {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .trust-layout__cta {
-    margin-top: 6px;
-  }
-
-  .trust-specs h3 {
-    font-family: var(--display);
-    font-size: var(--fs-h4);
-    font-weight: 600;
-    color: var(--ink);
-  }
-
   @media (min-width: 720px) {
-    .head-bar {
-      flex-direction: row;
-      align-items: flex-end;
-      justify-content: space-between;
-    }
-
-    .roles-list,
-    .advisory-list,
-    .trust-specs {
+    .hub__grid--2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .guides-list {
+    .why-grid,
+    .hub__grid--3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
-  @media (min-width: 1024px) {
-    .cases-matrix__item {
-      grid-template-columns: 3.5rem minmax(0, 1fr) auto;
-      align-items: start;
+  @media (min-width: 960px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     }
 
-    .cases-matrix__link {
-      grid-column: auto;
+    .bento {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .role-card__num {
-    font-family: var(--mono);
-    font-size: var(--fs-meta);
-    color: var(--link);
-    font-weight: 600;
+    .bento__card--tall {
+      grid-row: span 2;
+    }
+
+    .bento__card--wide {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
   }
 
-  .role-card__text {
-    font-size: var(--fs-small);
-    line-height: 1.55;
-    color: var(--ink-2);
-  }
-
-  .advisory-card__foot {
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .advisory-card__foot .flip-card__hint {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .trust-layout {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      align-items: start;
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      animation: none;
+    }
+    .bento__card,
+    .hub__tab {
+      transition: none;
     }
   }
 </style>
+
+<script>
+  import { initHomeHub } from '../scripts/home-hub';
+  initHomeHub();
+</script>
