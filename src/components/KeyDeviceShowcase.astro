@@ -9,7 +9,7 @@ interface Props {
 
 const { showLink = true } = Astro.props;
 const { headline, subheadline, enterprise, consumer } = keyShowcase;
-const { screenLogin, screenApproval, benefits } = consumer;
+const { benefits } = consumer;
 ---
 
 <div class="kds">
@@ -55,7 +55,7 @@ const { screenLogin, screenApproval, benefits } = consumer;
     {
       showLink && (
         <div class="kds__actions">
-          <a class="btn btn--primary" href={href('key')}>
+          <a class="btn btn--primary btn--pill" href={href('key')}>
             <span>Architecture LUXIA Key</span>
             <Icon name="arrow-right" size={16} stroke={1.8} />
           </a>
@@ -68,127 +68,29 @@ const { screenLogin, screenApproval, benefits } = consumer;
     }
   </div>
 
-  <figure class="kds__stage" aria-label="Prise en main réelle et écrans principaux de LUXIA Key">
+  <figure class="kds__stage">
+    <div class="kds__iphones">
+      <img
+        src="/images/luxia-key-iphones-pro.jpg"
+        alt="Deux iPhone 16 Pro en titane naturel présentant l’application LUXIA Key : connexion sans mot de passe par QR code à gauche et approbation géolocalisée d’une connexion sensible à droite."
+        width="1408"
+        height="768"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
     <div class="kds__hardware-photo">
       <img
         src="/images/phase-key-human-studio.jpg"
-        alt="Mains tenant un smartphone affichant la validation cryptographique LUXIA Key à côté d’un lecteur de poste en aluminium brossé dans un studio lumineux."
+        alt="Mains tenant un smartphone affichant la validation cryptographique LUXIA Key à côté d’un lecteur de poste en aluminium brossé."
         width="1200"
         height="900"
         loading="lazy"
         decoding="async"
       />
     </div>
-    <div class="kds__devices">
-      <!-- Écran 1 : Connexion unifiée & Confidentialité par défaut -->
-      <div class="phone" aria-hidden="true">
-        <div class="phone__notch">
-          <span>9:41</span>
-          <span class="phone__pill"></span>
-          <span class="phone__sig">5G</span>
-        </div>
-
-        <div class="phone__screen phone__screen--login">
-          <div class="phone__brand">
-            <Icon name="key-round" size={18} stroke={1.8} />
-            <span>{screenLogin.brand}</span>
-          </div>
-          <p class="phone__prompt">{screenLogin.prompt}</p>
-
-          <div class="phone__visual">
-            <div class="phone__qr-box">
-              <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
-                <rect x="4" y="4" width="14" height="14" stroke="currentColor" stroke-width="2" />
-                <rect x="9" y="9" width="4" height="4" fill="currentColor" />
-                <rect x="28" y="4" width="14" height="14" stroke="currentColor" stroke-width="2" />
-                <rect x="33" y="9" width="4" height="4" fill="currentColor" />
-                <rect x="4" y="28" width="14" height="14" stroke="currentColor" stroke-width="2" />
-                <rect x="9" y="33" width="4" height="4" fill="currentColor" />
-                <rect x="24" y="24" width="5" height="5" fill="currentColor" />
-                <rect x="33" y="24" width="9" height="4" fill="currentColor" />
-                <rect x="24" y="33" width="4" height="9" fill="currentColor" />
-                <rect x="33" y="33" width="9" height="9" stroke="currentColor" stroke-width="2" />
-              </svg>
-              <span>WebAuthn · Passkey</span>
-            </div>
-          </div>
-
-          <div class="phone__buttons">
-            <span class="phone__btn phone__btn--primary">{screenLogin.primaryAction}</span>
-            <span class="phone__btn phone__btn--secondary">{screenLogin.secondaryAction}</span>
-          </div>
-
-          <p class="phone__divider">{screenLogin.providersLabel}</p>
-          <div class="phone__providers">
-            {screenLogin.providers.map((prov) => <span class="phone__prov">{prov}</span>)}
-          </div>
-
-          <div class="phone__privacy">
-            <Icon name="lock" size={13} stroke={1.8} />
-            <span>{screenLogin.privacyNote}</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Écran 2 : Validation des connexions sensibles -->
-      <div class="phone" aria-hidden="true">
-        <div class="phone__notch">
-          <span>9:41</span>
-          <span class="phone__pill"></span>
-          <span class="phone__sig">TLS 1.3</span>
-        </div>
-
-        <div class="phone__screen phone__screen--approve">
-          <div class="phone__service">
-            <span class="phone__svc-badge">IG</span>
-            <div>
-              <p class="phone__svc-name">{screenApproval.service}</p>
-              <p class="phone__svc-alert">{screenApproval.alert}</p>
-            </div>
-          </div>
-
-          <div class="phone__map">
-            <svg viewBox="0 0 220 96" width="100%" height="96" aria-hidden="true">
-              <line x1="18" y1="68" x2="202" y2="28" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 4" />
-              <circle cx="110" cy="48" r="18" fill="#2563eb" fill-opacity="0.18" stroke="#7cb3ff" stroke-opacity="0.5" stroke-width="1" />
-              <circle cx="110" cy="48" r="5" fill="#7cb3ff" />
-            </svg>
-            <span class="phone__coords">44.4268° N · 26.1025° E</span>
-          </div>
-
-          <dl class="phone__facts">
-            <div>
-              <dt>Localisation</dt>
-              <dd>{screenApproval.location}</dd>
-            </div>
-            <div>
-              <dt>Appareil</dt>
-              <dd>{screenApproval.device}</dd>
-            </div>
-            <div>
-              <dt>Détection</dt>
-              <dd>{screenApproval.timestamp}</dd>
-            </div>
-          </dl>
-
-          <div class="phone__decisions">
-            <span class="phone__btn phone__btn--approve">
-              <Icon name="check" size={14} stroke={2.4} />
-              <span>{screenApproval.approve}</span>
-            </span>
-            <span class="phone__btn phone__btn--deny">
-              <Icon name="x" size={14} stroke={2.4} />
-              <span>{screenApproval.deny}</span>
-            </span>
-          </div>
-
-          <p class="phone__inspect">{screenApproval.inspect}</p>
-        </div>
-      </div>
-    </div>
-
     <figcaption class="kds__caption">
-      Aperçu des flux LUXIA Key : authentification sans mot de passe par passkey ou QR code, puis approbation géolocalisée des accès sensibles avant ouverture de session.
+      Rendu matériel sur iPhone Pro : authentification sans mot de passe par passkey FIDO2 et validation hors bande des accès sensibles.
     </figcaption>
   </figure>
 </div>
@@ -197,9 +99,8 @@ const { screenLogin, screenApproval, benefits } = consumer;
   .kds {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px var(--gap);
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
+    gap: 32px;
+    align-items: center;
   }
 
   .kds__narrative {
@@ -216,38 +117,42 @@ const { screenLogin, screenApproval, benefits } = consumer;
 
   .kds__title {
     font-family: var(--display);
-    font-size: var(--fs-h3);
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
     font-weight: 600;
-    line-height: 1.18;
+    line-height: 1.2;
     color: var(--ink);
   }
 
   .kds__sub {
-    font-family: var(--mono);
-    font-size: var(--fs-small);
-    color: var(--link);
+    font-size: var(--fs-body);
+    line-height: 1.55;
+    color: var(--ink-2);
   }
 
   .kds__bridge,
   .kds__consumer {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
   .kds__bridge-head {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: var(--ink);
+    color: var(--link);
   }
 
   .kds__bridge-head h4,
   .kds__consumer-title {
     font-family: var(--display);
-    font-size: var(--fs-h4);
+    font-size: 1.05rem;
     font-weight: 600;
     color: var(--ink);
   }
@@ -261,47 +166,42 @@ const { screenLogin, screenApproval, benefits } = consumer;
   .kds__points {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    margin-top: 4px;
+    gap: 8px;
   }
 
   .kds__points li {
-    display: grid;
-    grid-template-columns: 16px minmax(0, 1fr);
-    align-items: start;
+    display: flex;
+    align-items: flex-start;
     gap: 8px;
     font-size: var(--fs-small);
-    color: var(--ink-2);
+    color: var(--ink);
   }
 
-  .kds__points :global(svg) {
+  .kds__points li :global(svg) {
+    flex: none;
     margin-top: 4px;
     color: var(--link);
   }
 
   .kds__benefits {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 4px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 
   .kds__benefits li {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding-left: 12px;
-    border-left: 1px solid var(--line-strong);
+    gap: 4px;
+    font-size: var(--fs-small);
   }
 
   .kds__benefits strong {
-    font-size: var(--fs-small);
-    font-weight: 600;
     color: var(--ink);
+    font-weight: 600;
   }
 
   .kds__benefits span {
-    font-size: var(--fs-small);
     color: var(--ink-2);
   }
 
@@ -309,371 +209,68 @@ const { screenLogin, screenApproval, benefits } = consumer;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 24px;
-    padding-top: 8px;
+    gap: 16px;
+  }
+
+  .btn--pill {
+    border-radius: 999px;
   }
 
   .kds__stage {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
     margin: 0;
   }
 
+  .kds__iphones,
   .kds__hardware-photo {
     overflow: hidden;
-    border-radius: var(--radius);
-    background-color: #e6ebf4;
-    box-shadow: 0 24px 48px -28px rgb(15 23 42 / 0.25);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    background: var(--paper-2);
+    box-shadow: var(--glass-shadow);
   }
 
+  .kds__iphones img,
   .kds__hardware-photo img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 10;
     object-fit: cover;
+    transition: transform 640ms var(--ease);
   }
 
-  .kds__devices {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+  .kds__iphones:hover img {
+    transform: scale(1.02);
   }
 
-  /* Châssis matériel titane brossé réaliste + écran verre OLED bord à bord */
-  .phone {
-    --ink: #f4f7fb;
-    --ink-2: #c6d0df;
-    --ink-3: #8c9bb3;
-    --surface: #111827;
-    --surface-2: #182235;
-    --line: #233046;
-    --line-strong: #374a6b;
-    --link: #7cb3ff;
-    --blue: #2563eb;
-    --blue-tint: rgb(37 99 235 / 0.16);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 11px;
-    border-radius: 38px;
-    background: linear-gradient(145deg, #4b5563 0%, #1f2937 22%, #0f141e 56%, #374151 84%, #1e293b 100%);
-    color: var(--ink);
-    box-shadow:
-      inset 0 0 0 1.5px rgb(255 255 255 / 0.16),
-      inset 0 2px 5px rgb(255 255 255 / 0.2),
-      0 34px 68px -22px rgb(0 0 0 / 0.85),
-      0 0 0 1px rgb(15 23 42 / 0.9);
-    transform: perspective(1100px) rotateX(1.2deg) rotateY(-1.5deg);
-    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .phone:hover {
-    transform: perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(-4px);
-    box-shadow:
-      inset 0 0 0 1.5px rgb(147 197 253 / 0.28),
-      inset 0 2px 6px rgb(255 255 255 / 0.24),
-      0 42px 80px -24px rgb(0 0 0 / 0.92),
-      0 0 28px -8px rgb(59 130 246 / 0.28);
-  }
-
-  /* Boutons latéraux physiques (volume à gauche, alimentation à droite) */
-  .phone::before,
-  .phone::after {
-    content: '';
-    position: absolute;
-    width: 3px;
-    border-radius: 2px;
-    background: linear-gradient(180deg, #64748b, #334155);
-    pointer-events: none;
-  }
-
-  .phone::before {
-    left: -3px;
-    top: 84px;
-    height: 34px;
-    box-shadow: 0 46px 0 #475569;
-  }
-
-  .phone::after {
-    right: -3px;
-    top: 104px;
-    height: 52px;
-  }
-
-  .phone__notch {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 16px 10px;
-    border-radius: 29px 29px 0 0;
-    background-color: #05070b;
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    color: var(--ink-2);
-  }
-
-  .phone__pill {
-    width: 68px;
-    height: 16px;
-    border-radius: 999px;
-    background:
-      radial-gradient(circle at 76% 50%, #2563eb 0%, #0b1630 3.5px, transparent 4.5px),
-      #020305;
-    border: 1px solid rgb(255 255 255 / 0.08);
-    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.9);
-  }
-
-  .phone__sig {
-    color: var(--ink-3);
-  }
-
-  .phone__screen {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 12px;
-    padding: 14px 14px 18px;
-    border: 0;
-    border-radius: 0 0 29px 29px;
-    background:
-      linear-gradient(128deg, rgb(255 255 255 / 0.045) 0%, transparent 36%, transparent 100%),
-      linear-gradient(180deg, #05070b 0%, #070a10 100%);
-    overflow: hidden;
-  }
-
-  .phone__brand {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-family: var(--display);
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .phone__brand :global(svg) {
-    color: var(--link);
-  }
-
-  .phone__prompt {
-    text-align: center;
-    font-size: 0.8125rem;
-    line-height: 1.4;
-    color: var(--ink-2);
-  }
-
-  .phone__visual {
-    display: grid;
-    place-items: center;
-    padding: 14px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background-color: var(--surface);
-  }
-
-  .phone__qr-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    color: var(--link);
-  }
-
-  .phone__qr-box span {
-    font-family: var(--mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.05em;
-    color: var(--ink-3);
-  }
-
-  .phone__buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .phone__btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 9px 12px;
-    border-radius: var(--radius);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    text-align: center;
-  }
-
-  .phone__btn--primary {
-    background-color: var(--blue);
-    color: var(--white);
-  }
-
-  .phone__btn--secondary {
-    border: 1px solid var(--line-strong);
-    background-color: var(--surface);
-    color: var(--ink);
-  }
-
-  .phone__divider {
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--ink-3);
-  }
-
-  .phone__providers {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  .phone__prov {
-    padding: 6px 4px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background-color: var(--surface);
-    text-align: center;
-    font-size: 0.72rem;
-    font-weight: 500;
-    color: var(--ink-2);
-  }
-
-  .phone__privacy {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin-top: auto;
-    padding-top: 6px;
-    font-size: 0.75rem;
-    color: var(--ink-3);
-  }
-
-  .phone__service {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .phone__svc-badge {
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border: 1px solid var(--line-strong);
-    border-radius: 6px;
-    background-color: var(--surface-2);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .phone__svc-name {
-    font-family: var(--display);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .phone__svc-alert {
-    font-size: 0.75rem;
-    color: var(--ink-2);
-  }
-
-  .phone__map {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background-color: var(--surface);
-    color: var(--ink-3);
-  }
-
-  .phone__coords {
-    position: absolute;
-    right: 8px;
-    bottom: 6px;
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    color: var(--ink-2);
-    background: rgb(6 7 9 / 0.85);
-    padding: 2px 5px;
-    border: 1px solid var(--line);
-  }
-
-  .phone__facts {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 10px 0;
-    border-block: 1px solid var(--line);
-  }
-
-  .phone__facts > div {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 0.75rem;
-  }
-
-  .phone__facts dt {
-    color: var(--ink-3);
-  }
-
-  .phone__facts dd {
-    font-family: var(--mono);
-    color: var(--ink);
-    text-align: right;
-  }
-
-  .phone__decisions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .phone__btn--approve {
-    background-color: #166534;
-    color: #ffffff;
-    border: 1px solid #22c55e;
-  }
-
-  .phone__btn--deny {
-    background-color: #280d12;
-    color: #fecaca;
-    border: 1px solid #991b1b;
-  }
-
-  .phone__inspect {
-    margin-top: auto;
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--link);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .kds__hardware-photo img {
+    aspect-ratio: 16 / 9;
   }
 
   .kds__caption {
-    font-size: var(--fs-meta);
-    color: var(--ink-3);
+    font-size: 0.8125rem;
     line-height: 1.5;
+    color: var(--ink-3);
   }
 
   @media (min-width: 640px) {
-    .kds__devices {
+    .kds__benefits {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 1024px) {
     .kds {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      align-items: start;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: 40px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kds__iphones img {
+      transition: none;
     }
   }
 </style>

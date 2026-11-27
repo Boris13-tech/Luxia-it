@@ -5,7 +5,22 @@
  * Compatibilité complète sans JavaScript (CSS pur) et sous prefers-reduced-motion.
  */
 
-/* --- Nuances par monde (charte unifiée sans rupture blanche brutale) --- */
+/* --- Jetons de surfaces immergées et nuances par monde --- */
+:root {
+  --glass-border: rgb(125 185 255 / 0.2);
+  --glass-border-hover: rgb(125 185 255 / 0.46);
+  --glass-bg: linear-gradient(160deg, rgb(6 26 56 / 0.64) 0%, rgb(3 14 32 / 0.78) 100%);
+  --glass-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.82);
+  --tag-border: rgb(125 185 255 / 0.22);
+  --tag-bg: rgb(125 185 255 / 0.08);
+  --alma-border: rgb(45 212 191 / 0.35);
+  --alma-bg: rgb(20 184 166 / 0.14);
+  --alma-ink: #99f6e4;
+  --marquee-border: rgb(125 185 255 / 0.15);
+  --marquee-bg: rgb(4 16 36 / 0.56);
+  --icon-tint: rgb(59 130 246 / 0.16);
+  --tabs-bg: rgb(4 16 36 / 0.84);
+}
 
 [data-world='command'],
 [data-world-section='command'] {

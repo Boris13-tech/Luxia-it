@@ -20,25 +20,22 @@ const standards = [
   'SCIM 2.0',
   'Zero Trust',
   'PostgreSQL RLS',
-  'Journal en ajout seul',
+  'Journal immuable',
   'ISO 27001',
 ] as const;
 
 const whyPillars = [
   {
-    icon: 'key-round',
     title: 'Sans mot de passe natif',
-    text: 'Passkeys matérielles et compagnon LUXIA Key pour éliminer le phishing dès la première connexion.',
+    text: 'Passkeys matérielles sur iPhone et postes de travail avec LUXIA Key pour stopper l’hameçonnage dès la racine.',
   },
   {
-    icon: 'shield-check',
-    title: 'Agents IA sous contrôle humain',
-    text: 'Chaque agent reçoit une identité dédiée, des outils bornés et une approbation explicite sur les actions critiques.',
+    title: 'Agents IA gouvernés par l’humain',
+    text: 'Chaque agent dispose d’une identité propre, d’outils limités et d’une validation humaine sur toute action sensible.',
   },
   {
-    icon: 'clipboard-check',
-    title: 'Preuves vérifiables sur pièces',
-    text: 'Décisions, politiques et journaux en ajout seul reliés en continu, prêts pour l’audit et la conformité.',
+    title: 'Preuves d’audit infalsifiables',
+    text: 'Décisions d’accès, politiques appliquées et journaux en ajout seul liés de bout en bout.',
   },
 ] as const;
 
@@ -69,35 +66,30 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
 ---
 
 <BaseLayout
-  title="Plateforme unifiée de sécurité, identité et IA"
-  description="Plateforme unifiée LUXIA en six produits : Identity, Policy, Trust Graph, Sovereign Runtime, Trust Ledger et AI Security, avec LUXIA Key et conseil d’architecture."
+  title="Identités souveraines, sécurité et IA sous contrôle"
+  description="Six produits complémentaires signés Luxia-IT : Identity, Policy, Trust Graph, Sovereign Runtime, Trust Ledger et AI Security, avec LUXIA Key et conseil d’architecture."
   world="command"
 >
-  <!-- 1. Hero plein écran sur l'océan WebGL 2 -->
+  <!-- 1. Hero plein cadre sur l'océan WebGL 2 -->
   <section class="hero" data-world-section="command" aria-labelledby="hero-title">
     <ConstellationScene variant="identity" />
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <span class="hero__pill">
-          <span class="hero__pill-dot" aria-hidden="true"></span>
-          <span>Plateforme unifiée LUXIA · Six couches souveraines</span>
-        </span>
         <h1 class="t-display hero__title" id="hero-title">
-          Identités souveraines, accès gouvernés et IA sous contrôle.
+          Identités souveraines et IA sous contrôle.
         </h1>
         <p class="t-lead hero__lead">
-          Une seule colonne vertébrale de confiance — de la preuve d’identité jusqu’aux agents IA — complétée par notre
-          cabinet d’architecture cybersécurité, cloud et DevSecOps.
+          Six produits complémentaires pour protéger vos accès, preuves et agents IA.
         </p>
         <div class="actions hero__actions">
           <a class="btn btn--primary btn--pill" href={demo} data-open-drawer>
             <span>Demander une démo</span>
             <Icon name="arrow-right" size={17} />
           </a>
-          <a class="btn btn--secondary btn--pill" href="#stack">Explorer les 6 produits</a>
+          <a class="btn btn--secondary btn--pill" href="#stack">Découvrir les 6 produits</a>
         </div>
         <a class="link hero__sublink" href={href('services')}>
-          <span>Découvrir le cabinet de conseil et d’ingénierie</span>
+          <span>Explorer le cabinet d’architecture et de conseil</span>
           <Icon name="chevron-right" size={15} />
         </a>
       </div>
@@ -119,15 +111,13 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
     </div>
   </section>
 
-  <!-- 2. Manifeste progressif sur l'océan + Scène humaine -->
-  <section class="world manifesto-band" data-world-section="architecture" aria-label="Vision d’architecture">
+  <!-- 2. Manifeste sur l'océan + Scène humaine -->
+  <section class="world manifesto-band" data-world-section="architecture" aria-labelledby="vision-title">
     <div class="wrap world__stage">
-      <p class="manifesto__text">
-        <span>Luxia-IT unifie l’identité humaine, les règles d’accès,</span>{' '}
-        <span class="manifesto__soft">
-          la résilience terrain et la gouvernance des agents IA dans une architecture vérifiable sur pièces.
-        </span>
-      </p>
+      <h2 class="manifesto__text" id="vision-title">
+        Luxia-IT relie l’identité humaine, les règles d’accès, la continuité terrain et la supervision des agents IA
+        dans une architecture vérifiable sur pièces.
+      </h2>
 
       <div class="manifesto__human">
         <HumanScene
@@ -138,34 +128,44 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
           layout="split"
           focal="top"
           ctaHref={href('platforms')}
-          ctaLabel="Voir les spécifications complètes"
+          ctaLabel="Voir l’architecture complète"
         />
       </div>
     </div>
   </section>
 
-  <!-- 3. Grille Bento unifiée des 6 produits LUXIA -->
+  <!-- 3. Grille Bento asymétrique des 6 produits LUXIA avec rendus 3D -->
   <section class="world" data-world-section="workbench" id="stack" aria-labelledby="stack-title">
     <div class="wrap world__stage">
       <SectionHead
         id="stack-title"
-        title="Plateforme unifiée LUXIA : six briques complémentaires"
-        lead="Chaque produit couvre une couche opérationnelle précise — des personnes réelles jusqu’à la supervision des agents IA."
+        title="Six produits conçus comme un seul organisme de sécurité"
+        lead="Des personnes réelles jusqu’aux agents autonomes : chaque brique assure une fonction souveraine précise."
       />
 
       <div class="bento">
         <!-- Tuile maîtresse (colonne 1, 2 rangées) -->
         <article class="bento__card bento__card--tall">
+          <div class="bento__media">
+            <img
+              src="/images/bento-identity-core.jpg"
+              alt="Noyau cryptographique en titane sombre reliant quatre panneaux en verre saphir par fibres lumineuses."
+              width="1408"
+              height="768"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
           <div class="bento__head">
             <Icon name="users" size={20} stroke={1.7} />
             <h3 class="t-h3">LUXIA Identity</h3>
           </div>
           <p class="bento__desc">
-            Des identités souveraines pour des personnes réelles, partenaires, postes et agents IA. Le registre canonique
-            reste sous votre contrôle, quel que soit votre annuaire.
+            Des identités souveraines pour vos collaborateurs, administrateurs, partenaires, postes et agents IA. Le
+            registre canonique reste sous votre autorité, quel que soit votre annuaire externe.
           </p>
           <ul class="bento__tags">
-            <li>Employés &amp; Admins</li>
+            <li>Collaborateurs</li>
             <li>Partenaires</li>
             <li>Agents IA</li>
             <li>Passkeys FIDO2</li>
@@ -238,58 +238,65 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
           </div>
         </article>
 
-        <!-- Bandeau Bento AI Security (ALMA) -->
+        <!-- Bandeau Bento AI Security (ALMA) avec rendu 3D -->
         <article class="bento__card bento__card--wide">
           <div class="bento__wide-copy">
             <div class="bento__head">
               <Icon name="shield-check" size={20} stroke={1.7} />
-              <h3 class="t-h3">LUXIA AI Security · ALMA</h3>
+              <h3 class="t-h3">LUXIA AI Security : ALMA</h3>
             </div>
             <p class="bento__desc">
-              Des agents IA dotés d’identités propres, d’outils gouvernés et d’une boucle d’approbation humaine avant
-              toute action critique.
+              Des agents IA dotés d’identités dédiées, d’outils bornés et d’une boucle d’approbation humaine avant toute
+              exécution critique.
             </p>
+            <div class="alma-flow" aria-label="Chaîne de validation d’une action agent IA">
+              {almaSteps.map((step) => <span class="alma-flow__step">{step}</span>)}
+            </div>
             <a class="link" href={href('alma')}>
               <span>Découvrir ALMA</span>
               <Icon name="arrow-right" size={15} />
             </a>
           </div>
-          <div class="alma-flow" aria-label="Chaîne de validation d’une action agent IA">
-            {almaSteps.map((step) => <span class="alma-flow__step">{step}</span>)}
+          <div class="bento__wide-media">
+            <img
+              src="/images/bento-alma-gate.jpg"
+              alt="Portique optique multicouche en verre fumé et anneau lumineux émeraude symbolisant la validation humaine des agents IA."
+              width="1408"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 4. LUXIA Key : Expérience matérielle réaliste -->
+  <!-- 4. LUXIA Key : Vrais iPhones Pro en titane -->
   <section class="world" data-world-section="key-studio" id="luxia-key" aria-labelledby="key-showcase-title">
     <div class="wrap world__stage">
       <SectionHead
         id="key-showcase-title"
-        title="LUXIA Key : authentification matérielle sans mot de passe"
-        lead="Passkeys FIDO2 et validation géolocalisée des accès sensibles directement depuis le terminal de l’utilisateur."
+        title="LUXIA Key sur iPhone : sans mot de passe, partout"
+        lead="Passkeys FIDO2 et approbation géolocalisée des connexions sensibles en un geste."
       />
       <KeyDeviceShowcase />
     </div>
   </section>
 
-  <!-- 5. Pourquoi LUXIA-IT (3 piliers) + Hub interactif par onglets -->
+  <!-- 5. Engagements + Hub interactif par onglets -->
   <section class="world" data-world-section="advisory" id="hub" aria-labelledby="why-title">
     <div class="wrap world__stage">
       <SectionHead
         id="why-title"
-        title="Une ingénierie conçue pour durer et être auditée"
-        lead="Trois principes structurels, complétés par notre cabinet d’architecture et nos cas d’usage vérifiables."
+        title="Une ingénierie bâtie pour durer et être auditée"
+        lead="Trois garanties d’architecture, complétées par nos missions de conseil et nos retours d’expérience."
       />
 
       <div class="why-grid">
         {
           whyPillars.map((p) => (
             <article class="why-card">
-              <span class="why-card__icon" aria-hidden="true">
-                <Icon name={p.icon} size={20} stroke={1.7} />
-              </span>
               <h3 class="t-h4">{p.title}</h3>
               <p>{p.text}</p>
             </article>
@@ -375,11 +382,11 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
             {
               guides.slice(0, 3).map((g) => (
                 <article class="hub-card">
-                  <p class="hub-card__meta">{readingMinutes(g)} min de lecture</p>
                   <h3 class="t-h4">
                     <a href={guideHref(g.slug)}>{g.title}</a>
                   </h3>
                   <p>{g.description}</p>
+                  <p class="hub-card__meta">Lecture : {readingMinutes(g)} min</p>
                 </article>
               ))
             }
@@ -395,7 +402,7 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
       text="Décrivez votre environnement (identités, réseau, infrastructure ou besoins IA) pour obtenir une étude technique ou une démonstration ciblée."
       href={demo}
       label="Demander un échange technique"
-      secondary={{ href: href('platforms'), label: 'Plateforme unifiée en 6 niveaux' }}
+      secondary={{ href: href('platforms'), label: 'Architecture des 6 produits' }}
     />
   </div>
 </BaseLayout>
@@ -420,35 +427,17 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 18px;
-  }
-
-  .hero__pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border: 1px solid rgb(125 185 255 / 0.24);
-    border-radius: 999px;
-    background: rgb(6 22 48 / 0.68);
-    backdrop-filter: blur(10px);
-    font-size: 0.8125rem;
-    color: var(--ink-2);
-  }
-
-  .hero__pill-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: var(--electric);
+    gap: 20px;
+    min-width: 0;
   }
 
   .hero__title {
-    max-width: 15ch;
+    max-width: 14ch;
+    overflow-wrap: break-word;
   }
 
   .hero__lead {
-    max-width: 52ch;
+    max-width: 46ch;
   }
 
   .hero__actions {
@@ -467,16 +456,33 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
     color: var(--ink-2);
   }
 
+  .hero a:focus-visible,
+  .bento a:focus-visible,
+  .hub a:focus-visible,
+  .hub__tab:focus-visible {
+    outline: 2px solid var(--electric);
+    outline-offset: 3px;
+  }
+
+  .btn--pill:active,
+  .hub__tab:active {
+    transform: translateY(1px);
+  }
+
+  .hub__tab:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
   /* Ruban continu des protocoles */
   .marquee {
     position: relative;
     z-index: 1;
     margin-top: clamp(32px, 5vw, 56px);
-    padding-block: 14px;
-    border-top: 1px solid rgb(125 185 255 / 0.14);
-    border-bottom: 1px solid rgb(125 185 255 / 0.14);
-    background: rgb(4 16 36 / 0.45);
-    backdrop-filter: blur(8px);
+    padding-block: 16px;
+    border-top: 1px solid var(--marquee-border);
+    border-bottom: 1px solid var(--marquee-border);
+    background: var(--marquee-bg);
     overflow: hidden;
   }
 
@@ -487,10 +493,15 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
     animation: marquee-scroll 34s linear infinite;
   }
 
+  .marquee:hover .marquee__track,
+  .marquee:focus-within .marquee__track {
+    animation-play-state: paused;
+  }
+
   .marquee__item {
     font-family: var(--mono);
     font-size: 0.8125rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     color: var(--ink-2);
     white-space: nowrap;
   }
@@ -510,7 +521,7 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
   }
 
   .manifesto__text {
-    max-width: 34ch;
+    max-width: 46ch;
     margin-inline: auto;
     margin-bottom: clamp(40px, 6vw, 72px);
     text-align: center;
@@ -522,40 +533,52 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
     color: var(--ink);
   }
 
-  .manifesto__soft {
-    color: var(--ink-2);
-  }
-
-  /* Grille Bento unifiée des 6 produits LUXIA */
+  /* Grille Bento des 6 produits LUXIA */
   .bento {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    gap: 20px;
   }
 
   .bento__card {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding: clamp(22px, 2.8vw, 30px);
-    border: 1px solid rgb(125 185 255 / 0.2);
+    padding: clamp(20px, 2.8vw, 28px);
+    border: 1px solid var(--glass-border);
     border-radius: 20px;
-    background: linear-gradient(160deg, rgb(6 26 56 / 0.62) 0%, rgb(3 14 32 / 0.74) 100%);
+    background: var(--glass-bg);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     transition: border-color 260ms var(--ease), transform 260ms var(--ease), box-shadow 260ms var(--ease);
   }
 
   .bento__card:hover {
-    border-color: rgb(125 185 255 / 0.45);
+    border-color: var(--glass-border-hover);
     transform: translateY(-3px);
-    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.78);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .bento__media,
+  .bento__wide-media {
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--paper-2);
+  }
+
+  .bento__media img,
+  .bento__wide-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
   }
 
   .bento__head {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     color: var(--link);
   }
 
@@ -573,14 +596,14 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 6px;
+    margin-top: 8px;
   }
 
   .bento__tags li {
-    padding: 5px 11px;
-    border: 1px solid rgb(125 185 255 / 0.22);
+    padding: 4px 12px;
+    border: 1px solid var(--tag-border);
     border-radius: 999px;
-    background: rgb(125 185 255 / 0.08);
+    background: var(--tag-bg);
     font-size: 0.78rem;
     color: var(--ink-2);
   }
@@ -591,13 +614,13 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
   }
 
   .bento__card--wide {
-    gap: 20px;
+    gap: 24px;
   }
 
   .bento__wide-copy {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
 
   .alma-flow {
@@ -608,20 +631,20 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
   }
 
   .alma-flow__step {
-    padding: 7px 14px;
-    border: 1px solid rgb(45 212 191 / 0.35);
+    padding: 8px 16px;
+    border: 1px solid var(--alma-border);
     border-radius: 999px;
-    background: rgb(20 184 166 / 0.12);
+    background: var(--alma-bg);
     font-family: var(--mono);
     font-size: 0.78rem;
-    color: #99f6e4;
+    color: var(--alma-ink);
   }
 
-  /* 3 Piliers + Sélecteur par onglets */
+  /* 3 Garanties asymétriques + Sélecteur par onglets */
   .why-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    gap: 20px;
     margin-bottom: clamp(32px, 5vw, 52px);
   }
 
@@ -629,22 +652,12 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
   .hub-card {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: clamp(20px, 2.5vw, 26px);
-    border: 1px solid rgb(125 185 255 / 0.18);
-    border-radius: 18px;
-    background: linear-gradient(160deg, rgb(6 26 56 / 0.56) 0%, rgb(3 14 32 / 0.68) 100%);
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    background: var(--glass-bg);
     backdrop-filter: blur(12px);
-  }
-
-  .why-card__icon {
-    display: inline-grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: rgb(59 130 246 / 0.16);
-    color: var(--link);
   }
 
   .why-card p,
@@ -663,17 +676,16 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
   .hub__tabs {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
     align-self: flex-start;
-    padding: 5px;
-    border: 1px solid rgb(125 185 255 / 0.22);
+    padding: 4px;
+    border: 1px solid var(--glass-border);
     border-radius: 999px;
-    background: rgb(4 16 36 / 0.72);
-    backdrop-filter: blur(10px);
+    background: var(--tabs-bg);
   }
 
   .hub__tab {
-    padding: 9px 18px;
+    padding: 8px 20px;
     border-radius: 999px;
     font-size: 0.9rem;
     font-weight: 500;
@@ -694,6 +706,7 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
   }
 
   .hub-card__meta {
+    margin-top: auto;
     font-family: var(--mono);
     font-size: var(--fs-meta);
     color: var(--ink-3);
@@ -703,9 +716,11 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
     .hub__grid--2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .why-grid,
     .hub__grid--3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .why-grid {
+      grid-template-columns: 1.25fr 1fr 1fr;
     }
   }
 
@@ -724,9 +739,9 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
 
     .bento__card--wide {
       grid-column: 1 / -1;
-      flex-direction: row;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
       align-items: center;
-      justify-content: space-between;
     }
   }
 

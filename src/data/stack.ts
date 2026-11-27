@@ -61,9 +61,9 @@ export interface KeyShowcaseContent {
 }
 
 export const unifiedCore = {
-  name: 'Plateforme unifiée LUXIA',
+  name: 'Architecture souveraine LUXIA',
   domains: ['Identités', 'Politiques', 'Confiance', 'Infrastructure', 'Preuves', 'IA'] as const,
-  statement: 'Des produits intégrés pour une souveraineté totale : une même colonne vertébrale de l’identité jusqu’aux agents.',
+  statement: 'Six produits intégrés sur une même colonne vertébrale, de l’identité jusqu’aux agents.',
 } as const;
 
 export const stackLayers: readonly StackLayer[] = [
