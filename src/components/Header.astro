@@ -74,13 +74,11 @@ const isCurrent = (target: string) => target !== home && path.startsWith(target)
     z-index: 100;
     isolation: isolate;
     padding-top: 14px;
-    pointer-events: none;
     /* L'en-tête reste en place pendant les transitions de page */
     view-transition-name: site-header;
   }
 
   .hdr__bar {
-    pointer-events: auto;
     display: flex;
     align-items: center;
     gap: 14px;
