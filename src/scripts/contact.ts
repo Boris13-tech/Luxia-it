@@ -9,7 +9,7 @@
 
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
-const ENDPOINT = '/api/contact';
+const ENDPOINT = '/api/contact/';
 
 const LABELS: Record<string, string> = {
   nom: 'Nom et prénom',

@@ -64,13 +64,18 @@ export function initDrawer(): void {
       const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       if (submitBtn) submitBtn.disabled = true;
       try {
-        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
-        const res = await fetch(form.action, {
+        const body = new URLSearchParams();
+        for (const [key, value] of new FormData(form)) {
+          if (typeof value === 'string') body.append(key, value);
+        }
+        const res = await fetch('/api/contact/', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
           body: body.toString(),
+          credentials: 'omit',
         });
-        if (res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
+        if (res.ok && data.ok) {
           form.reset();
           if (okBox) {
             okBox.hidden = false;
