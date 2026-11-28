@@ -1,0 +1,388 @@
+---
+/**
+ * Assistant flottant LUXIA-IT (bas droite).
+ * - Ouverture / fermeture fluide, compatible clavier (Échap) et sans innerHTML (Trusted Types).
+ * - Questions rapides en un clic + saisie libre envoyée à /api/chat/.
+ * - Passerelle directe vers le tiroir « Demander une démo ».
+ */
+import Icon from './Icon.astro';
+import { href } from '../i18n/routes';
+
+const suggestions = [
+  'Quels sont les 6 produits LUXIA ?',
+  'Comment fonctionne LUXIA Key sur iPhone ?',
+  'Comment ALMA encadre les agents IA ?',
+  'Quelles missions propose votre cabinet ?',
+] as const;
+---
+
+<div class="cbot" data-chat-root>
+  <section
+    class="cbot__panel"
+    id="chat-assistant-panel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="chat-assistant-title"
+    data-chat-panel
+    hidden
+  >
+    <header class="cbot__head">
+      <div class="cbot__brand">
+        <span class="cbot__dot" aria-hidden="true"></span>
+        <div>
+          <h2 class="cbot__title" id="chat-assistant-title">Assistance LUXIA-IT</h2>
+          <p class="cbot__sub">Architecture, produits et conseil</p>
+        </div>
+      </div>
+      <button type="button" class="cbot__close" data-chat-close aria-label="Fermer l’assistant">
+        <Icon name="x" size={16} stroke={1.8} />
+      </button>
+    </header>
+
+    <div class="cbot__messages" data-chat-messages aria-live="polite">
+      <div class="cbot__msg cbot__msg--bot">
+        <p>
+          Bonjour. Posez votre question sur les six produits LUXIA, LUXIA Key ou nos missions d’architecture et de
+          cybersécurité.
+        </p>
+      </div>
+    </div>
+
+    <div class="cbot__chips" data-chat-chips aria-label="Questions fréquentes">
+      {
+        suggestions.map((q) => (
+          <button type="button" class="cbot__chip" data-chat-chip={q}>
+            {q}
+          </button>
+        ))
+      }
+    </div>
+
+    <form class="cbot__form" data-chat-form>
+      <label class="visually-hidden" for="chat-assistant-input">Poser une question technique</label>
+      <input
+        id="chat-assistant-input"
+        name="message"
+        type="text"
+        maxlength="600"
+        autocomplete="off"
+        required
+        data-chat-input
+      />
+      <button type="submit" class="cbot__send" data-chat-send aria-label="Envoyer la question">
+        <Icon name="arrow-right" size={16} stroke={2} />
+      </button>
+    </form>
+
+    <footer class="cbot__foot">
+      <button type="button" class="cbot__demo-btn" data-chat-demo>
+        <span>Demander une démo</span>
+        <Icon name="arrow-right" size={13} stroke={1.8} />
+      </button>
+      <a class="cbot__foot-link" href={href('platforms')}>Voir les 6 produits</a>
+    </footer>
+  </section>
+
+  <button
+    type="button"
+    class="cbot__fab"
+    aria-expanded="false"
+    aria-controls="chat-assistant-panel"
+    aria-label="Ouvrir l’assistant LUXIA-IT"
+    data-chat-toggle
+  >
+    <span class="cbot__fab-glyph" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <polygon points="12,3 21,19 3,19" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+        <line x1="12" y1="9" x2="12" y2="15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </span>
+    <span class="cbot__fab-dot" aria-hidden="true"></span>
+  </button>
+</div>
+
+<style>
+  .cbot {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 110;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .cbot__fab {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--glass-border-hover);
+    border-radius: 999px;
+    background: linear-gradient(145deg, #0c2246 0%, #050f24 100%);
+    color: var(--ink);
+    box-shadow: 0 16px 36px -10px rgb(0 0 0 / 0.82);
+    cursor: pointer;
+    transition: transform 220ms var(--ease), border-color 220ms var(--ease);
+  }
+
+  .cbot__fab:hover {
+    transform: translateY(-2px);
+    border-color: var(--electric);
+  }
+
+  .cbot__fab:focus-visible,
+  .cbot__close:focus-visible,
+  .cbot__chip:focus-visible,
+  .cbot__send:focus-visible,
+  .cbot__demo-btn:focus-visible,
+  .cbot__foot-link:focus-visible {
+    outline: 2px solid var(--electric);
+    outline-offset: 2px;
+  }
+
+  .cbot__fab-dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 10px;
+    height: 10px;
+    border: 2px solid #050f24;
+    border-radius: 50%;
+    background-color: #10b981;
+  }
+
+  .cbot__panel {
+    width: min(392px, calc(100vw - 32px));
+    max-height: min(580px, calc(100vh - 104px));
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--glass-border-hover);
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgb(7 22 46 / 0.94) 0%, rgb(4 12 26 / 0.97) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 28px 64px -18px rgb(0 0 0 / 0.88);
+    overflow: hidden;
+  }
+
+  .cbot__panel[hidden] {
+    display: none;
+  }
+
+  .cbot__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .cbot__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cbot__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #10b981;
+  }
+
+  .cbot__title {
+    font-family: var(--display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .cbot__sub {
+    font-size: 0.75rem;
+    color: var(--ink-3);
+  }
+
+  .cbot__close {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.04);
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+
+  .cbot__close:hover {
+    color: var(--ink);
+    border-color: var(--electric);
+  }
+
+  .cbot__messages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    min-height: 160px;
+    max-height: 300px;
+  }
+
+  .cbot__panel :global(.cbot__msg) {
+    max-width: 88%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.845rem;
+    line-height: 1.5;
+  }
+
+  .cbot__panel :global(.cbot__msg--bot) {
+    align-self: flex-start;
+    border: 1px solid var(--glass-border);
+    background: rgb(14 34 68 / 0.65);
+    color: var(--ink);
+  }
+
+  .cbot__panel :global(.cbot__msg--user) {
+    align-self: flex-end;
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .cbot__panel :global(.cbot__links) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .cbot__panel :global(.cbot__link) {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid var(--tag-border);
+    border-radius: 999px;
+    background: var(--tag-bg);
+    font-size: 0.75rem;
+    color: var(--link);
+    text-decoration: none;
+  }
+
+  .cbot__panel :global(.cbot__link:hover) {
+    border-color: var(--electric);
+    color: var(--ink);
+  }
+
+  .cbot__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 16px 12px;
+  }
+
+  .cbot__chips:empty {
+    display: none;
+  }
+
+  .cbot__chip {
+    padding: 6px 12px;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: rgb(125 185 255 / 0.08);
+    font-size: 0.76rem;
+    color: var(--ink-2);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 180ms var(--ease), color 180ms var(--ease);
+  }
+
+  .cbot__chip:hover {
+    border-color: var(--electric);
+    color: var(--ink);
+  }
+
+  .cbot__form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--glass-border);
+    background: rgb(3 10 22 / 0.6);
+  }
+
+  .cbot__form input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: rgb(8 22 46 / 0.75);
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--ink);
+  }
+
+  .cbot__form input:focus-visible {
+    outline: 2px solid var(--electric);
+    outline-offset: 1px;
+  }
+
+  .cbot__send {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: var(--white);
+    cursor: pointer;
+  }
+
+  .cbot__send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .cbot__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 16px 12px;
+    border-top: 1px solid rgb(125 185 255 / 0.1);
+    font-size: 0.76rem;
+  }
+
+  .cbot__demo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--link);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .cbot__demo-btn:hover,
+  .cbot__foot-link:hover {
+    color: var(--ink);
+  }
+
+  .cbot__foot-link {
+    color: var(--ink-3);
+    text-decoration: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cbot__fab,
+    .cbot__chip {
+      transition: none;
+    }
+  }
+</style>

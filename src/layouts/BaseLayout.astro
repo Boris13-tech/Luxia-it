@@ -15,6 +15,7 @@ import '../styles/transitions.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import DemoDrawer from '../components/DemoDrawer.astro';
+import ChatWidget from '../components/ChatWidget.astro';
 import { facts } from '../data/facts';
 import { defaultLocale, localeFromPath, localeMeta } from '../i18n/config';
 import { alternatesOf, href } from '../i18n/routes';
@@ -175,17 +176,20 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     </main>
     <Footer />
     <DemoDrawer />
+    <ChatWidget />
     <script>
       import { initTabs } from '../scripts/tabs';
       import { initWorlds } from '../scripts/worlds';
       import { initFlipCards } from '../scripts/flipcards';
       import { initSpatialField } from '../scripts/spatial-field';
       import { initDrawer } from '../scripts/drawer';
+      import { initChatWidget } from '../scripts/chat';
       initTabs();
       initWorlds();
       initFlipCards();
       initSpatialField();
       initDrawer();
+      initChatWidget();
     </script>
   </body>
 </html>

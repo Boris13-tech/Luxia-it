@@ -12,6 +12,10 @@
     "api/contact.ts": {
       "maxDuration": 10,
       "memory": 256
+    },
+    "api/chat.ts": {
+      "maxDuration": 15,
+      "memory": 256
     }
   },
   "redirects": [
