@@ -14,12 +14,13 @@ const { title, text, href, label, secondary } = Astro.props;
 ---
 
 <section class="cta" aria-labelledby="cta-title">
+  <div class="cta__horizon" aria-hidden="true"></div>
   <div class="wrap cta__inner">
-    <h2 class="t-h2 cta__title" id="cta-title">{title}</h2>
+    <h2 class="t-h1 cta__title" id="cta-title">{title}</h2>
     <div class="cta__side">
       {text && <p class="cta__text">{text}</p>}
-      <div class="actions">
-        <a class="btn btn--primary" href={href}>
+      <div class="actions cta__actions">
+        <a class="btn btn--primary cta__btn" href={href}>
           {label}
           <Icon name="arrow-right" size={18} />
         </a>
@@ -37,37 +38,84 @@ const { title, text, href, label, secondary } = Astro.props;
 </section>
 
 <style>
+  /* Fin de page : on remonte vers la lumière. Un horizon courbe se lève
+     derrière le titre, centré, et porte l'unique action. */
   .cta {
-    padding-block: clamp(64px, 8vw, 112px);
-    background-color: var(--surface);
-    border-top: 1px solid var(--line);
+    position: relative;
+    padding-block: clamp(96px, 13vw, 184px) clamp(88px, 11vw, 152px);
+    overflow: hidden;
+    isolation: isolate;
+    text-align: center;
+  }
+
+  .cta__horizon {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    z-index: -1;
+    width: max(1400px, 140%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border-top: 1px solid rgb(160 200 255 / 0.55);
+    background: radial-gradient(circle at 50% 0%, rgb(37 99 235 / 0.34), rgb(37 99 235 / 0.06) 32%, transparent 52%);
+    box-shadow: 0 -40px 120px -40px rgb(59 130 246 / 0.5);
+    transform: translateX(-50%);
+    pointer-events: none;
   }
 
   .cta__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px var(--gap);
-    align-items: end;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
   }
 
   .cta__title {
-    max-width: 20ch;
+    max-width: 18ch;
   }
 
   .cta__side {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    align-items: center;
+    gap: 32px;
   }
 
   .cta__text {
-    max-width: 34rem;
+    max-width: 36rem;
+    font-size: var(--fs-lead);
+    line-height: 1.55;
     color: var(--ink-2);
   }
 
-  @media (min-width: 1024px) {
-    .cta__inner {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  .cta__actions {
+    justify-content: center;
+  }
+
+  .cta__btn {
+    min-height: 52px;
+    padding-inline: 28px;
+    border-radius: 999px;
+  }
+
+  /* L'horizon se lève pendant que la section entre dans l'écran */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .cta__horizon {
+        animation-name: horizon-rise;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        /* Fin de document : la section ne dépasse jamais « cover 50% » */
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+
+  @keyframes horizon-rise {
+    from {
+      transform: translate(-50%, 140px);
+      opacity: 0.2;
     }
   }
 </style>

@@ -63,6 +63,10 @@ const advisoryPillars = [
 ] as const;
 
 const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé'] as const;
+
+// Découpé en mots : home-immersion.ts les allume un à un au défilement.
+const manifesto =
+  'Luxia-IT relie l’identité humaine, les règles d’accès, la continuité terrain et la supervision des agents IA dans une architecture vérifiable sur pièces.';
 ---
 
 <BaseLayout
@@ -94,7 +98,7 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
         </a>
       </div>
 
-      <div class="hero__visual">
+      <div class="hero__visual" data-tilt>
         <ProductScreen
           screen="overview"
           hero
@@ -114,9 +118,8 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
   <!-- 2. Manifeste sur l'océan + Scène humaine -->
   <section class="world manifesto-band" data-world-section="architecture" aria-labelledby="vision-title">
     <div class="wrap world__stage">
-      <h2 class="manifesto__text" id="vision-title">
-        Luxia-IT relie l’identité humaine, les règles d’accès, la continuité terrain et la supervision des agents IA
-        dans une architecture vérifiable sur pièces.
+      <h2 class="manifesto__text" id="vision-title" data-reading>
+        {manifesto.split(' ').map((word) => <span class="manifesto__word">{word} </span>)}
       </h2>
 
       <div class="manifesto__human">
@@ -408,9 +411,15 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
 </BaseLayout>
 
 <style>
+  /* Héros plein cadre : il passe sous l'en-tête flottant et occupe tout l'écran */
   .hero {
     position: relative;
-    padding-block: calc(var(--header-h) + clamp(32px, 5vw, 64px)) clamp(28px, 4vw, 48px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    margin-top: calc((var(--header-h) + 14px) * -1);
+    padding-block: calc(var(--header-h) + 14px + clamp(32px, 6vh, 72px)) 0;
     overflow: hidden;
   }
 
@@ -419,8 +428,22 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
     z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(28px, 4vw, 48px);
+    gap: clamp(36px, 5vw, 64px);
     align-items: center;
+  }
+
+  /* La console s'incline vers le pointeur (--rx/--ry, home-immersion.ts) */
+  .hero__visual {
+    perspective: 1600px;
+  }
+
+  .hero__visual :global(.pshot__window) {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 900ms var(--ease-out);
+    box-shadow:
+      0 0 0 1px rgb(160 200 255 / 0.08),
+      0 50px 100px -40px rgb(0 0 0 / 0.95),
+      0 30px 80px -50px rgb(59 130 246 / 0.55);
   }
 
   .hero__copy {
@@ -432,7 +455,7 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
   }
 
   .hero__title {
-    max-width: 14ch;
+    max-width: 11ch;
     overflow-wrap: break-word;
   }
 
@@ -478,7 +501,7 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
   .marquee {
     position: relative;
     z-index: 1;
-    margin-top: clamp(32px, 5vw, 56px);
+    margin-top: clamp(48px, 8vh, 96px);
     padding-block: 16px;
     border-top: 1px solid var(--marquee-border);
     border-bottom: 1px solid var(--marquee-border);
@@ -520,16 +543,26 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
     padding-block: clamp(56px, 8vw, 108px);
   }
 
+  /* Le moment signature de l'accueil : la phrase s'allume au rythme de la lecture */
   .manifesto__text {
-    max-width: 46ch;
+    max-width: 30ch;
     margin-inline: auto;
-    margin-bottom: clamp(40px, 6vw, 72px);
+    margin-bottom: clamp(56px, 8vw, 104px);
     text-align: center;
     font-family: var(--display);
-    font-size: clamp(1.55rem, 3.1vw, 2.55rem);
-    font-weight: 500;
-    line-height: 1.24;
-    letter-spacing: -0.02em;
+    font-size: clamp(1.875rem, 1rem + 3.4vw, 3.5rem);
+    font-weight: 560;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .manifesto__text[data-reading='on'] .manifesto__word {
+    color: var(--ink-3);
+    transition: color 420ms var(--ease-out);
+  }
+
+  .manifesto__text[data-reading='on'] .manifesto__word.is-lit {
     color: var(--ink);
   }
 
@@ -750,7 +783,8 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
       animation: none;
     }
     .bento__card,
-    .hub__tab {
+    .hub__tab,
+    .hero__visual :global(.pshot__window) {
       transition: none;
     }
   }
@@ -758,5 +792,7 @@ const almaSteps = ['Analyser', 'Planifier', 'Exécuter', 'Approbation', 'Validé
 
 <script>
   import { initHomeHub } from '../scripts/home-hub';
+  import { initHomeImmersion } from '../scripts/home-immersion';
   initHomeHub();
+  initHomeImmersion();
 </script>

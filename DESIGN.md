@@ -27,10 +27,10 @@ colors:
 typography:
   display:
     fontFamily: "Inter Tight, Roboto Variable, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 1.4rem + 4.6vw, 5.25rem)"
+    fontSize: "clamp(2.75rem, 1.1rem + 5.8vw, 6rem)"
     fontWeight: 600
-    lineHeight: 1.02
-    letterSpacing: "-0.035em"
+    lineHeight: 0.98
+    letterSpacing: "-0.04em"
   headline:
     fontFamily: "Inter Tight, Roboto Variable, system-ui, sans-serif"
     fontSize: "clamp(1.875rem, 1.4rem + 1.9vw, 3rem)"
@@ -129,7 +129,8 @@ Luxia-IT's visual language pairs the software-craft restraint of reference dark 
 Each major surface inhabits a calibrated atmospheric world (`command`, `architecture`, `workbench`, `key-studio`, `vault`, `ai-lab`, `advisory`, `editorial`) that subtly shifts deep-slate undertones while maintaining strict WCAG 2.2 AA contrast (`>= 6.17:1` muted ink on surface, `>= 4.70:1` white on primary cobalt). Everything degrades cleanly without JavaScript and honors `prefers-reduced-motion: reduce`.
 
 **Key Characteristics:**
-- Continuous deep-ocean WebGL 2 spatial backdrop (`#060709` to `#0e1523`) with translucent frosted-navy chambers (`backdrop-filter: blur(14px)`).
+- Continuous abyssal WebGL 2 backdrop (`spatial-field.ts`): near-black obsidian water, one cobalt light falling from the surface, crisp caustic filaments, and a soft lamp that follows the pointer. A fixed film grain (`/textures/grain.svg`, `4.5%`) removes banding in the dark gradients.
+- Neutral obsidian glass chambers (`--glass-bg`): colour comes from light, never from tinted glass. Hovered chambers catch a pointer-tracked spotlight (`spotlight.ts`).
 - Evidence-first editorial discipline: zero fake metrics, zero stock clichés, explicit maturity tags on every technical capability.
 - Self-hosted variable typography (`Inter Tight`, `Roboto Variable` with metric-matched fallback, `JetBrains Mono`) delivering zero font-swap layout shift (`CLS = 0`).
 - Strict CSP compatibility: zero inline `style=""` attributes and zero inline executable scripts.
@@ -197,6 +198,10 @@ Depth is achieved through **translucent abyssal glass over the live 3D ocean can
 - **Flat Technical Surfaces:** Forms, data tables, and disclosure panels sit flat at rest (`background: var(--surface)`, `1px solid var(--line)`).
 
 ### Named Rules
+**The Spotlight Rule.** Glass chambers (`.bento__card`, `.why-card`, `.hub-card`, `.flip-card__face`, or any `.spot`) receive `--mx/--my` from one delegated listener in `spotlight.ts`. `::before` lights the interior under the text, `::after` lights only the 1px frame. Fine pointers only; nothing happens on touch or without JavaScript.
+
+**The Text Never Fades Rule.** Scroll choreography moves chambers in depth (`world-chamber`: translate and rotate only). Text is never faded or blurred while it is on screen. The one sanctioned exception is the home manifesto, which goes from `--ink-3` to `--ink` word by word (both AA) as it is read.
+
 **The Pointer-Events Passthrough Rule.** When a fixed header wrapper uses `pointer-events: none` to keep side gutters click-through, every interactive child and `<dialog>` modal (`UniverseNavigator`) must explicitly restore `pointer-events: auto`.
 
 ## Shapes
@@ -212,12 +217,22 @@ Depth is achieved through **translucent abyssal glass over the live 3D ocean can
 - **Shape:** Full pill (`999px`) on hero/navigation/drawer CTAs; crisp `2px` architectural rectangle on interior specification forms.
 - **Primary:** Precision Cobalt (`#2563eb`) background, pure white (`#ffffff`) label, `12px 22px` padding, subtle `translateY(1px)` active press.
 - **Hover / Focus:** Shifts to `#3b82f6` on hover; instant `2px solid #5fa0ff` outline with `3px` offset on `:focus-visible`.
-- **Secondary:** Translucent glass surface (`rgb(6 26 56 / 0.64)`), `1px solid rgb(125 185 255 / 0.2)`, Titanium Ink (`#f4f6fa`).
+- **Primary sheen:** a top-down white sheen (`16%` to `0`) and a cobalt drop shadow with real offset (`0 10px 28px -12px`).
+- **Secondary:** Obsidian glass (`rgb(255 255 255 / 0.04)`, `blur(10px)`), `1px` `--glass-border-hover` frame, Titanium Ink; the frame brightens on hover instead of inverting to white.
 
 ### Bento & World Cards
 - **Corner Style:** `20px` outer chamber radius; `12px` inner media radius (`aspect-ratio: 16 / 9`, `object-fit: cover`).
-- **Background:** `linear-gradient(160deg, rgb(6 26 56 / 0.64) 0%, rgb(3 14 32 / 0.78) 100%)` with `backdrop-filter: blur(14px)`.
-- **Border:** `1px solid rgb(125 185 255 / 0.2)`, brightening to `0.46` alpha on hover.
+- **Background:** `linear-gradient(180deg, rgb(16 21 32 / 0.74), rgb(8 11 18 / 0.86))` with `backdrop-filter: blur(14px)` and a `1px` inner top highlight (`--glass-edge`).
+- **Border:** `1px solid rgb(160 190 240 / 0.13)`, brightening to `0.32` alpha on hover, plus the pointer spotlight.
+
+### Page Openings (`PageHead`)
+- A tall chamber (`62svh`, `44svh` for task pages without photo or scene): a cobalt dawn glow from above, a fine 64px grid masked to the centre, and a horizon hairline that draws itself at the bottom. Photos sit in `12px` framed chambers with a deep shadow.
+
+### Product Console (`ProductScreen`)
+- Rendered as a dark obsidian console (`#111723` panels, `#0b0f17` workspace, `#e8edf5` ink) so it belongs to the scene. On the home page it tilts toward the pointer (`--rx/--ry`, `home-immersion.ts`) and settles flat on scroll.
+
+### Closing Call to Action (`CtaBlock`)
+- Centred `t-h1` title over a rising horizon: a planet-scale arc with a `1px` lit rim and a cobalt dawn, lifted by `animation-timeline: view()` as the section enters. One pill action, one text link.
 
 ### Inputs & Validated Forms
 - **Style:** `48px` minimum touch height, `#0f1218` fill, `1px solid #4e596d` (`>= 3:1` contrast), `2px` radius. Never rely on `placeholder` attributes—pair every control with a visible `<label>` (or `.visually-hidden` label in compact chat bars) and `aria-describedby` hints.
@@ -242,3 +257,5 @@ Depth is achieved through **translucent abyssal glass over the live 3D ocean can
 - **Don't** add `transition: all`, animate layout box properties (`width`, `height`, `top`, `left`), or nest cards inside cards.
 - **Don't** invent metrics, customer logos, certifications, or superlative claims (`leader`, `révolutionnaire`, `inégalé` are blocked by `scripts/lint-content.mjs`).
 - **Don't** use emojis as icons—use the stroke-consistent SVG registry in `src/components/Icon.astro`.
+- **Don't** put a label or eyebrow above a heading (`.kicker`, `chapter`): the heading carries its own weight. Mono labels stay on data (`<dt>`, protocols, evidence codes).
+- **Don't** give a section an opaque band colour: `.section--alt/--blue/--sage/--dark` stay translucent so the abyss reads as one continuous space.

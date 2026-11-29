@@ -7,10 +7,14 @@
 
 /* --- Jetons de surfaces immergées et nuances par monde --- */
 :root {
-  --glass-border: rgb(125 185 255 / 0.2);
-  --glass-border-hover: rgb(125 185 255 / 0.46);
-  --glass-bg: linear-gradient(160deg, rgb(6 26 56 / 0.64) 0%, rgb(3 14 32 / 0.78) 100%);
-  --glass-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.82);
+  /* Verre obsidienne : sombre et neutre, la couleur vient de la lumière, pas du verre */
+  --glass-border: rgb(160 190 240 / 0.13);
+  --glass-border-hover: rgb(160 200 255 / 0.32);
+  --glass-bg: linear-gradient(180deg, rgb(16 21 32 / 0.74) 0%, rgb(8 11 18 / 0.86) 100%);
+  --glass-shadow: 0 28px 56px -28px rgb(0 0 0 / 0.9);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --spot: rgb(120 170 255 / 0.16);
+  --spot-edge: rgb(150 195 255 / 0.55);
   --tag-border: rgb(125 185 255 / 0.22);
   --tag-bg: rgb(125 185 255 / 0.08);
   --alma-border: rgb(45 212 191 / 0.35);
@@ -192,8 +196,9 @@ footer {
 .world {
   position: relative;
   background-color: transparent;
+  /* Lueur d'horizon diffuse : moitié moins dense, plus étroite, sans aplat visible */
   background-image:
-    radial-gradient(ellipse 90% 48% at 50% 0%, var(--world-glow, transparent), transparent 72%);
+    radial-gradient(ellipse 60% 34% at 50% 0%, color-mix(in srgb, var(--world-glow, transparent) 55%, transparent), transparent 75%);
   color: var(--ink);
   padding-block: clamp(88px, 11vw, 152px);
   perspective: 1200px;
@@ -250,7 +255,86 @@ footer {
 .world__stage {
   position: relative;
   transform-style: preserve-3d;
-  will-change: transform, opacity, filter;
+  will-change: transform;
+}
+
+/* Grain photographique fixe : casse les aplats et le banding des dégradés sombres */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url('/textures/grain.svg');
+  background-size: 240px;
+  opacity: 0.045;
+}
+
+/* --- Projecteur : la lumière suit le pointeur sur les chambres de verre ---
+   src/scripts/spotlight.ts fournit --mx / --my ; sans script, rien ne change. */
+.bento__card,
+.why-card,
+.hub-card,
+.flip-card__face,
+.spot {
+  position: relative;
+  isolation: isolate;
+  box-shadow: var(--glass-edge);
+}
+
+/* ::before éclaire l'intérieur, sous le texte ; ::after n'éclaire que le filet de 1px */
+.bento__card::before,
+.why-card::before,
+.hub-card::before,
+.flip-card__face::before,
+.spot::before,
+.bento__card::after,
+.why-card::after,
+.hub-card::after,
+.flip-card__face::after,
+.spot::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms var(--ease);
+}
+
+.bento__card::before,
+.why-card::before,
+.hub-card::before,
+.flip-card__face::before,
+.spot::before {
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 70%);
+}
+
+.bento__card::after,
+.why-card::after,
+.hub-card::after,
+.flip-card__face::after,
+.spot::after {
+  inset: -1px;
+  padding: 1px;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%), var(--spot-edge), transparent 70%);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.bento__card:hover::before,
+.why-card:hover::before,
+.hub-card:hover::before,
+.flip-card__face:hover::before,
+.spot:hover::before,
+.bento__card:hover::after,
+.why-card:hover::after,
+.hub-card:hover::after,
+.flip-card__face:hover::after,
+.spot:hover::after {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -262,26 +346,15 @@ footer {
       transform-origin: center center;
     }
 
+    /* La chambre remonte de la profondeur et se redresse ; le texte reste
+       lisible à chaque instant (ni fondu, ni flou). */
     @keyframes world-chamber {
       0% {
-        opacity: 0.04;
-        filter: blur(4px);
-        transform: perspective(1200px) translate3d(0, 88px, -260px) scale(0.86) rotateX(6deg);
+        transform: perspective(1200px) translate3d(0, 64px, -140px) rotateX(5deg);
       }
-      22% {
-        opacity: 1;
-        filter: blur(0px);
-        transform: perspective(1200px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
-      }
-      76% {
-        opacity: 1;
-        filter: blur(0px);
-        transform: perspective(1200px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
-      }
+      24%,
       100% {
-        opacity: 0.08;
-        filter: blur(4px);
-        transform: perspective(1200px) translate3d(0, -64px, -220px) scale(0.88) rotateX(-5deg);
+        transform: none;
       }
     }
   }
@@ -292,15 +365,7 @@ footer {
     }
 
     html[data-worlds-ready='true'] .world[data-world-state='upcoming'] .world__stage {
-      opacity: 0.08;
-      filter: blur(3px);
-      transform: perspective(1200px) translate3d(0, 72px, -200px) scale(0.88) rotateX(5deg);
-    }
-
-    html[data-worlds-ready='true'] .world[data-world-state='past'] .world__stage {
-      opacity: 0.12;
-      filter: blur(3px);
-      transform: perspective(1200px) translate3d(0, -48px, -180px) scale(0.9) rotateX(-4deg);
+      transform: perspective(1200px) translate3d(0, 64px, -140px) rotateX(5deg);
     }
   }
 

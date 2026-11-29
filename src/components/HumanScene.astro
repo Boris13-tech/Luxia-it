@@ -27,7 +27,8 @@ const {
   alt,
   width = 1408,
   height = 768,
-  chapter,
+  // `chapter` reste accepté pour compatibilité, mais n'est plus affiché : pas de libellé au-dessus d'un titre.
+  chapter: _chapter,
   phaseTitle,
   caption,
   layout = 'split',
@@ -55,7 +56,6 @@ const {
   </div>
 
   <figcaption class="hscene__body">
-    {chapter && <p class="hscene__chapter">{chapter}</p>}
     <p class="hscene__title">{phaseTitle}</p>
     <p class="hscene__caption">{caption}</p>
     {
@@ -77,11 +77,14 @@ const {
     align-items: center;
   }
 
+  /* Photo encadrée comme une chambre : rayon média, filet de verre, ombre portée */
   .hscene__media {
     position: relative;
     overflow: hidden;
-    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
     background-color: var(--surface);
+    box-shadow: 0 40px 80px -48px rgb(0 0 0 / 0.95);
   }
 
   .hscene__img {
@@ -113,14 +116,6 @@ const {
     display: flex;
     flex-direction: column;
     gap: 8px;
-  }
-
-  .hscene__chapter {
-    font-family: var(--mono);
-    font-size: var(--fs-meta);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--link);
   }
 
   .hscene__title {
@@ -171,10 +166,6 @@ const {
       align-items: baseline;
       gap: 10px 28px;
       padding-top: 4px;
-    }
-
-    .hscene--wide .hscene__chapter {
-      grid-column: 1 / -1;
     }
 
     .hscene--wide .hscene__caption {
