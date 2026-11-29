@@ -67,11 +67,31 @@ export async function launch() {
       pending.delete(msg.id);
     } else for (const l of listeners) l(msg);
   });
+  const GONE = 'Chrome s’est arrêté pendant le test (vérifier l’installation, ou CHROME_PATH)';
+  // Navigateur fermé ou planté : chaque commande en attente échoue tout de suite.
+  ws.addEventListener('close', () => {
+    for (const settle of pending.values()) settle({ error: { message: GONE } });
+    pending.clear();
+  });
+
+  // Chrome qui ne répond plus (onglet planté, processeur saturé) : on échoue
+  // en 30 s avec la commande en cause, au lieu d'attendre le délai du test.
+  const STALL_MS = 30_000;
+  const stalled = (what, reject) => setTimeout(() => reject(new Error(`${what} : Chrome ne répond plus depuis 30 s`)), STALL_MS);
 
   const send = (method, params = {}) =>
     new Promise((resolve, reject) => {
+      if (ws.readyState !== WebSocket.OPEN) {
+        reject(new Error(`${method} : ${GONE}`));
+        return;
+      }
       const n = ++id;
-      pending.set(n, (m) => (m.error ? reject(new Error(`${method} : ${m.error.message}`)) : resolve(m.result)));
+      const timer = stalled(method, reject);
+      pending.set(n, (m) => {
+        clearTimeout(timer);
+        if (m.error) reject(new Error(`${method} : ${m.error.message}`));
+        else resolve(m.result);
+      });
       ws.send(JSON.stringify({ id: n, method, params }));
     });
 
@@ -88,16 +108,30 @@ export async function launch() {
 
   /** Navigue et attend la fin du chargement (et des polices). */
   const goto = async (url) => {
-    const loaded = new Promise((r) => {
+    let cleanup;
+    const loaded = new Promise((r, j) => {
       const off = on((m) => {
         if (m.method === 'Page.loadEventFired') {
-          off();
+          cleanup();
           r();
         }
       });
+      const timer = stalled(`chargement de ${url}`, (err) => {
+        cleanup();
+        j(err);
+      });
+      cleanup = () => {
+        clearTimeout(timer);
+        off();
+      };
     });
-    await send('Page.navigate', { url });
-    await loaded;
+    loaded.catch(() => {}); // si Page.navigate échoue d'abord, ce délai ne doit pas lever d'erreur orpheline
+    try {
+      await send('Page.navigate', { url });
+      await loaded;
+    } finally {
+      cleanup();
+    }
     await evaluate('document.fonts.ready.then(() => true)');
   };
 

@@ -1,11 +1,11 @@
 /**
- * Océan sous-marin WebGL 2 en arrière-plan total (« dans l'eau »).
+ * Abysse WebGL 2 en arrière-plan total (« dans l'eau »).
  * - Caustiques animées en GLSL (interférences de surface réfractées).
- * - Rayons de lumière volumétriques (god-rays) plongeant depuis la surface.
- * - Gradient abyssal bleu océan évoluant avec la profondeur de défilement
- *   et l'atmosphère du monde actif.
- * - Particules / micro-bulles en suspension réagissant au scroll et au pointeur.
- * Repli Canvas 2D si WebGL 2 est indisponible ; pause sous prefers-reduced-motion.
+ * - Rayons de lumière fins plongeant depuis la surface.
+ * - Gradient abyssal évoluant avec la profondeur de défilement et le monde actif.
+ * - Lampe douce qui suit le pointeur.
+ * Sans WebGL 2 accéléré, le canevas garde son fond CSS (worlds.css) ;
+ * image figée sous prefers-reduced-motion.
  */
 
 const VS = `#version 300 es
@@ -134,7 +134,15 @@ export function initSpatialField(): void {
   const canvas = document.querySelector<HTMLCanvasElement>('[data-spatial-field]');
   if (!canvas) return;
 
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' });
+  // Pas de rendu logiciel (SwiftShader, llvmpipe) : un shader plein écran à
+  // chaque image saturerait le processeur (machines virtuelles, bureau à
+  // distance, Chrome sans GPU des tests). Le fond CSS du canevas prend le relais.
+  const gl = canvas.getContext('webgl2', {
+    alpha: false,
+    antialias: false,
+    powerPreference: 'low-power',
+    failIfMajorPerformanceCaveat: true,
+  });
   if (!gl) return;
 
   let prog: WebGLProgram;
