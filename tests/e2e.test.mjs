@@ -65,14 +65,15 @@ describe('site construit, dans Chrome', { skip }, () => {
   }
 
   test('aucun cookie, aucun stockage, aucune requête tierce, aucune erreur console', async () => {
+    const host = new URL(ready.origin).hostname;
     for (const path of PAGES) {
       const { requests, errors } = await observe(() => browser.goto(ready.origin + path));
       const foreign = requests.filter((u) => !u.startsWith(ready.origin) && !/^(data|blob|about):/.test(u));
       assert.deepEqual(foreign, [], `${path} : requêtes vers un autre domaine`);
       assert.deepEqual(errors, [], `${path} : erreurs console`);
-      // Cookies du site seulement : ceux des services du navigateur lui-même ne comptent pas
-      const { cookies } = await browser.send('Network.getCookies', { urls: [ready.origin + path] });
-      assert.equal(cookies.length, 0, `${path} : cookie déposé`);
+      // Tous les cookies du domaine (y compris sous-chemins type /api/), hors services internes du navigateur
+      const { cookies } = await browser.send('Network.getAllCookies');
+      assert.equal(cookies.filter((c) => c.domain.replace(/^\./, '') === host).length, 0, `${path} : cookie déposé`);
       const storage = await browser.evaluate(
         'Promise.resolve(indexedDB.databases ? indexedDB.databases() : []).then((dbs) => ({ local: localStorage.length, session: sessionStorage.length, idb: dbs.length }))',
       );

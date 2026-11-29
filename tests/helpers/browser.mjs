@@ -67,9 +67,10 @@ export async function launch() {
       pending.delete(msg.id);
     } else for (const l of listeners) l(msg);
   });
+  const GONE = 'Chrome s’est arrêté pendant le test (vérifier l’installation, ou CHROME_PATH)';
   // Navigateur fermé ou planté : chaque commande en attente échoue tout de suite.
   ws.addEventListener('close', () => {
-    for (const settle of pending.values()) settle({ error: { message: 'Chrome s’est arrêté pendant le test (vérifier l’installation, ou CHROME_PATH)' } });
+    for (const settle of pending.values()) settle({ error: { message: GONE } });
     pending.clear();
   });
 
@@ -81,7 +82,7 @@ export async function launch() {
   const send = (method, params = {}) =>
     new Promise((resolve, reject) => {
       if (ws.readyState !== WebSocket.OPEN) {
-        reject(new Error(`${method} : Chrome s’est arrêté pendant le test (vérifier l’installation, ou CHROME_PATH)`));
+        reject(new Error(`${method} : ${GONE}`));
         return;
       }
       const n = ++id;
@@ -107,19 +108,30 @@ export async function launch() {
 
   /** Navigue et attend la fin du chargement (et des polices). */
   const goto = async (url) => {
+    let cleanup;
     const loaded = new Promise((r, j) => {
-      const timer = stalled(`chargement de ${url}`, j);
       const off = on((m) => {
         if (m.method === 'Page.loadEventFired') {
-          clearTimeout(timer);
-          off();
+          cleanup();
           r();
         }
       });
+      const timer = stalled(`chargement de ${url}`, (err) => {
+        cleanup();
+        j(err);
+      });
+      cleanup = () => {
+        clearTimeout(timer);
+        off();
+      };
     });
     loaded.catch(() => {}); // si Page.navigate échoue d'abord, ce délai ne doit pas lever d'erreur orpheline
-    await send('Page.navigate', { url });
-    await loaded;
+    try {
+      await send('Page.navigate', { url });
+      await loaded;
+    } finally {
+      cleanup();
+    }
     await evaluate('document.fonts.ready.then(() => true)');
   };
 
