@@ -70,7 +70,8 @@ describe('site construit, dans Chrome', { skip }, () => {
       const foreign = requests.filter((u) => !u.startsWith(ready.origin) && !/^(data|blob|about):/.test(u));
       assert.deepEqual(foreign, [], `${path} : requêtes vers un autre domaine`);
       assert.deepEqual(errors, [], `${path} : erreurs console`);
-      const { cookies } = await browser.send('Network.getAllCookies');
+      // Cookies du site seulement : ceux des services du navigateur lui-même ne comptent pas
+      const { cookies } = await browser.send('Network.getCookies', { urls: [ready.origin + path] });
       assert.equal(cookies.length, 0, `${path} : cookie déposé`);
       const storage = await browser.evaluate(
         'Promise.resolve(indexedDB.databases ? indexedDB.databases() : []).then((dbs) => ({ local: localStorage.length, session: sessionStorage.length, idb: dbs.length }))',
