@@ -42,6 +42,10 @@ interface Props {
   universe?: 'key' | 'alma' | undefined;
   /** Monde visuel attribué à la page. */
   world?: WorldName | undefined;
+  /** Type Open Graph ('website' par défaut, 'article' pour les guides). */
+  ogType?: 'website' | 'article' | undefined;
+  /** Nœud(s) Schema.org supplémentaires fusionnés dans @graph. */
+  schema?: Record<string, unknown> | readonly Record<string, unknown>[] | undefined;
 }
 
 const {
@@ -52,6 +56,8 @@ const {
   image = '/og/luxia-it.png',
   imageAlt = 'LUXIA-IT, Identité & confiance : plateformes d’identité et de confiance pour les opérations critiques.',
   world,
+  ogType = 'website',
+  schema,
 } = Astro.props;
 
 const resolvedWorld: WorldName =
@@ -84,8 +90,18 @@ const organization = {
       contactType: 'sales',
       email: facts.contact.email,
       telephone: facts.contact.phoneHref.replace('tel:', ''),
-      availableLanguage: ['fr'],
+      availableLanguage: ['fr', 'en'],
     },
+  ],
+  knowsAbout: [
+    'Identity and Access Management',
+    'WebAuthn / FIDO2 Passkeys',
+    'Segregation of Duties',
+    'Zero Trust Architecture',
+    'Microsoft Entra ID',
+    'Azure Sovereign Cloud Architecture',
+    'DevSecOps',
+    'AI Agent Governance',
   ],
   ...(facts.contact.linkedin ? { sameAs: [facts.contact.linkedin] } : {}),
 };
@@ -116,6 +132,11 @@ if (crumbs.length > 0) {
   });
 }
 
+if (schema) {
+  const extra = Array.isArray(schema) ? schema : [schema];
+  graph.push(...(extra as Record<string, unknown>[]));
+}
+
 // « < » échappé : le JSON ne peut pas refermer la balise <script>.
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
@@ -142,7 +163,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={facts.brand.name} />
     <meta property="og:locale" content={localeMeta[locale].og} />
     {

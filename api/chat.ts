@@ -51,8 +51,10 @@ const SECRET_PATTERNS: readonly RegExp[] = [
   /\bxox[abprs]-[A-Za-z0-9-]{10,}\b/,
   /\bAIza[0-9A-Za-z_-]{35}\b/,
   /\b(?:sk|rk)_(?:live|proj)_[0-9A-Za-z_-]{20,}\b/,
+  /\bsk-ant-[0-9A-Za-z_-]{20,}\b/,
   /\bre_[0-9A-Za-z_]{16,}\b/,
   /\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/,
+  /AccountKey=[A-Za-z0-9+/=]{20,}/,
   /\b(?:password|passwd|mot de passe|mdp|secret|token|api[_-]?key|client[_-]?secret)\s*[:=]\s*\S{8,}/i,
 ];
 
@@ -111,7 +113,7 @@ const KNOWLEDGE_BASE: readonly KnowledgeEntry[] = [
     ],
   },
   {
-    keywords: ['identity', 'entra', 'iam', 'annuaire', 'habilitation', 'revue', 'sod', 'séparation des tâches', 'acces', 'accès'],
+    keywords: ['identity', 'entra', 'iam', 'annuaire', 'habilitation', 'revue', 'sod', 'separation des taches', 'acces'],
     answer:
       'LUXIA Identity est le registre canonique des identités et des accès : vos fournisseurs externes (comme Microsoft Entra ID) s’y branchent comme adaptateurs remplaçables, tandis que les droits, le blocage préventif des conflits de séparation des tâches (SoD), les revues d’accès et l’historique d’audit restent sous votre contrôle.',
     links: [
@@ -120,7 +122,7 @@ const KNOWLEDGE_BASE: readonly KnowledgeEntry[] = [
     ],
   },
   {
-    keywords: ['conseil', 'cabinet', 'service', 'services', 'mission', 'cloud', 'azure', 'devsecops', 'terraform', 'bicep', 'audit'],
+    keywords: ['conseil', 'cabinet', 'service', 'services', 'mission', 'cloud', 'azure', 'reseau', 'devsecops', 'terraform', 'bicep', 'audit'],
     answer:
       'Notre cabinet d’architecture et d’ingénierie intervient sur quatre pôles : Cybersécurité & gouvernance IAM (Entra ID, PIM/PAM, passkeys), Architecture Cloud souverain & réseau critique (Azure Landing Zones, Hub-Spoke, Private Link, FinOps), Usines DevSecOps (Bicep/Terraform, CI/CD fédéré OIDC, durcissement OS) et Systèmes d’IA d’entreprise sous contrôle.',
     links: [
@@ -129,7 +131,7 @@ const KNOWLEDGE_BASE: readonly KnowledgeEntry[] = [
     ],
   },
   {
-    keywords: ['sécurité', 'securite', 'confiance', 'rgpd', 'cookie', 'cookies', 'traceur', 'ledger', 'journal', 'conformité', 'iso'],
+    keywords: ['securite', 'confiance', 'rgpd', 'cookie', 'cookies', 'traceur', 'ledger', 'journal', 'conformite', 'iso', 'continuite', 'hebergement'],
     answer:
       'Luxia-IT applique une politique de sécurité vérifiable sur pièces : isolation stricte des données PostgreSQL (RLS), journaux d’audit en ajout seul (Trust Ledger), sauvegardes chiffrées hors fournisseur principal, CSP stricte sans script tiers et zéro cookie publicitaire ou traceur.',
     links: [
@@ -138,12 +140,16 @@ const KNOWLEDGE_BASE: readonly KnowledgeEntry[] = [
     ],
   },
   {
-    keywords: ['prix', 'tarif', 'tarifs', 'coût', 'cout', 'devis', 'démo', 'demo', 'contact', 'contacter', 'rendez-vous', 'telephone', 'email'],
+    keywords: ['prix', 'tarif', 'tarifs', 'cout', 'devis', 'demo', 'contact', 'contacter', 'rendez-vous', 'telephone', 'email'],
     answer:
       'Chaque déploiement ou mission d’architecture fait l’objet d’un cadrage adapté à votre périmètre (nombre d’identités, contraintes d’hébergement managé, hybride ou sur site). Vous pouvez planifier une démonstration directement via le bouton « Demander une démo », sur la page Contact, ou écrire à Contact@Luxia-it.com (+40 766 438 679).',
     links: [{ label: 'Contacter un architecte', href: '/contact/?sujet=demo' }],
   },
 ];
+
+function fold(value: string): string {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
 
 export function cleanText(value: unknown): string {
   if (typeof value !== 'string') return '';
@@ -159,14 +165,15 @@ export function containsSecretText(text: string): boolean {
 }
 
 export function localAnswer(question: string): { reply: string; links: readonly { label: string; href: string }[] } {
-  const q = question.toLowerCase();
+  const q = fold(question);
   let best: KnowledgeEntry | null = null;
   let bestScore = 0;
 
   for (const entry of KNOWLEDGE_BASE) {
     let score = 0;
     for (const kw of entry.keywords) {
-      if (q.includes(kw)) score += kw.includes(' ') ? 3 : 2;
+      const fkw = fold(kw);
+      if (q.includes(fkw)) score += fkw.includes(' ') ? 3 : 2;
     }
     if (score > bestScore) {
       bestScore = score;

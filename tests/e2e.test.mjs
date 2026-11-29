@@ -80,7 +80,7 @@ describe('site construit, dans Chrome', { skip }, () => {
   });
 
   test('onglets au clavier : flèches, Fin, Début, puis Tab vers le panneau', async () => {
-    await browser.goto(`${ready.origin}/`);
+    await browser.goto(`${ready.origin}/plateformes/luxia-identity/`);
     await browser.evaluate("document.querySelector('.ptour [role=tab]').focus()");
     const state = () =>
       browser.evaluate(`(() => {
@@ -113,7 +113,7 @@ describe('site construit, dans Chrome', { skip }, () => {
 
   test('mouvement réduit : aucune animation ; sinon, le panneau qui arrive est animé', async () => {
     const motion = async () => {
-      await browser.goto(`${ready.origin}/`);
+      await browser.goto(`${ready.origin}/plateformes/luxia-identity/`);
       await browser.sleep(150);
       return browser.evaluate(`(async () => {
         document.querySelectorAll('.ptour [role=tab]')[1].click();
@@ -121,20 +121,17 @@ describe('site construit, dans Chrome', { skip }, () => {
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         const panel = document.querySelectorAll('.ptour [role=tabpanel]')[1];
         const cs = getComputedStyle(panel);
-        const title = getComputedStyle(document.querySelector('.hero__title'));
-        return { name: cs.animationName, duration: parseFloat(cs.animationDuration), titleAnimation: title.animationName,
+        return { name: cs.animationName, duration: parseFloat(cs.animationDuration),
           tabTransition: parseFloat(getComputedStyle(document.querySelector('.tabs__tab')).transitionDuration) };
       })()`);
     };
     await browser.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     const reduced = await motion();
     assert.ok(reduced.name === 'none' || reduced.duration <= 0.0001, `panneau non animé (${reduced.name}, ${reduced.duration})`);
-    assert.equal(reduced.titleAnimation, 'none', 'titre non animé');
     assert.ok(reduced.tabTransition <= 0.0001, 'transitions neutralisées');
     await browser.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
     const normal = await motion();
     assert.equal(normal.name, 'panel-in', 'le panneau qui arrive est animé');
-    assert.equal(normal.titleAnimation, 'rise');
   });
 
   test('défilement : les sections sont liées à une timeline de défilement', async () => {
@@ -171,7 +168,7 @@ describe('site construit, dans Chrome', { skip }, () => {
     await browser.send('Emulation.setScriptExecutionDisabled', { value: true });
     try {
       for (const [path, panels] of [
-        ['/', '.ptour .tabs__panel'],
+        ['/plateformes/luxia-identity/', '.ptour .tabs__panel'],
         ['/architectures/', '.cmp__panel'],
         ['/architectures/plateforme-execution/', '.flow__panel'],
       ]) {

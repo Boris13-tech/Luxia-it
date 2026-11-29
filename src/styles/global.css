@@ -150,6 +150,8 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 24px);
+  scrollbar-color: var(--line-strong) var(--paper);
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -250,6 +252,11 @@ table {
 ::selection {
   background: var(--blue);
   color: var(--white);
+}
+
+input,
+textarea {
+  caret-color: var(--electric);
 }
 
 :focus-visible {

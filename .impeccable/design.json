@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T06:05:00Z",
+  "title": "Design System: Luxia-IT",
+  "extensions": {
+    "colorMeta": {
+      "obsidian-canvas": {
+        "role": "neutral",
+        "displayName": "Obsidian Canvas",
+        "canonical": "#060709",
+        "tonalRamp": ["#030508", "#060709", "#0a0c10", "#0f1218", "#151a22", "#1c222d", "#4e596d", "#838e9e"]
+      },
+      "cobalt-primary": {
+        "role": "primary",
+        "displayName": "Precision Cobalt",
+        "canonical": "#2563eb",
+        "tonalRamp": ["#091326", "#0d1a33", "#1d3b8a", "#2563eb", "#3b82f6", "#5fa0ff", "#7cb3ff", "#dbeafe"]
+      },
+      "alma-teal": {
+        "role": "secondary",
+        "displayName": "ALMA Emerald Teal",
+        "canonical": "#2dd4bf",
+        "tonalRamp": ["#050b10", "#08131d", "#0f2a1f", "#0d9488", "#14b8a6", "#2dd4bf", "#5eead4", "#99f6e4"]
+      },
+      "titanium-ink": {
+        "role": "neutral",
+        "displayName": "Titanium Ink",
+        "canonical": "#f4f6fa",
+        "tonalRamp": ["#1c222d", "#31425c", "#4e596d", "#838e9e", "#99a5ba", "#b8c0cc", "#d2dceb", "#f4f6fa"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero primary thesis (<= 14ch)." },
+      "headline": { "displayName": "Headline", "purpose": "World and architectural section titles." },
+      "title": { "displayName": "Title", "purpose": "Bento product headings and capability claims." },
+      "body": { "displayName": "Body", "purpose": "Long-form technical prose and evidence explanations." },
+      "label": { "displayName": "Technical Mono", "purpose": "Protocols, reading durations, and ALMA state steps." }
+    },
+    "shadows": [
+      {
+        "name": "glass-shadow",
+        "value": "0 24px 48px -24px rgb(0 0 0 / 0.82)",
+        "purpose": "Hover elevation on submerged Bento and 3D flip cards."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Standard interactive state transitions (220ms-260ms)."
+      },
+      {
+        "name": "ease-precise",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Drawer, dialog, and spatial chamber transitions."
+      }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "720px" },
+      { "name": "lg", "value": "960px" },
+      { "name": "xl", "value": "1024px" },
+      { "name": "rail", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Pill",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-conviction conversion CTA used in hero, header, and demo triggers.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><span>Demander une démo</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M13 5l7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 10px; background: #2563eb; color: #ffffff; padding: 12px 22px; border-radius: 999px; border: 1px solid transparent; font-weight: 500; font-size: 0.95rem; cursor: pointer; transition: background-color 220ms cubic-bezier(0.25,1,0.5,1), transform 160ms ease; } .ds-btn-primary:hover { background: #3b82f6; } .ds-btn-primary:focus-visible { outline: 2px solid #5fa0ff; outline-offset: 3px; } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Secondary Glass Pill",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary navigation action over the 3D spatial ocean canvas.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Découvrir les 6 produits</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; background: rgba(15, 18, 24, 0.78); color: #f4f6fa; padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(125, 185, 255, 0.24); font-weight: 500; font-size: 0.95rem; cursor: pointer; transition: border-color 220ms ease, background-color 220ms ease; } .ds-btn-secondary:hover { border-color: rgba(125, 185, 255, 0.5); background: rgba(21, 26, 34, 0.9); } .ds-btn-secondary:focus-visible { outline: 2px solid #5fa0ff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Submerged Bento Card",
+      "kind": "card",
+      "refersTo": "bento-card",
+      "description": "Translucent frosted-navy product chamber for the 6-product LUXIA organism.",
+      "html": "<article class=\"ds-bento-card\"><h3 class=\"ds-bento-title\">LUXIA Identity</h3><p class=\"ds-bento-desc\">Registre souverain des identités, passkeys FIDO2 et journal en ajout seul.</p><span class=\"ds-bento-chip\">Passkeys FIDO2</span></article>",
+      "css": ".ds-bento-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 20px; border: 1px solid rgba(125, 185, 255, 0.2); background: linear-gradient(160deg, rgba(6, 26, 56, 0.64) 0%, rgba(3, 14, 32, 0.78) 100%); backdrop-filter: blur(14px); color: #b8c0cc; transition: border-color 260ms ease, transform 260ms ease, box-shadow 260ms ease; } .ds-bento-card:hover { border-color: rgba(125, 185, 255, 0.46); transform: translateY(-3px); box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.82); } .ds-bento-title { margin: 0; color: #f4f6fa; font-size: 1.25rem; font-weight: 580; } .ds-bento-desc { margin: 0; font-size: 0.9375rem; line-height: 1.55; } .ds-bento-chip { align-self: flex-start; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(125, 185, 255, 0.22); background: rgba(125, 185, 255, 0.08); font-size: 0.78rem; color: #b8c0cc; }"
+    },
+    {
+      "name": "ALMA Approval Step Chip",
+      "kind": "chip",
+      "refersTo": "bento-card",
+      "description": "Monospace validation step badge for human-governed AI agent workflows.",
+      "html": "<span class=\"ds-alma-chip\">Approbation</span>",
+      "css": ".ds-alma-chip { display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(45, 212, 191, 0.35); background: rgba(20, 184, 166, 0.14); color: #99f6e4; font-family: ui-monospace, Consolas, monospace; font-size: 0.78rem; }"
+    },
+    {
+      "name": "Architectural Form Input",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "High-contrast 2px radius input paired with explicit visible label.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-org\">Organisation</label><input class=\"ds-input\" id=\"ds-org\" type=\"text\" value=\"Direction Cybersécurité\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; } .ds-label { color: #f4f6fa; font-weight: 500; font-size: 0.95rem; } .ds-input { min-height: 48px; padding: 10px 12px; background: #0f1218; color: #f4f6fa; border: 1px solid #4e596d; border-radius: 2px; font-size: 1rem; caret-color: #5fa0ff; } .ds-input:focus-visible { outline: 2px solid #2563eb; outline-offset: 1px; border-color: #2563eb; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sovereign Obsidian Command Deck",
+    "overview": "Luxia-IT's visual language pairs software-craft dark restraint with a persistent WebGL 2 abyssal ocean field and scroll-choreographed depth worlds. Every screen reads like an auditable cryptographic instrument: obsidian surfaces, optical titanium typography, razor-sharp 1px hairlines, and studio-grade hardware renders.",
+    "keyCharacteristics": [
+      "Continuous deep-ocean WebGL 2 spatial backdrop (#060709 to #0e1523) with translucent frosted-navy chambers.",
+      "Evidence-first editorial discipline: zero fake metrics, zero stock clichés, explicit maturity tags on every technical capability.",
+      "Self-hosted variable typography (Inter Tight, Roboto Variable, JetBrains Mono) delivering zero font-swap layout shift.",
+      "Strict CSP compatibility: zero inline style attributes and zero inline executable scripts."
+    ],
+    "rules": [
+      {
+        "name": "The Scoped Chromatic Signal Rule",
+        "body": "Cobalt governs navigation and primary conversion; emerald/violet appear only inside AI governance (ALMA) contexts; semantic sage/ochre/terra appear only on evidence tags and validation states.",
+        "section": "colors"
+      },
+      {
+        "name": "The Metric-Locked Swap Rule",
+        "body": "Webfonts use font-display: optional paired with Roboto Fallback overrides so late network responses never shift a single line of layout.",
+        "section": "typography"
+      },
+      {
+        "name": "The Pointer-Events Passthrough Rule",
+        "body": "When a fixed header wrapper uses pointer-events: none to keep side gutters click-through, every interactive child and <dialog> modal must explicitly restore pointer-events: auto.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do route every color, font, and spacing value through :root CSS custom properties in src/styles/global.css and src/styles/worlds.css.",
+      "Do keep CSS strictly external (zero inline style attributes) and scripts strictly external (script-src 'self').",
+      "Do theme browser-native surfaces (::selection, caret-color, scrollbar-color, :focus-visible) from the obsidian/cobalt palette.",
+      "Do provide prefers-reduced-motion: reduce fallbacks for every keyframe, scroll-driven animation, and WebGL loop."
+    ],
+    "donts": [
+      "Don't use the literal word or HTML attribute placeholder anywhere in rendered templates (scripts/check-dist.mjs rejects it).",
+      "Don't add transition: all, animate layout box properties (width, height, top, left), or nest cards inside cards.",
+      "Don't invent metrics, customer logos, certifications, or superlative claims.",
+      "Don't use emojis as icons—use the stroke-consistent SVG registry in src/components/Icon.astro."
+    ]
+  }
+}

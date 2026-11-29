@@ -19,6 +19,22 @@ interface Props {
 const { guide } = Astro.props;
 const others = guides.filter((g) => g.slug !== guide.slug);
 const crumbs = [{ label: 'Ressources', href: href('resources') }, { label: guide.title }];
+const siteOrigin = Astro.site ?? new URL('https://luxia-it.com');
+const articleUrl = new URL(guideHref(guide.slug), siteOrigin).href;
+const articleSchema = {
+  '@type': 'TechArticle',
+  '@id': `${articleUrl}#article`,
+  headline: guide.title,
+  description: guide.description,
+  datePublished: guide.published,
+  dateModified: guide.published,
+  inLanguage: 'fr-FR',
+  articleSection: guide.topic,
+  image: new URL('/og/luxia-it.png', siteOrigin).href,
+  mainEntityOfPage: articleUrl,
+  author: { '@id': new URL('/#organisation', siteOrigin).href },
+  publisher: { '@id': new URL('/#organisation', siteOrigin).href },
+};
 const anchor = (title: string) =>
   title
     .normalize('NFD')
@@ -28,7 +44,7 @@ const anchor = (title: string) =>
     .replace(/^-|-$/g, '');
 ---
 
-<BaseLayout title={guide.shortTitle} description={guide.description} crumbs={crumbs}>
+<BaseLayout title={guide.shortTitle} description={guide.description} crumbs={crumbs} ogType="article" schema={articleSchema}>
   <PageHead crumbs={crumbs} kicker={`Guide · ${guide.topic}`} title={guide.title} lead={guide.description}>
     <p class="t-meta">
       Luxia-IT · <time datetime={guide.published}>{formatDate(guide.published)}</time> · {readingMinutes(guide)} min de lecture

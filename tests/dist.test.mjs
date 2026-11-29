@@ -193,3 +193,29 @@ test('aucun mot n’est collé à un lien', () => {
     assert.equal(glued, null, `${p.path} : texte collé à un lien (« ${glued?.[0]} »)`);
   }
 });
+
+test('les schémas métier (SoftwareApplication, TechArticle, Service, ContactPage) et fichiers GEO/robots sont présents', () => {
+  const typesOn = (path) => {
+    const p = byPath.get(path);
+    assert.ok(p, `${path} présente`);
+    const ld = JSON.parse(p.html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    return ld['@graph'].map((n) => n['@type']);
+  };
+  assert.ok(typesOn('/plateformes/luxia-identity/').includes('SoftwareApplication'));
+  assert.ok(typesOn('/plateformes/luxia-key/').includes('SoftwareApplication'));
+  assert.ok(typesOn('/plateformes/alma/').includes('SoftwareApplication'));
+  assert.ok(typesOn('/ressources/passer-aux-cles-d-acces/').includes('TechArticle'));
+  assert.ok(typesOn('/services/').includes('Service'));
+  assert.ok(typesOn('/contact/').includes('ContactPage'));
+
+  const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
+  assert.match(robots, /OAI-SearchBot/);
+  assert.match(robots, /Claude-SearchBot/);
+  assert.match(robots, /PerplexityBot/);
+  assert.match(robots, /Disallow: \/api\//);
+
+  const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+  assert.match(llms, /^# Luxia-IT/m);
+  assert.match(llms, /LUXIA Identity/);
+  assert.ok(existsSync(join(DIST, 'llms-full.txt')));
+});

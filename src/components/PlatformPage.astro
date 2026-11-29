@@ -72,6 +72,19 @@ const headPhoto =
           alt: 'Deux ingénieurs cybersécurité analysent la topologie d’accès en studio.',
           focal: 'top' as const,
         };
+const siteOrigin = Astro.site ?? new URL(facts.brand.origin);
+const platformUrl = new URL(Astro.url.pathname, siteOrigin).href;
+const softwareSchema = {
+  '@type': 'SoftwareApplication',
+  '@id': `${platformUrl}#software`,
+  name: p.name,
+  applicationCategory: 'SecurityApplication',
+  operatingSystem: p.slug === 'luxia-key' ? 'iOS, macOS, Windows, Linux' : 'Web, Cloud, Linux',
+  description: p.description,
+  url: platformUrl,
+  inLanguage: 'fr-FR',
+  publisher: { '@id': new URL('/#organisation', siteOrigin).href },
+};
 ---
 
 <BaseLayout
@@ -80,6 +93,7 @@ const headPhoto =
   crumbs={[{ label: 'Plateformes', href: href('platforms') }, { label: p.name }]}
   universe={p.slug === 'alma' ? 'alma' : p.slug === 'luxia-key' ? 'key' : undefined}
   world={worldForSlug}
+  schema={softwareSchema}
 >
   <PageHead
     kicker={p.role}

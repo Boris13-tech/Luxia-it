@@ -47,9 +47,22 @@ const faq = [
     a: 'Une bêta privée est en préparation, sur invitation. Il n’y a pas d’offre commerciale à ce jour. Demandez une démonstration : nous vous montrons la plateforme et vous disons si elle convient à votre cas.',
   },
 ];
+const siteOrigin = Astro.site ?? new URL('https://luxia-it.com');
+const identityUrl = new URL('/plateformes/luxia-identity/', siteOrigin).href;
+const softwareSchema = {
+  '@type': 'SoftwareApplication',
+  '@id': `${identityUrl}#software`,
+  name: p.name,
+  applicationCategory: 'SecurityApplication',
+  operatingSystem: 'Web, Cloud, Linux',
+  description: p.description,
+  url: identityUrl,
+  inLanguage: 'fr-FR',
+  publisher: { '@id': new URL('/#organisation', siteOrigin).href },
+};
 ---
 
-<BaseLayout title={p.name} description={p.description} crumbs={crumbs} world="command">
+<BaseLayout title={p.name} description={p.description} crumbs={crumbs} world="command" schema={softwareSchema}>
   <section class="phero" aria-labelledby="page-title">
     <div class="wrap">
       <nav class="crumbs" aria-label="Fil d’Ariane">

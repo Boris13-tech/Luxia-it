@@ -76,3 +76,11 @@ test('assistant : applique la limitation de débit par client', async () => {
   assert.equal((await handleChat(makePost({ message: 'Question 2' }), {}, silentDeps, limiter)).status, 200);
   assert.equal((await handleChat(makePost({ message: 'Question 3' }), {}, silentDeps, limiter)).status, 429);
 });
+
+test('assistant : comprend les requêtes françaises avec ou sans accents', async () => {
+  const res = await handleChat(makePost({ message: 'Comment fonctionne la separation des taches et la securite ?' }), {}, silentDeps);
+  assert.equal(res.status, 200);
+  const json = await res.json();
+  assert.equal(json.ok, true);
+  assert.match(json.reply, /LUXIA Identity|sécurité/i);
+});

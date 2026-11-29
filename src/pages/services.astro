@@ -88,6 +88,29 @@ const mission = [
   { title: 'Migrer', text: 'Chaque lot se termine par un bilan, ou par un retour arrière déjà répété.' },
   { title: 'Exploiter', text: 'Chaque période se termine par un compte rendu et une restauration démontrée.' },
 ];
+
+const siteOrigin = Astro.site ?? new URL('https://luxia-it.com');
+const servicesUrl = new URL('/services/', siteOrigin).href;
+const servicesSchema = {
+  '@type': 'Service',
+  '@id': `${servicesUrl}#service`,
+  name: 'Conseil et ingénierie technologique Luxia-IT',
+  serviceType: 'Cybersécurité, gouvernance IAM, architecture Cloud souverain, DevSecOps et IA d’entreprise',
+  url: servicesUrl,
+  provider: { '@id': new URL('/#organisation', siteOrigin).href },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Catalogue des missions Luxia-IT',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: s.title,
+        description: `${s.goal} ${s.work}`,
+      },
+    })),
+  },
+};
 ---
 
 <BaseLayout
@@ -95,6 +118,7 @@ const mission = [
   description="Services Luxia-IT : cadrage, architecture, intégration, migration, exploitation et sécurité opérationnelle des identités. Livrables et responsabilités."
   crumbs={[{ label: 'Services' }]}
   world="advisory"
+  schema={servicesSchema}
 >
   <PageHead
     crumbs={[{ label: 'Services' }]}

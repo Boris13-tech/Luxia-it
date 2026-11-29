@@ -13,6 +13,16 @@ import { facts } from '../data/facts';
 import { href } from '../i18n/routes';
 
 const { email, phone, phoneHref, responseTime } = facts.contact;
+const siteOrigin = Astro.site ?? new URL(facts.brand.origin);
+const contactUrl = new URL('/contact/', siteOrigin).href;
+const contactSchema = {
+  '@type': 'ContactPage',
+  '@id': `${contactUrl}#contact`,
+  name: 'Contacter Luxia-IT',
+  url: contactUrl,
+  inLanguage: 'fr-FR',
+  mainEntity: { '@id': new URL('/#organisation', siteOrigin).href },
+};
 ---
 
 <BaseLayout
@@ -20,6 +30,7 @@ const { email, phone, phoneHref, responseTime } = facts.contact;
   description="Écrire à Luxia-IT : échange de cadrage, présentation de LUXIA Identity, LUXIA Key ou ALMA, services. E-mail, téléphone et formulaire."
   crumbs={[{ label: 'Contact' }]}
   world="advisory"
+  schema={contactSchema}
 >
   <PageHead
     crumbs={[{ label: 'Contact' }]}
