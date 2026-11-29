@@ -60,31 +60,6 @@ float godRay(vec2 uv, float t, vec2 ptr) {
   return beam * vertical;
 }
 
-// Silhouette procédurale réaliste d'un requin nageant au loin dans la brume marine
-float sharkMask(vec2 uv, vec2 center, float scale, float dir, float t, float phase) {
-  vec2 q = (uv - center) / scale;
-  q.x *= dir;
-  // Ondulation fluide du corps vers la queue
-  float tailFactor = smoothstep(0.15, -0.85, q.x);
-  q.y += sin(q.x * 5.2 - t * 3.0 + phase) * 0.065 * tailFactor;
-
-  // Fuselage hydrodynamique (museau en +0.55, queue en -0.75)
-  float bodyHalfW = mix(0.015, 0.105, smoothstep(-0.68, 0.12, q.x)) * smoothstep(0.62, 0.22, q.x);
-  float body = smoothstep(bodyHalfW + 0.014, bodyHalfW - 0.008, abs(q.y));
-
-  // Aileron dorsal
-  float dorsal = smoothstep(0.025, 0.0, abs(q.x - 0.02 + q.y * 0.45))
-    * step(0.04, q.y)
-    * smoothstep(0.24, 0.08, q.y);
-
-  // Nageoire caudale en croissant
-  float tailX = smoothstep(-0.56, -0.78, q.x) * smoothstep(-0.92, -0.72, q.x);
-  float tailY = smoothstep(0.018, 0.0, abs(abs(q.y) - (-q.x - 0.56) * 0.62));
-  float caudal = tailX * tailY;
-
-  return clamp(max(body, max(dorsal, caudal)), 0.0, 1.0);
-}
-
 void main() {
   vec2 uv = v_uv;
   float aspect = u_res.x / max(1.0, u_res.y);
@@ -92,36 +67,35 @@ void main() {
 
   // Déplacement continu en profondeur avec le scroll
   float depthShift = u_scroll * 0.35;
-  float t = u_time * 0.55;
+  float t = u_time * 0.5;
 
-  // 1. Gradient océanique bleu profond (surface éclairée -> abysse)
-  vec3 surfaceCol = mix(vec3(0.04, 0.24, 0.46), u_tint * 0.55, 0.38);
-  vec3 midCol     = mix(vec3(0.02, 0.11, 0.25), u_tint * 0.26, 0.30);
-  vec3 deepCol    = vec3(0.008, 0.032, 0.085);
+  // 1. Abysse obsidienne : presque noir, une seule lueur venue de la surface
+  vec3 deepCol    = vec3(0.006, 0.010, 0.020);
+  vec3 midCol     = mix(vec3(0.010, 0.030, 0.070), u_tint * 0.10, 0.5);
+  vec3 surfaceCol = mix(vec3(0.020, 0.075, 0.170), u_tint * 0.22, 0.5);
 
   float depthFactor = clamp(uv.y - depthShift * 0.25, 0.0, 1.0);
-  vec3 water = mix(deepCol, midCol, smoothstep(0.0, 0.58, depthFactor));
-  water = mix(water, surfaceCol, smoothstep(0.55, 1.0, depthFactor));
+  vec3 water = mix(deepCol, midCol, smoothstep(0.15, 0.7, depthFactor));
+  water = mix(water, surfaceCol, smoothstep(0.7, 1.05, depthFactor));
 
-  // 2. Rayons de soleil sous-marins (god-rays)
+  // 2. Faisceaux fins qui plongent depuis la surface
   float rays = godRay(uv, t, u_pointer);
-  water += mix(vec3(0.14, 0.52, 0.88), u_tint, 0.35) * rays * (0.28 + u_surge * 0.18);
+  water += u_tint * rays * (0.07 + u_surge * 0.08);
 
-  // 3. Caustiques réfractées dans le volume d'eau
-  vec2 cUv = p * 2.2 + vec2(u_pointer.x * 0.2, -depthShift * 1.4);
-  float c1 = caustic(cUv, t * 0.65);
-  float c2 = caustic(cUv * 1.35 + vec2(3.1, 1.7), -t * 0.48);
-  float caustics = (c1 * 0.65 + c2 * 0.45) * smoothstep(0.05, 0.95, uv.y * 0.85 + 0.18);
-  water += mix(vec3(0.24, 0.68, 1.0), u_tint * 1.25, 0.32) * caustics * (0.34 + u_surge * 0.22);
+  // 3. Caustiques : filets de lumière nets, surtout près de la surface
+  vec2 cUv = p * 2.4 + vec2(u_pointer.x * 0.15, -depthShift * 1.4);
+  float c1 = caustic(cUv, t * 0.6);
+  float c2 = caustic(cUv * 1.4 + vec2(3.1, 1.7), -t * 0.45);
+  float caustics = (c1 * 0.6 + c2 * 0.4) * smoothstep(0.25, 1.0, uv.y);
+  water += mix(vec3(0.35, 0.62, 1.0), u_tint, 0.4) * caustics * (0.16 + u_surge * 0.12);
 
-  // 4. Vagues de courant doux (strates horizontales en suspension)
-  float wave = sin(uv.x * 5.0 + t * 0.9 + depthShift * 4.0) * 0.015;
-  float currentBand = smoothstep(0.02, 0.0, abs(fract(uv.y * 2.4 - depthShift * 0.6 + wave) - 0.5)) * 0.035;
-  water += vec3(0.28, 0.72, 1.0) * currentBand;
+  // 4. Lampe qui suit le pointeur : on éclaire l'endroit que l'on regarde
+  vec2 lamp = vec2((u_pointer.x * 0.5 + 0.5) * aspect, 0.5 - u_pointer.y * 0.5);
+  water += u_tint * exp(-3.2 * length(p - lamp)) * 0.06;
 
-  // Vignette périphérique douce pour garder la lisibilité des bords
-  float vig = smoothstep(1.15, 0.22, length(uv - vec2(0.5, 0.52)));
-  water *= mix(0.62, 1.0, vig);
+  // Vignette : bords sombres, lecture du contenu préservée
+  float vig = smoothstep(1.2, 0.25, length(uv - vec2(0.5, 0.55)));
+  water *= mix(0.55, 1.0, vig);
 
   o = vec4(water, 1.0);
 }`;

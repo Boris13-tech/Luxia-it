@@ -79,10 +79,67 @@ const t = ui[locale];
 </section>
 
 <style>
+  /* Ouverture immersive : une chambre haute, la lumière tombe de la surface,
+     un horizon éclairé ferme la scène. */
   .phead {
     position: relative;
-    padding-block: clamp(40px, 6vw, 80px) clamp(48px, 7vw, 96px);
-    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(420px, 62svh, 640px);
+    padding-block: clamp(40px, 6vw, 80px) clamp(56px, 8vw, 104px);
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .phead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% -10%, var(--world-glow, rgb(59 130 246 / 0.2)), transparent 70%),
+      linear-gradient(var(--line-soft) 1px, transparent 1px) 0 0 / 100% 64px,
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px) 0 0 / 64px 100%;
+    /* La grille ne vit qu'au centre de la scène et s'efface vers les bords */
+    mask: radial-gradient(ellipse 80% 90% at 50% 20%, #000 20%, transparent 75%);
+  }
+
+  .phead::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 4%, var(--line-strong) 22%, var(--electric) 50%, var(--line-strong) 78%, transparent 96%);
+    transform-origin: center;
+  }
+
+  /* Sans image ni décor (contact, pages légales, 404) : la tâche passe avant la scène */
+  .phead:not(.phead--photo):not(.phead--scene) {
+    min-height: clamp(320px, 44svh, 460px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .phead::after {
+      animation: horizon 1100ms var(--ease-out, ease-out) 120ms both;
+    }
+
+    .phead::before {
+      animation: dawn 1400ms var(--ease-out, ease-out) both;
+    }
+  }
+
+  @keyframes horizon {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes dawn {
+    from {
+      opacity: 0;
+    }
   }
 
   /* Avec décor : la constellation passe sous l'en-tête flottant */
@@ -166,8 +223,10 @@ const t = ui[locale];
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: center;
-    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
     background-color: var(--surface);
+    box-shadow: 0 40px 80px -48px rgb(0 0 0 / 0.95);
   }
 
   .phead__img--top {

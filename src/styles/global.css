@@ -101,8 +101,8 @@
   --font: 'Roboto Variable', 'Roboto Fallback', 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --display: 'Inter Tight', 'Roboto Variable', 'Roboto Fallback', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace;
-  --fs-display: clamp(2.5rem, 1.4rem + 4.6vw, 5.25rem);
-  --fs-h1: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --fs-display: clamp(2.75rem, 1.1rem + 5.8vw, 6rem);
+  --fs-h1: clamp(2.375rem, 1.3rem + 3.9vw, 4.5rem);
   --fs-h2: clamp(1.875rem, 1.4rem + 1.9vw, 3rem);
   --fs-h3: clamp(1.3125rem, 1.18rem + 0.55vw, 1.625rem);
   --fs-h4: 1.1875rem;
@@ -286,23 +286,25 @@ main:focus {
   border-top: 1px solid var(--line);
 }
 
+/* Bandeaux translucides : l'abysse reste visible d'une section à l'autre,
+   sans arête dure entre deux aplats. */
 .section--alt {
-  background-color: var(--paper-2);
+  background-color: rgb(140 170 220 / 0.035);
 }
 
 .section--blue {
-  background-color: var(--tint-blue);
+  background-color: rgb(37 99 235 / 0.07);
 }
 
 .section--sage {
-  background-color: var(--tint-sage);
+  background-color: rgb(95 191 143 / 0.05);
 }
 
 .section--dark {
   position: relative;
   background:
     radial-gradient(70rem 30rem at 15% 0%, rgb(47 111 224 / 0.16), transparent 70%),
-    var(--dark);
+    rgb(3 5 9 / 0.55);
   border-block: 1px solid var(--line);
   color: var(--on-dark-2);
 }
@@ -347,15 +349,15 @@ main:focus {
 .t-display {
   font-size: var(--fs-display);
   font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
 }
 
 .t-h1 {
   font-size: var(--fs-h1);
   font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
 .t-h2 {
@@ -428,6 +430,13 @@ main:focus {
   text-decoration-thickness: 2px;
 }
 
+/* Lien suivi d'une icône : la flèche reste sur la même ligne que le texte */
+.link:has(> svg) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 /* Lien d'action, flèche à droite */
 .more {
   display: inline-flex;
@@ -479,30 +488,35 @@ main:focus {
   flex: none;
 }
 
+/* Primaire : cobalt plein, reflet supérieur et ombre portée de la même lumière */
 .btn--primary {
   background-color: var(--blue);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 55%);
   color: var(--white);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.18),
-    0 0 0 0 var(--glow);
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 10px 28px -12px rgb(37 99 235 / 0.75);
 }
 
 .btn--primary:hover {
   background-color: var(--blue-hover);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.22),
-    0 8px 28px -6px var(--glow);
+    inset 0 1px 0 rgb(255 255 255 / 0.26),
+    0 14px 34px -12px rgb(59 130 246 / 0.85);
 }
 
+/* Secondaire : verre obsidienne, le filet s'éclaire au survol */
 .btn--secondary {
-  border-color: var(--line-strong);
+  border-color: var(--glass-border-hover);
+  background-color: rgb(255 255 255 / 0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--ink);
 }
 
 .btn--secondary:hover {
-  border-color: var(--ink);
-  background-color: var(--ink);
-  color: var(--paper);
+  border-color: rgb(180 210 255 / 0.6);
+  background-color: rgb(255 255 255 / 0.09);
 }
 
 .btn--light {
