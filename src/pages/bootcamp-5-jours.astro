@@ -1,0 +1,302 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionHead from '../components/SectionHead.astro';
+import DataTable from '../components/DataTable.astro';
+import Method from '../components/Method.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import Icon from '../components/Icon.astro';
+import { href } from '../i18n/routes';
+
+const tracks = [
+  {
+    id: 'reversibilite',
+    title: 'Parcours A — Réversibilité et cloud souverain',
+    goal: 'Prouver la portabilité d’une architecture critique (NIS2 / DORA).',
+    work: 'Cartographie des services Azure vers un cloud privé ou souverain (OpenStack, VMware, Proxmox, SecNumCloud), identification explicite des écarts de sécurité, proposition de contrôles compensatoires et plan de sortie chiffré.',
+    deliverables: [
+      'Tableau de correspondance multi-cloud et écarts de sécurité',
+      'Architecture cible et contrôles compensatoires documentés',
+      'Plan de sortie (Exit Plan) chiffré pour le comité de direction',
+    ],
+  },
+  {
+    id: 'agents-ia',
+    title: 'Parcours B — Gouvernance et Red-Team d’agents IA',
+    goal: 'Encadrer des agents IA outillés avant la mise en production (ISO 42001 / EU AI Act).',
+    work: 'Attribution d’identités dédiées par agent, définition des scopes minimaux par outil MCP ou API, validation humaine sur les actions irréversibles, exécution d’une suite adversariale Promptfoo en laboratoire sur données synthétiques et rédaction du playbook d’incident.',
+    deliverables: [
+      'Matrice d’identités, scopes et points d’approbation humaine',
+      'Suite de régression Red-Team Promptfoo intégrable en CI/CD',
+      'Playbook de réponse à incident (agent ou jeton compromis)',
+    ],
+  },
+  {
+    id: 'zero-trust-iam',
+    title: 'Parcours C — Identité Zero-Trust et élimination des secrets',
+    goal: 'Supprimer les secrets statiques et durcir les accès à privilèges (ISO 27001 / Entra ID).',
+    work: 'Inventaire des identités non-humaines (Service Principals, clés API, jetons SAS), plan de migration vers les identités managées et la fédération OIDC, durcissement par passkeys FIDO2 et règles de séparation des tâches (SoD).',
+    deliverables: [
+      'Scorecard de maturité Zero-Trust et inventaire des identités non-humaines',
+      'Plan priorisé d’élimination des secrets statiques',
+      'Règles de séparation des tâches et procédure de revue d’accès',
+    ],
+  },
+];
+
+const schedule = [
+  { title: 'Jour 1 — Cadrage et conformité', text: 'Périmètre du cas critique, pré-classification EU AI Act et matrice d’écarts ISO 27001 / ISO 42001 / NIS2.' },
+  { title: 'Jour 2 — Identités et Zero-Trust', text: 'Scorecard Zero-Trust, plan d’élimination des secrets et matrice d’identités et permissions d’agents IA.' },
+  { title: 'Jour 3 — Architecture et pilote isolé', text: 'Modélisation des menaces STRIDE, dossier de décisions (ADR) et déploiement d’un pilote isolé sans secret statique.' },
+  { title: 'Jour 4 — Red-Team et exercice de crise', text: 'Exécution de la suite Promptfoo en laboratoire (données synthétiques uniquement) et validation du playbook d’incident.' },
+  { title: 'Jour 5 — Restitution COMEX', text: 'Démonstration en direct, preuves avant/après, chiffrage TCO (trois scénarios) et feuille de route à 30, 60 et 90 jours.' },
+];
+
+const pricing = [
+  {
+    tier: 'Pilote fondateur (2 premiers dossiers)',
+    audience: 'PME, ETI ou Fintech partenaire',
+    price: '8 500 € HT',
+    scope: 'Bootcamp complet de 5 jours en échange d’une étude de cas chiffrée (anonymisée ou nommée).',
+  },
+  {
+    tier: 'Standard entreprise',
+    audience: 'ETI, éditeurs SaaS B2B, ESN (50 à 1 000 personnes)',
+    price: '15 000 € HT',
+    scope: 'Bootcamp de 5 jours, 4 livrables normalisés, suite Promptfoo CI/CD et point de suivi à J+30.',
+  },
+  {
+    tier: 'Secteur régulé et grand compte',
+    audience: 'Banque, assurance, santé, OIV (NIS2 / DORA)',
+    price: '24 000 € HT',
+    scope: 'Bootcamp de 5 jours, atelier conformité étendu, Exit Plan multi-cloud complet et restitution COMEX.',
+  },
+];
+
+const guardrails = [
+  {
+    title: 'Données synthétiques en laboratoire',
+    text: 'Les tests adversariaux (Promptfoo / OWASP LLM) sont exécutés uniquement en environnement autorisé par écrit, avec des jeux de données synthétiques et des canaris bénins.',
+  },
+  {
+    title: 'Cadrage technique, pas d’avis juridique',
+    text: 'Les matrices ISO 27001, ISO 42001, NIS2 et EU AI Act préparent votre audit externe et se confirment avec votre conseil juridique ou organisme certificateur.',
+  },
+  {
+    title: 'Vos fournisseurs restent en place',
+    text: 'Microsoft Entra ID, Azure, AWS ou vos clouds privés ne sont pas remplacés : le Bootcamp identifie les angles morts, supprime les secrets statiques et documente la réversibilité.',
+  },
+];
+
+const siteOrigin = Astro.site ?? new URL('https://luxia-it.com');
+const bootcampUrl = new URL('/bootcamp-5-jours/', siteOrigin).href;
+const bootcampSchema = {
+  '@type': 'Service',
+  '@id': `${bootcampUrl}#service`,
+  name: 'Bootcamp Luxia 5 Jours',
+  serviceType: 'Architecture cybersécurité, réversibilité cloud souverain, gouvernance et Red-Team d’agents IA',
+  url: bootcampUrl,
+  provider: { '@id': new URL('/#organisation', siteOrigin).href },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Parcours du Bootcamp Luxia 5 Jours',
+    itemListElement: tracks.map((t) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: t.title,
+        description: `${t.goal} ${t.work}`,
+      },
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title="Bootcamp 5 Jours"
+  description="Bootcamp Luxia 5 Jours : réversibilité cloud souverain (NIS2/DORA), gouvernance et Red-Team d’agents IA (ISO 42001/AI Act) ou Zero-Trust IAM, avec preuves vérifiables."
+  crumbs={[{ label: 'Services', href: href('services') }, { label: 'Bootcamp 5 Jours' }]}
+  world="advisory"
+  schema={bootcampSchema}
+>
+  <PageHead
+    crumbs={[{ label: 'Services', href: href('services') }, { label: 'Bootcamp 5 Jours' }]}
+    kicker="Offre forfaitaire · 5 jours ouvrés"
+    title="Bootcamp Luxia 5 Jours : passez du blocage sécurité à une architecture prouvée"
+    lead="En une semaine sur un cas réel, un architecte principal débloque vos sujets critiques — réversibilité cloud souverain, gouvernance d’agents IA ou élimination des secrets IAM — avec des preuves vérifiables prêtes pour le COMEX."
+    photo={{
+      src: '/images/phase-advisory-studio.jpg',
+      alt: 'Architectes analysant des dossiers de sécurité et des matrices de conformité dans un bureau vitré.',
+      caption: 'Format intensif sur 5 jours : chaque journée se conclut par un livrable technique vérifiable.',
+      focal: 'top',
+    }}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href={`${href('contact')}?sujet=bootcamp`}>Réserver 30 min de cadrage</a>
+      <a class="more" href="#tarifs">Voir les tarifs forfaitaires <Icon name="arrow-down" size={16} /></a>
+    </Fragment>
+  </PageHead>
+
+  <section class="section section--alt" aria-labelledby="parcours-title">
+    <div class="wrap">
+      <SectionHead
+        id="parcours-title"
+        index="01"
+        kicker="Parcours"
+        title="Trois parcours ciblés selon votre priorité"
+        lead="Un périmètre précis dès le premier jour, pour livrer des résultats exploitables plutôt qu’une étude générique."
+      />
+      <ol class="boot">
+        {
+          tracks.map((t) => (
+            <li class="boot__item" id={t.id}>
+              <div class="boot__id">
+                <h3 class="t-h3">{t.title}</h3>
+                <p class="boot__goal">{t.goal}</p>
+              </div>
+              <div class="boot__body">
+                <p>{t.work}</p>
+                <div>
+                  <p class="kicker boot__label">Preuves livrées</p>
+                  <ul class="boot__deliv">
+                    {t.deliverables.map((d) => (
+                      <li>
+                        <Icon name="check" size={16} />
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="deroule-title">
+    <div class="wrap">
+      <SectionHead
+        id="deroule-title"
+        index="02"
+        kicker="Déroulé"
+        title="Cinq jours, cinq preuves vérifiables"
+        lead="Chaque étape se clôt sur un livrable écrit ou un test exécuté, jusqu’à la restitution au comité de direction."
+      />
+      <Method steps={schedule} />
+    </div>
+  </section>
+
+  <section class="section section--alt" id="tarifs" aria-labelledby="tarifs-title">
+    <div class="wrap">
+      <SectionHead
+        id="tarifs-title"
+        index="03"
+        kicker="Tarification"
+        title="Trois paliers forfaitaires, sans surprise"
+        lead="Le périmètre exact et la matrice de responsabilités sont validés par écrit avant le démarrage."
+      />
+      <DataTable
+        caption="Tarification forfaitaire du Bootcamp Luxia 5 Jours"
+        columns={[
+          { key: 'tier', label: 'Palier' },
+          { key: 'audience', label: 'Organisation cible' },
+          { key: 'price', label: 'Forfait HT' },
+          { key: 'scope', label: 'Périmètre inclus' },
+        ]}
+        rows={pricing}
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="garde-fous-title">
+    <div class="wrap">
+      <SectionHead
+        id="garde-fous-title"
+        index="04"
+        kicker="Garde-fous"
+        title="Cadre d’intervention et limites explicites"
+      />
+      <ul class="ruled ruled--3">
+        {
+          guardrails.map((g) => (
+            <li>
+              <h3 class="ruled__title">{g.title}</h3>
+              <p class="ruled__text">{g.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBlock
+    title="Planifier un échange de cadrage de 30 minutes"
+    text="Décrivez votre cas prioritaire (réversibilité NIS2/DORA, agents IA ou identités Entra ID) : nous validons la pertinence du Bootcamp avant tout engagement."
+    href={`${href('contact')}?sujet=bootcamp`}
+    label="Demander un cadrage"
+    secondary={{ href: href('trust'), label: 'Consulter le Centre de confiance' }}
+  />
+</BaseLayout>
+
+<style>
+  .boot__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px var(--gap);
+    padding-block: 32px 36px;
+    border-top: 1px solid var(--line);
+  }
+
+  .boot__id {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .boot__goal {
+    color: var(--ink-3);
+  }
+
+  .boot__body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 46rem;
+  }
+
+  .boot__label {
+    margin-bottom: 10px;
+  }
+
+  .boot__deliv {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .boot__deliv li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    color: var(--ink);
+  }
+
+  .boot__deliv :global(svg) {
+    flex: none;
+    align-self: center;
+    color: var(--blue);
+  }
+
+  #tarifs :global(th:nth-child(3)),
+  #tarifs :global(td:nth-child(3)) {
+    white-space: nowrap;
+  }
+
+  @media (min-width: 1024px) {
+    .boot__item {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+  }
+</style>

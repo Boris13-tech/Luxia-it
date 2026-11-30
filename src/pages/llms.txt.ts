@@ -22,6 +22,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [Architecture d’exécution souveraine](${abs('/architectures/plateforme-execution/')}): Continuité hybride, sites distants et reprise d’activité.`,
     '',
     '## Conseil, architectures et cas d’usage',
+    `- [Bootcamp Luxia 5 Jours](${abs('/bootcamp-5-jours/')}): Offre forfaitaire en 5 jours ouvrés (réversibilité cloud souverain NIS2/DORA, gouvernance et Red-Team d’agents IA Promptfoo, ou Zero-Trust IAM/OIDC) avec preuves vérifiables.`,
     `- [Services et missions d’architecture](${abs('/services/')}): Cadrage, architecture, intégration, migration, exploitation et sécurité opérationnelle (IAM, Microsoft Entra ID, Azure Landing Zones, DevSecOps OIDC, IA gouvernée).`,
     `- [Cas d’usage opérationnels](${abs('/solutions/')}): Réponses techniques aux risques d’accès, comptes à privilèges, séparation des tâches et agents IA.`,
     `- [Modèles de déploiement et d’architecture](${abs('/architectures/')}): Comparaison factuelle des modes opéré, hybride et sur site.`,

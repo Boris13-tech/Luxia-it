@@ -12,6 +12,7 @@ export const routes = Object.freeze({
   key: { fr: '/plateformes/luxia-key/', en: '/en/platforms/luxia-key/' },
   alma: { fr: '/plateformes/alma/', en: '/en/platforms/alma/' },
   services: { fr: '/services/', en: '/en/services/' },
+  bootcamp: { fr: '/bootcamp-5-jours/' },
   architectures: { fr: '/architectures/', en: '/en/architectures/' },
   runtime: { fr: '/architectures/plateforme-execution/', en: '/en/architectures/runtime-platform/' },
   labs: { fr: '/labs/', en: '/en/labs/' },

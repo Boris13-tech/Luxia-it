@@ -158,6 +158,11 @@
       "source": "/:locale(fr|en|zh)/contact/",
       "destination": "/contact/",
       "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
     }
   ],
   "headers": [
