@@ -10,11 +10,13 @@ export interface IndexItem {
 }
 interface Props {
   items: readonly IndexItem[];
+  /** Titres longs (guides, documents) : corps plus petit. */
+  compact?: boolean;
 }
-const { items } = Astro.props;
+const { items, compact = false } = Astro.props;
 ---
 
-<ul>
+<ul class:list={[compact && 'compact']}>
   {
     items.map((o) => (
       <li class="offer">
@@ -50,6 +52,12 @@ const { items } = Astro.props;
     line-height: 1;
     letter-spacing: -0.042em;
     transition: transform 320ms var(--ease);
+  }
+
+  .compact .offer__name {
+    font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.028em;
   }
 
   /* Toute la ligne est cliquable, un seul lien pour le clavier */

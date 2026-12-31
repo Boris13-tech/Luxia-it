@@ -43,6 +43,7 @@ Thèse : « Vos identités vous appartiennent. » Une idée par écran, dite en 
 
 - Conteneur de 1 400 px, filets de 1 px, angles de 2 px. Une carte seulement pour isoler un objet. Aucun défilement horizontal à 320 px.
 - Chaque produit ouvre sur sa thèse (`Thesis.astro`) ; les prototypes montrent leur contrôle (`Gate.astro`) dans le langage de la carte : ce qui est accordé passe, le reste s'arrête.
+- Une même information ne paraît qu'une fois par page ; les détails de référence sont repliés.
 - Une offre est une ligne entière cliquable, avec un seul lien pour le clavier.
 
 ## Mouvement

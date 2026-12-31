@@ -7,7 +7,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import SectionHead from '../components/SectionHead.astro';
-import EvidenceScale from '../components/EvidenceScale.astro';
+import Thesis from '../components/Thesis.astro';
+import Icon from '../components/Icon.astro';
 import Timeline from '../components/Timeline.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import { facts } from '../data/facts';
@@ -27,12 +28,6 @@ const beliefs = [
     title: 'Contrôle, au sens de la trace',
     text: 'Chaque décision d’administration laisse une trace que son auteur ne peut pas réécrire.',
   },
-];
-
-const rules = [
-  'Un changement fusionné ne vaut pas preuve.',
-  'Aucune affirmation de conformité qui n’a pas été démontrée.',
-  'Ce qui manque est consigné, pas dissimulé.',
 ];
 
 const certifications = facts.company.certifications;
@@ -64,13 +59,28 @@ const landmarks = [
     lead="Luxia-IT conseille les entreprises sur leurs identités et leurs accès. Nous construisons aussi notre propre plateforme, LUXIA Identity, et nous disons exactement où elle en est."
   />
 
-  <section class="section" id="vision" aria-labelledby="vision-title">
+  <div id="vision">
+    <Thesis
+      id="vision-title"
+      set="Un fournisseur peut prouver une identité."
+      claim="L’identité d’une organisation doit lui appartenir."
+    >
+      <p class="t-lead">
+        C’est ce que nous défendons en mission, et ce que LUXIA Identity met en pratique : le registre reste au cœur, chaque
+        fournisseur est un adaptateur remplaçable.
+      </p>
+    </Thesis>
+  </div>
+
+  <section class="section section--alt" id="preuve" aria-labelledby="preuve-title">
     <div class="wrap">
       <SectionHead
-        id="vision-title"
-        title="L’identité d’une organisation doit lui appartenir"
-        lead="Un fournisseur d’identité prouve qui est une personne ; il ne devrait posséder ni son compte, ni ses droits, ni son historique. LUXIA Identity garde ce registre au cœur et traite chaque fournisseur comme un adaptateur remplaçable."
-      />
+        id="preuve-title"
+        title="Trois principes, appliqués à nous-mêmes"
+        lead="Un changement fusionné ne vaut pas preuve. Ce qui manque est consigné, pas dissimulé."
+      >
+        <a class="more" href={href('trust')}>Notre échelle de preuve <Icon name="arrow-right" size={18} /></a>
+      </SectionHead>
       <ul class="ruled ruled--3">
         {
           beliefs.map((b) => (
@@ -81,19 +91,6 @@ const landmarks = [
           ))
         }
       </ul>
-    </div>
-  </section>
-
-  <section class="section section--alt" id="preuve" aria-labelledby="preuve-title">
-    <div class="wrap">
-      <SectionHead
-        id="preuve-title"
-        title="Une échelle de preuve, appliquée à tout"
-        lead="Nos dépôts suivent chaque capacité sur une échelle de maturité. Ce site en reprend les niveaux, sans les arrondir."
-      >
-        <ul class="plain">{rules.map((r) => <li>{r}</li>)}</ul>
-      </SectionHead>
-      <EvidenceScale />
     </div>
   </section>
 
@@ -109,50 +106,49 @@ const landmarks = [
   </section>
 
   <section class="section section--alt" id="limites" aria-labelledby="limites-title">
-    <div class="wrap">
-      <SectionHead id="limites-title" title="Ce que nous ne revendiquons pas">
-        <ul class="plain">{notClaimed.map((n) => <li>{n}</li>)}</ul>
+    <div class="wrap duo">
+      <div>
+        <SectionHead id="limites-title" title="Ce que nous ne revendiquons pas">
+          <ul class="plain">{notClaimed.map((n) => <li>{n}</li>)}</ul>
+          {
+            certifications.length > 0 && (
+              <>
+                <h3 class="t-h4">Certifications obtenues</h3>
+                <ul class="plain">{certifications.map((c) => <li>{c}</li>)}</ul>
+              </>
+            )
+          }
+        </SectionHead>
+      </div>
+      <div id="reperes">
+        <SectionHead id="reperes-title" title="Luxia-IT en bref">
+          <dl class="facts">
+            {
+              landmarks.map((l) => (
+                <div>
+                  <dt>{l.key}</dt>
+                  <dd>{l.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </SectionHead>
         {
-          certifications.length > 0 && (
-            <>
-              <h3 class="t-h4">Certifications obtenues</h3>
-              <ul class="plain">{certifications.map((c) => <li>{c}</li>)}</ul>
-            </>
+          facts.company.leaders.length > 0 && (
+            <div class="leaders">
+              <h3 class="t-h3">Direction</h3>
+              <ul class="ruled ruled--3">
+                {facts.company.leaders.map((person) => (
+                  <li>
+                    <p class="ruled__title">{person.name}</p>
+                    <p class="ruled__text">{person.role}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )
         }
-      </SectionHead>
-    </div>
-  </section>
-
-  <section class="section" id="reperes" aria-labelledby="reperes-title">
-    <div class="wrap">
-      <SectionHead id="reperes-title" title="Luxia-IT en bref">
-        <dl class="facts">
-          {
-            landmarks.map((l) => (
-              <div>
-                <dt>{l.key}</dt>
-                <dd>{l.value}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </SectionHead>
-      {
-        facts.company.leaders.length > 0 && (
-          <div class="leaders">
-            <h3 class="t-h3">Direction</h3>
-            <ul class="ruled ruled--3">
-              {facts.company.leaders.map((person) => (
-                <li>
-                  <p class="ruled__title">{person.name}</p>
-                  <p class="ruled__text">{person.role}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )
-      }
+      </div>
     </div>
   </section>
 
@@ -193,6 +189,18 @@ const landmarks = [
 
   .leaders h3 {
     margin-bottom: 16px;
+  }
+
+  .duo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px var(--gap);
+  }
+
+  @media (min-width: 1024px) {
+    .duo {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (min-width: 720px) {

@@ -43,7 +43,7 @@ export const ui: Record<Locale, Ui> = {
     navItems: [
       { id: 'services', label: 'Conseil' },
       { id: 'bootcamp', label: 'Bootcamp' },
-      { id: 'identity', label: 'LUXIA Identity' },
+      { id: 'platforms', label: 'Plateformes' },
       { id: 'trust', label: 'Preuves' },
       { id: 'resources', label: 'Ressources' },
       { id: 'company', label: 'Entreprise' },
@@ -60,9 +60,11 @@ export const ui: Record<Locale, Ui> = {
         ],
       },
       {
-        title: 'LUXIA Identity',
+        title: 'Plateformes',
         links: [
-          { id: 'identity', label: 'La plateforme' },
+          { id: 'identity', label: 'LUXIA Identity' },
+          { id: 'key', label: 'LUXIA Key, prototype' },
+          { id: 'alma', label: 'ALMA, prototype' },
           { id: 'solutions', label: 'Cas d’usage' },
           { id: 'platforms', label: 'Périmètre et état' },
           { id: 'trust', label: 'Preuves et limites' },
@@ -73,8 +75,6 @@ export const ui: Record<Locale, Ui> = {
         links: [
           { id: 'company', label: 'À propos' },
           { id: 'labs', label: 'Labs' },
-          { id: 'key', label: 'LUXIA Key, prototype' },
-          { id: 'alma', label: 'ALMA, prototype' },
           { id: 'careers', label: 'Carrières' },
           { id: 'contact', label: 'Contact' },
         ],

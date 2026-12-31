@@ -364,24 +364,6 @@ main:focus {
   outline-color: var(--blue-light);
 }
 
-/* Feuille blanche posée sur le bleu nuit : jetons clairs rétablis */
-.sheet {
-  --ink: #0b1322;
-  --ink-2: #46556e;
-  --ink-3: #56657d;
-  --line: #cbd6e5;
-  --link: #1a52a6;
-  --surface: #ffffff;
-  padding: clamp(20px, 2.6vw, 36px);
-  border-radius: var(--radius);
-  color: var(--ink-2);
-  background-color: var(--surface);
-}
-
-.night .sheet :focus-visible {
-  outline-color: var(--blue);
-}
-
 /* Typographie ------------------------------------------------------------- */
 
 .t-display {
