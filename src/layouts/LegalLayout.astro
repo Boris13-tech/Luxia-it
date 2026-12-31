@@ -6,29 +6,27 @@
  * Chaque section passée dans `toc` doit exister dans la page (h2 avec cet id) :
  * le test des liens internes le vérifie.
  */
-import BaseLayout, { type WorldName } from './BaseLayout.astro';
+import BaseLayout from './BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import { facts, formatDate } from '../data/facts';
 
 interface Props {
   title: string;
   description: string;
-  kicker?: string | undefined;
   lead?: string | undefined;
   /** Date ISO de dernière mise à jour du texte. */
   updated: string;
   toc: readonly { id: string; label: string }[];
   /** Historique des modifications importantes, du plus récent au plus ancien. */
   history: readonly { date: string; text: string }[];
-  world?: WorldName | undefined;
 }
 
-const { title, description, kicker = 'Informations légales', lead, updated, toc, history, world = 'editorial' } = Astro.props;
+const { title, description, lead, updated, toc, history } = Astro.props;
 const { email, phone, phoneHref } = facts.contact;
 ---
 
-<BaseLayout title={title} description={description} crumbs={[{ label: title }]} world={world}>
-  <PageHead crumbs={[{ label: title }]} kicker={kicker} title={title} lead={lead}>
+<BaseLayout title={title} description={description} crumbs={[{ label: title }]}>
+  <PageHead crumbs={[{ label: title }]} title={title} lead={lead}>
     <p class="t-meta">Dernière mise à jour : <time datetime={updated}>{formatDate(updated)}</time></p>
   </PageHead>
   <section class="section">
@@ -101,7 +99,7 @@ const { email, phone, phoneHref } = facts.contact;
     height: 6px;
     margin-top: 0.55em;
     border-radius: 50%;
-    background-color: var(--terra);
+    background-color: var(--line-strong);
   }
 
   .legal__toc a {
@@ -145,7 +143,6 @@ const { email, phone, phoneHref } = facts.contact;
   }
 
   .legal__history time {
-    font-family: var(--mono);
     font-size: var(--fs-meta);
     color: var(--ink-3);
   }

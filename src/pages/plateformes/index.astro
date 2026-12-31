@@ -1,236 +1,133 @@
 ---
+/** Périmètre : une plateforme, ses fonctions avec leur niveau de preuve, et les prototypes des Labs. */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import SectionHead from '../../components/SectionHead.astro';
-import UnifiedStackMatrix from '../../components/UnifiedStackMatrix.astro';
-import EvidenceScale from '../../components/EvidenceScale.astro';
+import ClaimList from '../../components/ClaimList.astro';
 import StageTag from '../../components/StageTag.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import Icon from '../../components/Icon.astro';
 import { facts, formatDate } from '../../data/facts';
-import { platformHref, platforms } from '../../data/platforms';
+import { getPlatform, platformHref, type Claim } from '../../data/platforms';
 import { href } from '../../i18n/routes';
 
-const relations = [
+const identity = getPlatform('luxia-identity');
+const prototypes = [getPlatform('luxia-key'), getPlatform('alma')];
+
+const functions: readonly Claim[] = [
   {
-    name: 'LUXIA Key authentifie et valide',
-    text: 'Compagnon de LUXIA Identity sur le terrain : l’utilisateur prouve sa présence par passkey WebAuthn et approuve les accès sensibles en temps réel sur entreprise ou LUXIA Key for User.',
+    title: 'Registre des identités',
+    text: 'Personnes, comptes, charges de travail et agents, avec leur cycle de vie : arrivée, mobilité, suspension, départ.',
+    level: 'production',
   },
   {
-    name: 'LUXIA Identity & Policy gouvernent',
-    text: 'Le registre central conserve les personnes, les rôles, les règles de séparation des tâches et les autorisations contextuelles pour les applications et API.',
+    title: 'Règles d’accès (LUXIA Policy)',
+    text: 'Droits explicites, revues d’accès et séparation des tâches, contrôlée sur les nouvelles attributions.',
+    level: 'production',
   },
   {
-    name: 'Trust Graph, Runtime & Trust Ledger soutiennent l’échelle',
-    text: 'L’architecture étend la confiance aux partenaires externes, prépare l’exécution souveraine et scelle l’historique d’audit en ajout seul.',
+    title: 'Fédération (LUXIA Trust Graph)',
+    text: 'Microsoft Entra ID se branche aujourd’hui, organisation par organisation.',
+    level: 'production',
   },
   {
-    name: 'ALMA / LUXIA AI Security encadre les agents',
-    text: 'Un agent IA agit comme une identité dédiée : outils déclarés, délégation bornée, approbation humaine avant toute action critique et trace complète.',
+    title: 'Fédération, autres fournisseurs OIDC',
+    text: 'Un moteur commun, dont Microsoft deviendrait un profil parmi d’autres.',
+    level: 'designed',
+  },
+  {
+    title: 'Trace (LUXIA Trust Ledger)',
+    text: 'Un journal que l’application ne peut ni modifier ni supprimer.',
+    level: 'production',
+  },
+  {
+    title: 'Trace vérifiable par un tiers',
+    text: 'Un journal dont toute altération se détecterait, au-delà de l’ajout seul.',
+    level: 'target',
+  },
+  {
+    title: 'Exécution sur site ou souveraine (LUXIA Sovereign Runtime)',
+    text: 'Une architecture de référence, sans déploiement à ce jour.',
+    level: 'target',
   },
 ];
 ---
 
 <BaseLayout
-  title="Les six produits LUXIA"
-  description="Architecture complète de la suite LUXIA : LUXIA Identity, LUXIA Key, Policy, Trust Graph, Sovereign Runtime, Trust Ledger et AI Security (ALMA)."
+  title="Plateforme LUXIA : périmètre et état"
+  description="Une plateforme, LUXIA Identity, et deux prototypes des Labs, LUXIA Key et ALMA. Ce qui est en production, ce qui est conçu, ce qui est seulement visé."
   crumbs={[{ label: 'Plateformes' }]}
-  world="architecture"
 >
   <PageHead
     crumbs={[{ label: 'Plateformes' }]}
-    title="Les six produits de l’architecture LUXIA"
-    lead="De l’identité souveraine avec LUXIA Key jusqu’à la gouvernance opérationnelle des agents IA : une architecture cohérente dont chaque couche indique sans ambiguïté son état d’avancement et son niveau de preuve."
-    photo={{
-      src: '/images/phase-architecture-team.jpg',
-      alt: 'Un architecte principal présente les six niveaux de l’architecture sur écran à des ingénieurs.',
-      caption: 'Conception et alignement des six couches techniques : identité, politique d’accès, fédération, exécution souveraine, trace et supervision IA.',
-      focal: 'top',
-    }}
+    title="Une plateforme, deux prototypes"
+    lead="LUXIA Identity est la plateforme que nous construisons. LUXIA Key et ALMA sont des travaux des Labs. Cette page dit ce que chacun fait réellement."
   >
-    <p class="t-meta">Revue technique des preuves le <time datetime={facts.evidenceAsOf}>{formatDate(facts.evidenceAsOf)}</time></p>
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href={href('identity')}>Voir LUXIA Identity</a>
+      <a class="btn btn--secondary" href="#labs">Voir les prototypes</a>
+    </Fragment>
   </PageHead>
 
-  <section class="section" id="architecture-unifiee" aria-labelledby="stack-full-title">
+  <section class="section" id="etat" aria-labelledby="etat-title">
     <div class="wrap">
-      <SectionHead
-        id="stack-full-title"
-        title="Cartographie complète des six niveaux et des trois piliers"
-        lead="Vue d’ensemble des briques technologiques, de leurs périmètres couverts et des capacités implémentées ou en conception."
-      />
-      <UnifiedStackMatrix />
+      <SectionHead id="etat-title" title="LUXIA Identity, fonction par fonction" lead={identity.summary}>
+        <StageTag stage={identity.stage} />
+        <p>{identity.stageNote}</p>
+      </SectionHead>
+      <ClaimList claims={functions} />
+      <p class="t-small after">
+        Policy, Trust Graph, Trust Ledger et Sovereign Runtime désignent des fonctions ou des architectures de LUXIA
+        Identity, pas des produits séparés. Preuves lues le{' '}
+        <time datetime={facts.evidenceAsOf}>{formatDate(facts.evidenceAsOf)}</time>.
+      </p>
     </div>
   </section>
 
-  <section class="section section--alt" id="etat" aria-labelledby="etat-title">
+  <section class="section section--alt" id="labs" aria-labelledby="labs-title">
     <div class="wrap">
       <SectionHead
-        id="etat-title"
-        title="Fiches détaillées des trois produits phares"
-        lead="Accès aux spécifications complètes, limites connues et architecture interne de LUXIA Identity, LUXIA Key et ALMA."
+        id="labs-title"
+        title="Les prototypes des Labs"
+        lead="Ils servent à éprouver des idées. Aucun n’est distribué ni proposé à la vente."
       />
-
-      <ul class="plist">
+      <ul class="ruled ruled--2">
         {
-          platforms.map((p) => (
-            <li class="plist__item">
-              <div class="plist__head">
-                <a class="plist__link" href={platformHref(p.slug)}>
-                  <h3>{p.name}</h3>
-                  <Icon name="arrow-up-right" size={20} stroke={1.6} />
-                </a>
-                <StageTag stage={p.stage} />
-              </div>
-              <p class="plist__role">{p.role}</p>
-              <p class="plist__tagline">{p.summary}</p>
-              <p class="plist__note">{p.stageNote}</p>
-              <p class="plist__action">
-                <a class="more" href={platformHref(p.slug)}>
-                  <span>Explorer {p.name}</span>
-                  <Icon name="arrow-right" size={16} />
-                </a>
-              </p>
+          prototypes.map((p) => (
+            <li class="proto">
+              <h3 class="t-h3">{p.name}</h3>
+              <StageTag stage={p.stage} />
+              <p>{p.summary}</p>
+              <p class="t-small">{p.stageNote}</p>
+              <a class="more" href={platformHref(p.slug)}>
+                {p.name}, capacités et limites <Icon name="arrow-right" size={16} />
+              </a>
             </li>
           ))
         }
       </ul>
-    </div>
-  </section>
-
-  <section class="section" id="relations" aria-labelledby="relations-title">
-    <div class="wrap">
-      <SectionHead
-        id="relations-title"
-        title="Comment les composants s’articulent"
-        lead="Séparation claire entre ce qui prouve, ce qui autorise, ce qui exécute et ce qui trace."
-      />
-      <ul class="rel-list ruled">
-        {
-          relations.map((r) => (
-            <li>
-              <h3>{r.name}</h3>
-              <p>{r.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section--alt" id="echelle" aria-labelledby="echelle-title">
-    <div class="wrap">
-      <SectionHead
-        id="echelle-title"
-        title="Échelle de preuve et de maturité"
-        lead="Chaque affirmation technique sur ce site est qualifiée selon sa réalité opérationnelle mesurable."
-      />
-      <EvidenceScale />
     </div>
   </section>
 
   <CtaBlock
-    title="Évaluer la suite sur votre périmètre"
-    text="Échangez avec nos architectes sur la brique LUXIA adaptée à votre contexte, en déploiement pilote ou en mission de conseil."
-    href={`${href('contact')}?sujet=plateformes`}
-    label="Planifier un cadrage"
-    secondary={{ href: href('key'), label: 'Découvrir LUXIA Key' }}
+    title="Voir LUXIA Identity sur vos cas"
+    text="Une démonstration sur vos situations réelles, avec ce que la plateforme ne fait pas encore."
+    href={`${href('contact')}?sujet=demo`}
+    label="Demander une démonstration"
+    secondary={{ href: href('trust'), label: 'Preuves et limites' }}
   />
 </BaseLayout>
 
 <style>
-  .plist {
+  .after {
+    max-width: 46rem;
+    margin-top: 20px;
+  }
+
+  .proto {
     display: flex;
     flex-direction: column;
-    border-top: 1px solid var(--line);
-  }
-
-  .plist__item {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding-block: clamp(24px, 3.2vw, 36px);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .plist__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 20px;
-  }
-
-  .plist__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--ink);
-    text-decoration: none;
-  }
-
-  .plist__link h3 {
-    font-family: var(--display);
-    font-size: var(--fs-h2);
-    font-weight: 600;
-  }
-
-  .plist__link:hover {
-    color: var(--link);
-  }
-
-  .plist__role {
-    font-family: var(--mono);
-    font-size: var(--fs-meta);
-    color: var(--link);
-  }
-
-  .plist__tagline {
-    max-width: 56rem;
-    font-size: var(--fs-lead);
-    color: var(--ink);
-  }
-
-  .plist__note {
-    max-width: 56rem;
-    font-size: var(--fs-small);
-    color: var(--ink-2);
-  }
-
-  .plist__action {
-    margin-top: 6px;
-  }
-
-  .rel-list {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0 var(--gap);
-    border-top: 1px solid var(--line);
-  }
-
-  .rel-list li {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding-block: clamp(20px, 2.5vw, 28px);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .rel-list h3 {
-    font-family: var(--display);
-    font-size: var(--fs-h4);
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .rel-list p {
-    font-size: var(--fs-small);
-    line-height: 1.55;
-    color: var(--ink-2);
-  }
-
-  @media (min-width: 720px) {
-    .rel-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    align-items: flex-start;
+    gap: 12px;
   }
 </style>

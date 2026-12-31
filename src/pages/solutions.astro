@@ -16,24 +16,16 @@ const demo = `${href('contact')}?sujet=demo`;
 ---
 
 <BaseLayout
-  title="Solutions"
+  title="Cas d’usage de LUXIA Identity"
   description="Arrivées et départs, revues d’accès, séparation des tâches, connexion sans mot de passe, preuve pour l’audit : ce que LUXIA Identity règle, écran par écran."
-  crumbs={[{ label: 'Solutions' }]}
-  world="workbench"
+  crumbs={[{ label: 'Cas d’usage' }]}
 >
   <PageHead
-    crumbs={[{ label: 'Solutions' }]}
-    kicker="Solutions"
-    title="Les situations que LUXIA Identity règle"
-    lead="Cinq problèmes que rencontrent la plupart des organisations, et la façon dont la plateforme y répond aujourd’hui, avec ses limites."
-    photo={{
-      src: '/images/hero-command-briefing.jpg',
-      alt: 'Deux ingénieurs cybersécurité analysent ensemble la topologie d’accès et les situations d’exploitation sur un écran de studio.',
-      caption: 'Traitement concret des arrivées, départs, revues d’accès et séparations des tâches.',
-      focal: 'top',
-    }}
+    crumbs={[{ label: 'Cas d’usage' }]}
+    title="Cinq situations, et ce que LUXIA Identity en fait"
+    lead="Pour chaque situation : ce que la plateforme fait aujourd’hui, l’écran correspondant et ce qui n’est pas encore couvert."
   >
-    <nav class="jump" aria-label="Aller à une solution">
+    <nav class="jump" aria-label="Aller à un cas d’usage">
       <ul>
         {
           useCases.map((c) => (
@@ -86,7 +78,7 @@ const demo = `${href('contact')}?sujet=demo`;
     text="Décrivez-la : vos fournisseurs d’identité, vos applications, vos contraintes. Nous vous dirons si LUXIA Identity y répond, et sinon, ce que nous recommandons."
     href={demo}
     label="Demander une démonstration"
-    secondary={{ href: href('identity'), label: 'Découvrir le produit' }}
+    secondary={{ href: href('identity'), label: 'Voir LUXIA Identity' }}
   />
 </BaseLayout>
 
@@ -113,7 +105,7 @@ const demo = `${href('contact')}?sujet=demo`;
   .sol__label {
     font-size: var(--fs-meta);
     font-weight: 600;
-    color: var(--electric);
+    color: var(--ink);
   }
 
   .sol__situation {
@@ -141,7 +133,7 @@ const demo = `${href('contact')}?sujet=demo`;
     padding: 12px 14px;
     border: 1px solid var(--line);
     background: var(--ochre-tint);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    border-radius: var(--radius);
     font-size: var(--fs-small);
     color: var(--ink);
   }

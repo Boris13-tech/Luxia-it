@@ -1,3 +1,5 @@
+> **Historique.** Ces expériences ont été retirées du site le 31 décembre 2026 (direction « Le registre », voir [`CREATIVE_DIRECTION.md`](CREATIVE_DIRECTION.md)). Le code reste dans l'historique git.
+
 # Expériences signatures — réalisation et mesures (25 octobre 2026)
 
 Branche `feat/experience-cinematique`. Rien n'est déployé : la fusion dans `main` vaut mise en production et attend l'accord du propriétaire.

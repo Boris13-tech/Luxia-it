@@ -27,12 +27,12 @@ const { tone = 'color' } = Astro.props;
 </span>
 
 <style>
-  /* Thème sombre : emblème blanc et bleu clair (contrastes 19:1 et 9,5:1) */
+  /* Fond clair : jambe cobalt et jambe bleu clair */
   .logo {
-    --logo-dark: #ffffff;
+    --logo-dark: #1f5fbf;
     --logo-light: #8db3e8;
     --logo-name: var(--ink);
-    --logo-tagline: var(--link);
+    --logo-tagline: var(--ink-3);
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -74,14 +74,13 @@ const { tone = 'color' } = Astro.props;
   }
 
   .logo__tagline {
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: var(--logo-tagline);
   }
 
-  /* Fond sombre : emblème blanc et bleu clair (contrastes 15,7:1 et 8,7:1) */
+  /* Fond sombre (pied de page) : emblème blanc et bleu clair (contrastes 15,7:1 et 8,7:1) */
   .logo--reverse {
     --logo-dark: #ffffff;
     --logo-light: #8db3e8;

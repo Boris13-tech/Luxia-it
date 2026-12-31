@@ -8,7 +8,6 @@ import PageHead from './PageHead.astro';
 import SectionHead from './SectionHead.astro';
 import ClaimList from './ClaimList.astro';
 import ArchDiagram from './ArchDiagram.astro';
-import KeyDeviceShowcase from './KeyDeviceShowcase.astro';
 import DataTable from './DataTable.astro';
 import EvidenceScale from './EvidenceScale.astro';
 import LevelTag from './LevelTag.astro';
@@ -50,28 +49,7 @@ const sections = [
   { id: 'confiance', show: p.security.length + p.operations.length + p.deployment.length > 0 },
   { id: 'limites', show: p.limits.length > 0 },
 ].filter((s) => s.show);
-const n = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
 const alt = (id: string) => sections.findIndex((s) => s.id === id) % 2 === 1;
-const worldForSlug = p.slug === 'alma' ? 'ai-lab' : p.slug === 'luxia-key' ? 'key-studio' : 'command';
-const headPhoto =
-  p.slug === 'luxia-key'
-    ? {
-        src: '/images/phase-key-human-studio.jpg',
-        alt: 'Mains tenant un smartphone affichant la validation cryptographique LUXIA Key à côté d’un lecteur de poste en aluminium brossé dans un studio lumineux.',
-        caption: 'Prise en main réelle de LUXIA Key : passkey et validation hors bande sans mot de passe transmis.',
-      }
-    : p.slug === 'alma'
-      ? {
-          src: '/images/phase-ai-governance-human.jpg',
-          alt: 'Une responsable sécurité et un ingénieur IA examinent ensemble un point de contrôle humain avant d’autoriser une action critique.',
-          caption: 'Chaque action à risque proposée par ALMA attend une validation humaine explicite.',
-          focal: 'top' as const,
-        }
-      : {
-          src: '/images/hero-command-briefing.jpg',
-          alt: 'Deux ingénieurs cybersécurité analysent la topologie d’accès en studio.',
-          focal: 'top' as const,
-        };
 const siteOrigin = Astro.site ?? new URL(facts.brand.origin);
 const platformUrl = new URL(Astro.url.pathname, siteOrigin).href;
 const softwareSchema = {
@@ -79,7 +57,7 @@ const softwareSchema = {
   '@id': `${platformUrl}#software`,
   name: p.name,
   applicationCategory: 'SecurityApplication',
-  operatingSystem: p.slug === 'luxia-key' ? 'iOS, macOS, Windows, Linux' : 'Web, Cloud, Linux',
+  operatingSystem: 'Web',
   description: p.description,
   url: platformUrl,
   inLanguage: 'fr-FR',
@@ -88,20 +66,15 @@ const softwareSchema = {
 ---
 
 <BaseLayout
-  title={p.name}
+  title={`${p.name}, prototype des Labs`}
   description={p.description}
   crumbs={[{ label: 'Plateformes', href: href('platforms') }, { label: p.name }]}
-  universe={p.slug === 'alma' ? 'alma' : p.slug === 'luxia-key' ? 'key' : undefined}
-  world={worldForSlug}
   schema={softwareSchema}
 >
   <PageHead
-    kicker={p.role}
     title={p.name}
     lead={p.lead}
     crumbs={[{ label: 'Plateformes', href: href('platforms') }, { label: p.name }]}
-    scene={p.slug === 'alma' ? 'alma' : p.slug === 'luxia-key' ? 'key' : 'identity'}
-    photo={headPhoto}
   >
     <dl class="pstate">
       <div>
@@ -118,14 +91,14 @@ const softwareSchema = {
       </div>
     </dl>
     <Fragment slot="actions">
-      <a class="btn btn--primary" href={contact}>Demander une présentation</a>
+      <a class="btn btn--primary" href={contact}>Nous en parler</a>
       <a class="more" href="#echelle">Lire les niveaux de preuve <Icon name="arrow-down" size={16} /></a>
     </Fragment>
   </PageHead>
 
   <section class:list={['section', alt('probleme') && 'section--alt']} id="probleme" aria-labelledby="probleme-title">
     <div class="wrap">
-      <SectionHead id="probleme-title" index={n('probleme')} kicker="Le problème" title="Ce que la plateforme résout" lead={p.problem.intro} />
+      <SectionHead id="probleme-title" title="La question posée" lead={p.problem.intro} />
       <ul class="ruled ruled--3">
         {
           p.problem.points.map((pt) => (
@@ -150,13 +123,8 @@ const softwareSchema = {
 
   <section class:list={['section', alt('architecture') && 'section--alt']} id="architecture" aria-labelledby="architecture-title">
     <div class="wrap">
-      <SectionHead id="architecture-title" index={n('architecture')} kicker="Architecture" title="Comment elle est construite" />
+      <SectionHead id="architecture-title" title="Comment elle est construite" />
       <ArchDiagram title={`Architecture de ${p.name}`} {...p.diagram} />
-      {p.slug === 'luxia-key' && (
-        <div class="key-showcase-slot">
-          <KeyDeviceShowcase showLink={false} />
-        </div>
-      )}
     </div>
   </section>
 
@@ -166,12 +134,10 @@ const softwareSchema = {
         <div class="wrap">
           <SectionHead
             id="capacites-title"
-            index={n('capacites')}
-            kicker="Capacités"
             title="Ce qui fonctionne aujourd’hui"
             lead="Chaque capacité indique son niveau de preuve. Aucune n’est présentée au-delà de ce qui a été démontré."
           />
-          <ClaimList claims={p.capabilities.slice(0, VISIBLE)} columns={2} />
+          <ClaimList claims={p.capabilities.slice(0, VISIBLE)} />
           {
             p.capabilities.length > VISIBLE && (
               <details class="disclosure more-claims">
@@ -179,7 +145,7 @@ const softwareSchema = {
                   Voir {p.capabilities.length - VISIBLE === 1 ? 'l’autre' : `les ${p.capabilities.length - VISIBLE} autres`} capacités
                 </summary>
                 <div class="disclosure__body">
-                  <ClaimList claims={p.capabilities.slice(VISIBLE)} columns={2} />
+                  <ClaimList claims={p.capabilities.slice(VISIBLE)} />
                 </div>
               </details>
             )
@@ -195,12 +161,10 @@ const softwareSchema = {
         <div class="wrap">
           <SectionHead
             id="ensuite-title"
-            index={n('ensuite')}
-            kicker="Feuille de route"
             title="Ce qui n’est pas encore disponible"
             lead="Conçu ou visé, mais pas en service. Le niveau indique jusqu’où chaque élément est allé."
           />
-          <ClaimList claims={p.next.slice(0, VISIBLE)} columns={2} />
+          <ClaimList claims={p.next.slice(0, VISIBLE)} />
           {
             p.next.length > VISIBLE && (
               <details class="disclosure more-claims">
@@ -208,7 +172,7 @@ const softwareSchema = {
                   Voir {p.next.length - VISIBLE === 1 ? 'l’autre' : `les ${p.next.length - VISIBLE} autres`} éléments
                 </summary>
                 <div class="disclosure__body">
-                  <ClaimList claims={p.next.slice(VISIBLE)} columns={2} />
+                  <ClaimList claims={p.next.slice(VISIBLE)} />
                 </div>
               </details>
             )
@@ -222,7 +186,7 @@ const softwareSchema = {
     p.integrations.length > 0 && (
       <section class:list={['section', alt('integrations') && 'section--alt']} id="integrations" aria-labelledby="integrations-title">
         <div class="wrap">
-          <SectionHead id="integrations-title" index={n('integrations')} kicker="Intégrations" title="Avec quoi elle se connecte" />
+          <SectionHead id="integrations-title" title="Avec quoi elle se connecte" />
           <DataTable
             caption={`Intégrations de ${p.name} et niveau de preuve`}
             columns={[
@@ -243,8 +207,6 @@ const softwareSchema = {
         <div class="wrap">
           <SectionHead
             id="confiance-title"
-            index={n('confiance')}
-            kicker="Sécurité et exploitation"
             title={groups.length > 1 ? 'Comment elle est protégée, exploitée et déployée' : groups[0]?.title ?? ''}
           />
           {groups.length > 1 ? (
@@ -253,7 +215,7 @@ const softwareSchema = {
                 <section class="tabs__panel" id={g.id}>
                   <h3 class="tabs__panel-title t-h3">{g.title}</h3>
                   {g.lead && <p class="group-lead">{g.lead}</p>}
-                  <ClaimList claims={g.claims} columns={g.id === 'deploiement' ? 3 : 2} as="h4" />
+                  <ClaimList claims={g.claims} as="h4" />
                   {g.id === 'deploiement' && (
                     <p class="group-after">
                       <a class="more" href={href('architectures')}>
@@ -265,7 +227,7 @@ const softwareSchema = {
               ))}
             </Tabs>
           ) : (
-            groups.map((g) => <ClaimList claims={g.claims} columns={2} />)
+            groups.map((g) => <ClaimList claims={g.claims} />)
           )}
         </div>
       </section>
@@ -276,8 +238,8 @@ const softwareSchema = {
     p.limits.length > 0 && (
       <section class:list={['section', alt('limites') && 'section--alt']} id="limites" aria-labelledby="limites-title">
         <div class="wrap">
-          <SectionHead id="limites-title" index={n('limites')} kicker="Limites" title="Ce que la plateforme ne fait pas aujourd’hui">
-            <ul class="limits">
+          <SectionHead id="limites-title" title="Ce que ce prototype ne fait pas">
+            <ul class="plain">
               {p.limits.map((l) => (
                 <li>{l}</li>
               ))}
@@ -290,7 +252,7 @@ const softwareSchema = {
 
   <section class="section section--alt" id="echelle" aria-labelledby="echelle-title">
     <div class="wrap">
-      <SectionHead id="echelle-title" kicker="Lecture" title="Comment lire les niveaux de preuve" />
+      <SectionHead id="echelle-title" title="Comment lire les niveaux de preuve" />
       <details class="disclosure">
         <summary>Les cinq niveaux de preuve et les cinq étapes</summary>
         <div class="disclosure__body">
@@ -301,11 +263,11 @@ const softwareSchema = {
   </section>
 
   <CtaBlock
-    title={`Voir ${p.name} sur votre cas`}
-    text="Nous présentons l’état réel de la plateforme, ses limites et ce qu’un premier échange de cadrage permettrait d’établir."
+    title="Vous travaillez sur ce sujet ?"
+    text="Ce prototype n’est pas une offre. Nous échangeons volontiers sur ce qu’il nous a appris."
     href={contact}
-    label="Demander une présentation"
-    secondary={{ href: href('platforms'), label: 'Toutes les plateformes' }}
+    label="Nous écrire"
+    secondary={{ href: href('labs'), label: 'Voir les Labs' }}
   />
 </BaseLayout>
 
@@ -372,19 +334,5 @@ const softwareSchema = {
     margin-top: 8px;
   }
 
-  .limits {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--line);
-  }
 
-  .limits li {
-    padding-block: 14px;
-    border-bottom: 1px solid var(--line);
-    color: var(--ink);
-  }
-
-  .key-showcase-slot {
-    margin-top: clamp(28px, 4vw, 44px);
-  }
 </style>

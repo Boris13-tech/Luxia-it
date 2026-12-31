@@ -1,38 +1,23 @@
 ---
-/** Ouverture des pages intérieures : fil d'Ariane, libellé, titre, chapeau, actions. */
+/** Ouverture des pages intérieures : fil d'Ariane, titre, chapeau, actions. */
 import type { Crumb } from '../layouts/BaseLayout.astro';
-import ConstellationScene from './ConstellationScene.astro';
-import type { Variant } from '../scripts/constellation-model';
 import { localeFromPath } from '../i18n/config';
 import { href } from '../i18n/routes';
 import { ui } from '../i18n/ui';
 
-export interface PagePhoto {
-  src: string;
-  alt: string;
-  caption?: string | undefined;
-  focal?: 'center' | 'top' | 'left' | undefined;
-}
-
 interface Props {
   title: string;
-  kicker?: string | undefined;
   lead?: string | undefined;
   crumbs?: readonly Crumb[] | undefined;
-  /** Constellation en décor, dans l'univers du produit. */
-  scene?: Variant | undefined;
-  /** Photographie éditoriale d'ouverture incarnant l'univers de la page. */
-  photo?: PagePhoto | undefined;
 }
 
-const { title, kicker: _kicker, lead, crumbs = [], scene, photo } = Astro.props;
+const { title, lead, crumbs = [] } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
 const t = ui[locale];
 ---
 
-<section class:list={['phead', scene && 'phead--scene', photo && 'phead--photo']} aria-labelledby="page-title">
-  {scene && <ConstellationScene variant={scene} />}
-  <div class="wrap phead__inner">
+<section class:list={['phead night', crumbs.length === 0 && 'phead--bare']} aria-labelledby="page-title">
+  <div class="wrap">
     {
       crumbs.length > 0 && (
         <nav class="crumbs" aria-label={t.breadcrumbs}>
@@ -47,119 +32,34 @@ const t = ui[locale];
         </nav>
       )
     }
-    <div class="phead__layout">
+    <div class:list={['phead__layout', Astro.slots.has('aside') && 'phead__layout--aside']}>
       <div class="phead__copy">
         <h1 class="t-h1 phead__title" id="page-title">{title}</h1>
-        <div class="phead__body">
-          {lead && <p class="t-lead">{lead}</p>}
-          <slot />
-          {Astro.slots.has('actions') && <div class="actions phead__actions"><slot name="actions" /></div>}
-        </div>
+        {lead && <p class="t-lead">{lead}</p>}
+        <slot />
+        {Astro.slots.has('actions') && <div class="actions"><slot name="actions" /></div>}
       </div>
-
-      {
-        photo && (
-          <figure class="phead__media">
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              width="1408"
-              height="768"
-              class:list={['phead__img', photo.focal && photo.focal !== 'center' && `phead__img--${photo.focal}`]}
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-            />
-            {photo.caption && <figcaption class="phead__caption">{photo.caption}</figcaption>}
-          </figure>
-        )
-      }
+      <slot name="aside" />
     </div>
   </div>
 </section>
 
 <style>
-  /* Ouverture immersive : une chambre haute, la lumière tombe de la surface,
-     un horizon éclairé ferme la scène. */
   .phead {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    min-height: clamp(420px, 62svh, 640px);
-    padding-block: clamp(40px, 6vw, 80px) clamp(56px, 8vw, 104px);
-    isolation: isolate;
-    overflow: hidden;
+    padding-block: clamp(24px, 3vw, 40px) clamp(48px, 6vw, 80px);
   }
 
-  .phead::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 70% 60% at 50% -10%, var(--world-glow, rgb(59 130 246 / 0.2)), transparent 70%),
-      linear-gradient(var(--line-soft) 1px, transparent 1px) 0 0 / 100% 64px,
-      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px) 0 0 / 64px 100%;
-    /* La grille ne vit qu'au centre de la scène et s'efface vers les bords */
-    mask: radial-gradient(ellipse 80% 90% at 50% 20%, #000 20%, transparent 75%);
-  }
-
-  .phead::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 1px;
-    pointer-events: none;
-    background: linear-gradient(90deg, transparent 4%, var(--line-strong) 22%, var(--electric) 50%, var(--line-strong) 78%, transparent 96%);
-    transform-origin: center;
-  }
-
-  /* Sans image ni décor (contact, pages légales, 404) : la tâche passe avant la scène */
-  .phead:not(.phead--photo):not(.phead--scene) {
-    min-height: clamp(320px, 44svh, 460px);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .phead::after {
-      animation: horizon 1100ms var(--ease-out, ease-out) 120ms both;
-    }
-
-    .phead::before {
-      animation: dawn 1400ms var(--ease-out, ease-out) both;
-    }
-  }
-
-  @keyframes horizon {
-    from {
-      transform: scaleX(0);
-    }
-  }
-
-  @keyframes dawn {
-    from {
-      opacity: 0;
-    }
-  }
-
-  /* Avec décor : la constellation passe sous l'en-tête flottant */
-  .phead--scene {
-    margin-top: calc(var(--header-h) * -1);
-    padding-top: calc(var(--header-h) + clamp(40px, 6vw, 80px));
-    min-height: clamp(560px, 80svh, 760px);
-  }
-
-  .phead__inner {
-    position: relative;
+  /* Page sans fil d'Ariane (404, envoi) : elle touche le pied de page, sombre aussi */
+  .phead--bare {
+    padding-block: clamp(64px, 9vw, 128px);
+    border-bottom: 1px solid var(--line);
   }
 
   .crumbs ol {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 0;
-    margin-bottom: clamp(32px, 5vw, 56px);
+    margin-bottom: clamp(28px, 4vw, 48px);
     font-size: var(--fs-meta);
-    font-family: var(--mono);
     color: var(--ink-3);
   }
 
@@ -170,82 +70,31 @@ const t = ui[locale];
   }
 
   .crumbs a {
-    color: var(--ink-3);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
   .crumbs a:hover {
-    color: var(--ink);
-  }
-
-  .crumbs [aria-current] {
-    color: var(--ink);
-  }
-
-  .phead__kicker {
-    margin-bottom: 20px;
-  }
-
-  .phead__title {
-    max-width: 22ch;
-  }
-
-  .phead__body {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    max-width: 46rem;
-    margin-top: clamp(24px, 3vw, 36px);
-  }
-
-  .phead__actions {
-    margin-top: 8px;
+    color: var(--link);
   }
 
   .phead__layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(28px, 4vw, 52px);
+    gap: 40px var(--gap);
     align-items: center;
   }
 
-  .phead__media {
+  .phead__copy {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 24px;
+    max-width: 50rem;
   }
 
-  .phead__img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: center;
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    background-color: var(--surface);
-    box-shadow: 0 40px 80px -48px rgb(0 0 0 / 0.95);
-  }
-
-  .phead__img--top {
-    object-position: center 22%;
-  }
-
-  .phead__img--left {
-    object-position: left center;
-  }
-
-  .phead__caption {
-    font-size: var(--fs-meta);
-    line-height: 1.5;
-    color: var(--ink-3);
-  }
-
-  @media (min-width: 960px) {
-    .phead--photo .phead__layout {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  @media (min-width: 1024px) {
+    .phead__layout--aside {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     }
   }
 </style>

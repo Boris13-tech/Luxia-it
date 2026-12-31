@@ -1,7 +1,6 @@
 ---
 /**
- * Pied de page sur fond encre. Contrastes : texte 15,7:1, texte secondaire
- * 8,8:1, liens au survol 8,7:1. Seules les coordonnées validées s'affichent.
+ * Pied de page sur fond encre. Seules les coordonnées validées s'affichent.
  */
 import Logo from './Logo.astro';
 import { facts } from '../data/facts';
@@ -107,8 +106,8 @@ const { email, phone, phoneHref, linkedin } = facts.contact;
 
   .ftr__title {
     margin-bottom: 14px;
-    font-family: var(--mono);
     font-size: var(--fs-meta);
+    font-weight: 600;
     color: var(--on-dark-2);
   }
 

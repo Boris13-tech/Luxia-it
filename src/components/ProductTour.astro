@@ -41,39 +41,6 @@ const { label = 'Fonctions de LUXIA Identity' } = Astro.props;
 </Tabs>
 
 <style>
-  :global(.ptour .tabs__list) {
-    gap: 6px;
-    padding: 6px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    box-shadow: none;
-    width: fit-content;
-    max-width: 100%;
-  }
-
-  :global(.ptour .tabs__tab) {
-    min-height: 40px;
-    padding: 8px 18px;
-    border: 0;
-    border-radius: var(--radius-sm);
-    font-size: var(--fs-small);
-    transition:
-      background-color var(--dur) var(--ease),
-      color var(--dur) var(--ease);
-  }
-
-  :global(.ptour .tabs__list .tabs__tab[aria-selected='true']) {
-    border: 0;
-    background: var(--dark);
-    color: var(--on-dark);
-  }
-
-  /* Onglets en pastilles : le fond suit l'onglet actif, pas de filet glissant */
-  :global(.ptour .tabs__list::after) {
-    display: none;
-  }
-
   .ptour__panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -119,9 +86,8 @@ const { label = 'Fonctions de LUXIA Identity' } = Astro.props;
 
   .ptour__limit {
     padding: 12px 14px;
-    border: 1px solid var(--ochre);
-    background: var(--ochre-tint);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        background: var(--ochre-tint);
+    border-radius: var(--radius);
     font-size: var(--fs-small);
     color: var(--ink);
   }

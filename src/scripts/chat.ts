@@ -23,7 +23,6 @@ export function initChatWidget(): void {
   const form = document.querySelector<HTMLFormElement>('[data-chat-form]');
   const input = document.querySelector<HTMLInputElement>('[data-chat-input]');
   const sendBtn = document.querySelector<HTMLButtonElement>('[data-chat-send]');
-  const demoBtn = document.querySelector<HTMLButtonElement>('[data-chat-demo]');
 
   if (!root || !panel || !toggle || !closeBtn || !messages || !form || !input) return;
 
@@ -47,15 +46,6 @@ export function initChatWidget(): void {
       setOpen(false);
     }
   });
-
-  if (demoBtn) {
-    demoBtn.addEventListener('click', () => {
-      setOpen(false);
-      const cta = document.querySelector<HTMLElement>('.hdr__cta');
-      if (cta) cta.click();
-      else window.location.href = '/contact/?sujet=demo';
-    });
-  }
 
   const appendBubble = (role: 'user' | 'bot', text: string, links?: readonly ChatLink[]) => {
     const box = document.createElement('div');

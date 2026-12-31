@@ -9,20 +9,19 @@ import { formatDate } from '../../data/facts';
 import { href } from '../../i18n/routes';
 
 const references = [
-  { title: 'Centre de confiance', text: 'Architecture de sécurité, exploitation, hébergement et limites de LUXIA Identity.', href: href('trust') },
+  { title: 'Preuves et limites', text: 'Sécurité, exploitation, hébergement et limites de LUXIA Identity.', href: href('trust') },
   { title: 'Architectures de référence', text: 'Les modèles de déploiement, décrits sans raccourci.', href: href('architectures') },
   { title: 'Divulgation responsable', text: 'Signaler une vulnérabilité dans nos plateformes ou ce site.', href: href('security') },
 ];
 ---
 
 <BaseLayout
-  title="Ressources"
+  title="Guides sur les identités et les accès"
   description="Guides pratiques de gestion des identités et des accès : revues d’accès, séparation des tâches, clés d’accès. Et les documents de référence de Luxia-IT."
   crumbs={[{ label: 'Ressources' }]}
 >
   <PageHead
     crumbs={[{ label: 'Ressources' }]}
-    kicker="Ressources"
     title="Guides et documents de référence"
     lead="Des méthodes concrètes pour gouverner les identités et les accès, que vous utilisiez LUXIA Identity ou non."
   />
@@ -59,7 +58,7 @@ const references = [
           references.map((r) => (
             <li>
               <h3 class="ruled__title">
-                <a class="ref-link" href={r.href}>
+                <a class="title-link" href={r.href}>
                   {r.title}
                 </a>
               </h3>
@@ -99,20 +98,16 @@ const references = [
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    transition:
-      border-color var(--dur) var(--ease),
-      box-shadow var(--dur) var(--ease);
+    transition: border-color var(--dur) var(--ease);
   }
 
   .guide:hover {
-    border-color: var(--blue-light);
-    box-shadow: 0 14px 30px -20px rgb(23 33 49 / 0.35);
+    border-color: var(--blue);
   }
 
   .guide__meta {
     font-size: var(--fs-meta);
-    font-weight: 500;
-    color: var(--electric);
+    color: var(--ink-3);
   }
 
   .guide__title {
@@ -150,18 +145,6 @@ const references = [
     font-size: var(--fs-small);
     font-weight: 500;
     color: var(--link);
-  }
-
-  .ref-link {
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: var(--line-strong);
-    text-underline-offset: 4px;
-  }
-
-  .ref-link:hover {
-    color: var(--link);
-    text-decoration-color: currentColor;
   }
 
   @media (min-width: 1024px) {

@@ -9,14 +9,19 @@
         src: url('../../node_modules/@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2') format('woff2');
         font-weight: 100 900;
       }
+      @font-face {
+        font-family: 'Inter Tight';
+        src: url('../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+      }
       html,
       body {
         margin: 0;
         width: 1200px;
         height: 630px;
-        background: #f6f6f3;
+        background: #f5f8fc;
         font-family: 'Roboto Variable', sans-serif;
-        color: #111418;
+        color: #0d1b33;
       }
       .card {
         box-sizing: border-box;
@@ -27,7 +32,6 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        border-left: 12px solid #1f5fbf;
       }
       .logo {
         display: flex;
@@ -46,29 +50,26 @@
       }
       .tag {
         margin-top: 8px;
-        font-size: 17px;
+        font-size: 20px;
         font-weight: 500;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: #1f5fbf;
+        color: #46556e;
       }
       h1 {
         margin: 0;
-        max-width: 960px;
-        font-size: 64px;
-        font-weight: 400;
-        line-height: 1.08;
-        letter-spacing: -0.025em;
+        max-width: 900px;
+        font-family: 'Inter Tight', sans-serif;
+        font-size: 84px;
+        font-weight: 600;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
       }
       .foot {
         display: flex;
         justify-content: space-between;
         padding-top: 22px;
-        border-top: 1px solid #d6d6cf;
-        font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
-        font-size: 20px;
-        letter-spacing: 0.04em;
-        color: #5a6069;
+        border-top: 2px solid #0d1b33;
+        font-size: 24px;
+        color: #46556e;
       }
     </style>
   </head>
@@ -84,10 +85,10 @@
           <div class="tag">Identité &amp; confiance</div>
         </div>
       </div>
-      <h1>Plateformes d’identité et de confiance pour les opérations critiques.</h1>
+      <h1>Qui a accès à&nbsp;quoi, et comment le prouver</h1>
       <div class="foot">
         <span>luxia-it.com</span>
-        <span>IDENTITÉS · ACCÈS · TRACES D’AUDIT</span>
+        <span>Architecture des identités et des accès</span>
       </div>
     </div>
   </body>

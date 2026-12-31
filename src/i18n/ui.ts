@@ -13,7 +13,7 @@ interface Ui {
   home: string;
   homeSuffix: string;
   nav: string;
-  menuClose: string;
+  menu: string;
   cta: string;
   language: string;
   breadcrumbs: string;
@@ -32,50 +32,50 @@ export const ui: Record<Locale, Ui> = {
     home: 'Accueil',
     homeSuffix: ', accueil',
     nav: 'Navigation principale',
-    menuClose: 'Fermer le menu',
-    cta: 'Demander une démo',
+    menu: 'Menu',
+    cta: 'Parler à un architecte',
     language: 'Langue',
     breadcrumbs: 'Fil d’Ariane',
     footerNav: 'Plan du site',
-    footerTagline: 'Plateformes d’identité et de confiance pour les opérations critiques.',
+    footerTagline: 'Architecture des identités et des accès, de Microsoft Entra ID aux agents IA.',
     footerContact: 'Contact',
     footerLegal: 'Informations légales',
     navItems: [
-      { id: 'identity', label: 'Produit' },
-      { id: 'solutions', label: 'Solutions' },
-      { id: 'trust', label: 'Sécurité' },
-      { id: 'services', label: 'Services' },
+      { id: 'services', label: 'Conseil' },
+      { id: 'bootcamp', label: 'Bootcamp' },
+      { id: 'identity', label: 'LUXIA Identity' },
+      { id: 'trust', label: 'Preuves' },
       { id: 'resources', label: 'Ressources' },
       { id: 'company', label: 'Entreprise' },
     ],
     footerColumns: [
       {
-        title: 'Produit',
+        title: 'Conseil',
         links: [
-          { id: 'identity', label: 'LUXIA Identity' },
-          { id: 'solutions', label: 'Solutions' },
-          { id: 'trust', label: 'Centre de confiance' },
-          { id: 'platforms', label: 'Toutes les plateformes' },
-          { id: 'key', label: 'LUXIA Key' },
-          { id: 'alma', label: 'ALMA' },
+          { id: 'services', label: 'Conseil et missions' },
+          { id: 'bootcamp', label: 'Bootcamp 5 jours' },
+          { id: 'architectures', label: 'Architectures' },
+          { id: 'runtime', label: 'Plateforme d’exécution' },
+          { id: 'resources', label: 'Guides et ressources' },
         ],
       },
       {
-        title: 'Expertise',
+        title: 'LUXIA Identity',
         links: [
-          { id: 'services', label: 'Services' },
-          { id: 'resources', label: 'Ressources' },
-          { id: 'architectures', label: 'Architectures' },
-          { id: 'runtime', label: 'Plateforme d’exécution' },
-          { id: 'labs', label: 'Labs' },
+          { id: 'identity', label: 'La plateforme' },
+          { id: 'solutions', label: 'Cas d’usage' },
+          { id: 'platforms', label: 'Périmètre et état' },
+          { id: 'trust', label: 'Preuves et limites' },
         ],
       },
       {
         title: 'Entreprise',
         links: [
           { id: 'company', label: 'À propos' },
+          { id: 'labs', label: 'Labs' },
+          { id: 'key', label: 'LUXIA Key, prototype' },
+          { id: 'alma', label: 'ALMA, prototype' },
           { id: 'careers', label: 'Carrières' },
-          { id: 'security', label: 'Divulgation responsable' },
           { id: 'contact', label: 'Contact' },
         ],
       },
@@ -91,12 +91,12 @@ export const ui: Record<Locale, Ui> = {
     home: 'Home',
     homeSuffix: ', home',
     nav: 'Main navigation',
-    menuClose: 'Close menu',
-    cta: 'Request a demo',
+    menu: 'Menu',
+    cta: 'Talk to an architect',
     language: 'Language',
     breadcrumbs: 'Breadcrumb',
     footerNav: 'Site map',
-    footerTagline: 'Identity and trust platforms for critical operations.',
+    footerTagline: 'Identity and access architecture, from Microsoft Entra ID to AI agents.',
     footerContact: 'Contact',
     footerLegal: 'Legal information',
     navItems: [

@@ -2,89 +2,32 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import SectionHead from '../components/SectionHead.astro';
-import DataTable from '../components/DataTable.astro';
 import Method from '../components/Method.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import Icon from '../components/Icon.astro';
+import { pricing, tracks } from '../data/bootcamp';
 import { href } from '../i18n/routes';
 
-const tracks = [
-  {
-    id: 'reversibilite',
-    title: 'Parcours A — Réversibilité et cloud souverain',
-    goal: 'Prouver la portabilité d’une architecture critique (NIS2 / DORA).',
-    work: 'Cartographie des services Azure vers un cloud privé ou souverain (OpenStack, VMware, Proxmox, SecNumCloud), identification explicite des écarts de sécurité, proposition de contrôles compensatoires et plan de sortie chiffré.',
-    deliverables: [
-      'Tableau de correspondance multi-cloud et écarts de sécurité',
-      'Architecture cible et contrôles compensatoires documentés',
-      'Plan de sortie (Exit Plan) chiffré pour le comité de direction',
-    ],
-  },
-  {
-    id: 'agents-ia',
-    title: 'Parcours B — Gouvernance et Red-Team d’agents IA',
-    goal: 'Encadrer des agents IA outillés avant la mise en production (ISO 42001 / EU AI Act).',
-    work: 'Attribution d’identités dédiées par agent, définition des scopes minimaux par outil MCP ou API, validation humaine sur les actions irréversibles, exécution d’une suite adversariale Promptfoo en laboratoire sur données synthétiques et rédaction du playbook d’incident.',
-    deliverables: [
-      'Matrice d’identités, scopes et points d’approbation humaine',
-      'Suite de régression Red-Team Promptfoo intégrable en CI/CD',
-      'Playbook de réponse à incident (agent ou jeton compromis)',
-    ],
-  },
-  {
-    id: 'zero-trust-iam',
-    title: 'Parcours C — Identité Zero-Trust et élimination des secrets',
-    goal: 'Supprimer les secrets statiques et durcir les accès à privilèges (ISO 27001 / Entra ID).',
-    work: 'Inventaire des identités non-humaines (Service Principals, clés API, jetons SAS), plan de migration vers les identités managées et la fédération OIDC, durcissement par passkeys FIDO2 et règles de séparation des tâches (SoD).',
-    deliverables: [
-      'Scorecard de maturité Zero-Trust et inventaire des identités non-humaines',
-      'Plan priorisé d’élimination des secrets statiques',
-      'Règles de séparation des tâches et procédure de revue d’accès',
-    ],
-  },
-];
-
 const schedule = [
-  { title: 'Jour 1 — Cadrage et conformité', text: 'Périmètre du cas critique, pré-classification EU AI Act et matrice d’écarts ISO 27001 / ISO 42001 / NIS2.' },
-  { title: 'Jour 2 — Identités et Zero-Trust', text: 'Scorecard Zero-Trust, plan d’élimination des secrets et matrice d’identités et permissions d’agents IA.' },
-  { title: 'Jour 3 — Architecture et pilote isolé', text: 'Modélisation des menaces STRIDE, dossier de décisions (ADR) et déploiement d’un pilote isolé sans secret statique.' },
-  { title: 'Jour 4 — Red-Team et exercice de crise', text: 'Exécution de la suite Promptfoo en laboratoire (données synthétiques uniquement) et validation du playbook d’incident.' },
-  { title: 'Jour 5 — Restitution COMEX', text: 'Démonstration en direct, preuves avant/après, chiffrage TCO (trois scénarios) et feuille de route à 30, 60 et 90 jours.' },
-];
-
-const pricing = [
-  {
-    tier: 'Pilote fondateur (2 premiers dossiers)',
-    audience: 'PME, ETI ou Fintech partenaire',
-    price: '8 500 € HT',
-    scope: 'Bootcamp complet de 5 jours en échange d’une étude de cas chiffrée (anonymisée ou nommée).',
-  },
-  {
-    tier: 'Standard entreprise',
-    audience: 'ETI, éditeurs SaaS B2B, ESN (50 à 1 000 personnes)',
-    price: '15 000 € HT',
-    scope: 'Bootcamp de 5 jours, 4 livrables normalisés, suite Promptfoo CI/CD et point de suivi à J+30.',
-  },
-  {
-    tier: 'Secteur régulé et grand compte',
-    audience: 'Banque, assurance, santé, OIV (NIS2 / DORA)',
-    price: '24 000 € HT',
-    scope: 'Bootcamp de 5 jours, atelier conformité étendu, Exit Plan multi-cloud complet et restitution COMEX.',
-  },
+  { title: 'Jour 1, cadrer', text: 'Périmètre du cas, contraintes applicables (ISO 27001, ISO 42001, NIS2, règlement européen sur l’IA) et écarts constatés.' },
+  { title: 'Jour 2, inventorier', text: 'Identités, permissions et secrets concernés, avec un plan pour éliminer les secrets stockés.' },
+  { title: 'Jour 3, concevoir', text: 'Modélisation des menaces, décisions d’architecture écrites et pilote isolé, sans secret statique.' },
+  { title: 'Jour 4, éprouver', text: 'Tests adverses en laboratoire, sur données synthétiques, et essai de la procédure d’incident.' },
+  { title: 'Jour 5, décider', text: 'Démonstration, preuves avant et après, trois scénarios de coût et feuille de route à 30, 60 et 90 jours.' },
 ];
 
 const guardrails = [
   {
-    title: 'Données synthétiques en laboratoire',
-    text: 'Les tests adversariaux (Promptfoo / OWASP LLM) sont exécutés uniquement en environnement autorisé par écrit, avec des jeux de données synthétiques et des canaris bénins.',
+    title: 'Des tests autorisés par écrit',
+    text: 'Les tests adverses se font uniquement dans un environnement que vous avez autorisé par écrit, avec des données synthétiques.',
   },
   {
-    title: 'Cadrage technique, pas d’avis juridique',
-    text: 'Les matrices ISO 27001, ISO 42001, NIS2 et EU AI Act préparent votre audit externe et se confirment avec votre conseil juridique ou organisme certificateur.',
+    title: 'Pas d’avis juridique',
+    text: 'Les grilles ISO 27001, ISO 42001, NIS2 et règlement sur l’IA préparent votre audit. Elles se confirment avec votre conseil juridique ou votre organisme certificateur.',
   },
   {
     title: 'Vos fournisseurs restent en place',
-    text: 'Microsoft Entra ID, Azure, AWS ou vos clouds privés ne sont pas remplacés : le Bootcamp identifie les angles morts, supprime les secrets statiques et documente la réversibilité.',
+    text: 'Microsoft Entra ID, Azure ou AWS ne sont pas remplacés. Le Bootcamp trouve les angles morts et documente la réversibilité.',
   },
 ];
 
@@ -93,13 +36,13 @@ const bootcampUrl = new URL('/bootcamp-5-jours/', siteOrigin).href;
 const bootcampSchema = {
   '@type': 'Service',
   '@id': `${bootcampUrl}#service`,
-  name: 'Bootcamp Luxia 5 Jours',
-  serviceType: 'Architecture cybersécurité, réversibilité cloud souverain, gouvernance et Red-Team d’agents IA',
+  name: 'Bootcamp Luxia 5 jours',
+  serviceType: 'Architecture des identités, gouvernance d’agents IA et réversibilité du cloud',
   url: bootcampUrl,
   provider: { '@id': new URL('/#organisation', siteOrigin).href },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Parcours du Bootcamp Luxia 5 Jours',
+    name: 'Parcours du Bootcamp Luxia 5 jours',
     itemListElement: tracks.map((t) => ({
       '@type': 'Offer',
       itemOffered: {
@@ -113,38 +56,41 @@ const bootcampSchema = {
 ---
 
 <BaseLayout
-  title="Bootcamp 5 Jours"
-  description="Bootcamp Luxia 5 Jours : réversibilité cloud souverain (NIS2/DORA), gouvernance et Red-Team d’agents IA (ISO 42001/AI Act) ou Zero-Trust IAM, avec preuves vérifiables."
-  crumbs={[{ label: 'Services', href: href('services') }, { label: 'Bootcamp 5 Jours' }]}
-  world="advisory"
+  title="Bootcamp 5 jours : identités, agents IA, cloud"
+  description="Un cas réel traité en cinq jours : identités sans secret stocké, agents IA sous contrôle ou réversibilité du cloud. Livrables écrits, prix publiés dès 8 500 € HT."
+  crumbs={[{ label: 'Conseil', href: href('services') }, { label: 'Bootcamp 5 jours' }]}
   schema={bootcampSchema}
 >
   <PageHead
-    crumbs={[{ label: 'Services', href: href('services') }, { label: 'Bootcamp 5 Jours' }]}
-    kicker="Offre forfaitaire · 5 jours ouvrés"
-    title="Bootcamp Luxia 5 Jours : passez du blocage sécurité à une architecture prouvée"
-    lead="En une semaine sur un cas réel, un architecte principal débloque vos sujets critiques — réversibilité cloud souverain, gouvernance d’agents IA ou élimination des secrets IAM — avec des preuves vérifiables prêtes pour le COMEX."
-    photo={{
-      src: '/images/phase-advisory-studio.jpg',
-      alt: 'Architectes analysant des dossiers de sécurité et des matrices de conformité dans un bureau vitré.',
-      caption: 'Format intensif sur 5 jours : chaque journée se conclut par un livrable technique vérifiable.',
-      focal: 'top',
-    }}
+    crumbs={[{ label: 'Conseil', href: href('services') }, { label: 'Bootcamp 5 jours' }]}
+    title="Un sujet bloqué, cinq jours pour le trancher"
+    lead="Nous traitons un cas réel de votre organisation. Vous repartez avec une architecture décidée, des tests exécutés et des documents que vos équipes peuvent reprendre."
   >
     <Fragment slot="actions">
-      <a class="btn btn--primary" href={`${href('contact')}?sujet=bootcamp`}>Réserver 30 min de cadrage</a>
-      <a class="more" href="#tarifs">Voir les tarifs forfaitaires <Icon name="arrow-down" size={16} /></a>
+      <a class="btn btn--primary" href={`${href('contact')}?sujet=bootcamp`}>Demander un cadrage</a>
+      <a class="more" href="#tarifs">Voir les prix <Icon name="arrow-down" size={16} /></a>
     </Fragment>
+    <dl class="facts sheet" slot="aside">
+      <div>
+        <dt class="t-small">Durée</dt>
+        <dd>5 jours, sur un cas réel</dd>
+      </div>
+      <div>
+        <dt class="t-small">Livrables</dt>
+        <dd>Un document ou un test par jour</dd>
+      </div>
+      <div>
+        <dt class="t-small">Prix</dt>
+        <dd>De 8 500 à 24 000 € HT</dd>
+      </div>
+    </dl>
   </PageHead>
 
   <section class="section section--alt" aria-labelledby="parcours-title">
     <div class="wrap">
       <SectionHead
         id="parcours-title"
-        index="01"
-        kicker="Parcours"
-        title="Trois parcours ciblés selon votre priorité"
-        lead="Un périmètre précis dès le premier jour, pour livrer des résultats exploitables plutôt qu’une étude générique."
+        title="Trois parcours, un seul par Bootcamp"
       />
       <ol class="boot">
         {
@@ -157,7 +103,7 @@ const bootcampSchema = {
               <div class="boot__body">
                 <p>{t.work}</p>
                 <div>
-                  <p class="kicker boot__label">Preuves livrées</p>
+                  <p class="kicker boot__label">Livrables</p>
                   <ul class="boot__deliv">
                     {t.deliverables.map((d) => (
                       <li>
@@ -179,10 +125,8 @@ const bootcampSchema = {
     <div class="wrap">
       <SectionHead
         id="deroule-title"
-        index="02"
-        kicker="Déroulé"
-        title="Cinq jours, cinq preuves vérifiables"
-        lead="Chaque étape se clôt sur un livrable écrit ou un test exécuté, jusqu’à la restitution au comité de direction."
+        title="Le déroulé"
+        lead="Chaque journée se termine par un document écrit ou un test exécuté."
       />
       <Method steps={schedule} />
     </div>
@@ -192,21 +136,21 @@ const bootcampSchema = {
     <div class="wrap">
       <SectionHead
         id="tarifs-title"
-        index="03"
-        kicker="Tarification"
-        title="Trois paliers forfaitaires, sans surprise"
-        lead="Le périmètre exact et la matrice de responsabilités sont validés par écrit avant le démarrage."
+        title="Prix"
+        lead="Un forfait par Bootcamp. Le périmètre et les responsabilités sont validés par écrit avant le démarrage."
       />
-      <DataTable
-        caption="Tarification forfaitaire du Bootcamp Luxia 5 Jours"
-        columns={[
-          { key: 'tier', label: 'Palier' },
-          { key: 'audience', label: 'Organisation cible' },
-          { key: 'price', label: 'Forfait HT' },
-          { key: 'scope', label: 'Périmètre inclus' },
-        ]}
-        rows={pricing}
-      />
+      <ul class="price">
+        {
+          pricing.map((p) => (
+            <li class="price__col">
+              <h3 class="t-h4">{p.tier}</h3>
+              <p class="price__amount">{p.price}</p>
+              <p class="t-small">{p.audience}</p>
+              <p class="price__scope">{p.scope}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -214,9 +158,7 @@ const bootcampSchema = {
     <div class="wrap">
       <SectionHead
         id="garde-fous-title"
-        index="04"
-        kicker="Garde-fous"
-        title="Cadre d’intervention et limites explicites"
+        title="Règles et limites"
       />
       <ul class="ruled ruled--3">
         {
@@ -232,11 +174,11 @@ const bootcampSchema = {
   </section>
 
   <CtaBlock
-    title="Planifier un échange de cadrage de 30 minutes"
-    text="Décrivez votre cas prioritaire (réversibilité NIS2/DORA, agents IA ou identités Entra ID) : nous validons la pertinence du Bootcamp avant tout engagement."
+    title="Votre cas s’y prête-t-il ?"
+    text="Un échange de 30 minutes suffit pour le savoir. Si un Bootcamp n’est pas la bonne réponse, nous vous le dirons."
     href={`${href('contact')}?sujet=bootcamp`}
     label="Demander un cadrage"
-    secondary={{ href: href('trust'), label: 'Consulter le Centre de confiance' }}
+    secondary={{ href: href('trust'), label: 'Preuves et limites' }}
   />
 </BaseLayout>
 
@@ -289,9 +231,70 @@ const bootcampSchema = {
     color: var(--blue);
   }
 
-  #tarifs :global(th:nth-child(3)),
-  #tarifs :global(td:nth-child(3)) {
+  .price {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 2px solid var(--ink);
+    background-color: var(--surface);
+  }
+
+  .price__col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(24px, 3vw, 40px);
+  }
+
+  .price__col + .price__col {
+    border-top: 1px solid var(--line);
+  }
+
+  .price__amount {
+    font-family: var(--display);
+    font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
     white-space: nowrap;
+    color: var(--ink);
+  }
+
+  .price__scope {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts > div {
+    padding-block: 14px;
+  }
+
+  .facts > div + div {
+    border-top: 1px solid var(--line);
+  }
+
+  .facts dd {
+    margin-top: 2px;
+    font-family: var(--display);
+    font-size: var(--fs-h3);
+    font-weight: 580;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  @media (min-width: 900px) {
+    .price {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .price__col + .price__col {
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
   }
 
   @media (min-width: 1024px) {

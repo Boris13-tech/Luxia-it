@@ -10,11 +10,8 @@ import robotoLatin from '@fontsource-variable/roboto/files/roboto-latin-wght-nor
 import interTightLatin from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/motion.css';
-import '../styles/worlds.css';
-import '../styles/transitions.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import DemoDrawer from '../components/DemoDrawer.astro';
 import ChatWidget from '../components/ChatWidget.astro';
 import { facts } from '../data/facts';
 import { defaultLocale, localeFromPath, localeMeta } from '../i18n/config';
@@ -26,8 +23,6 @@ export interface Crumb {
   href?: string | undefined;
 }
 
-export type WorldName = 'command' | 'architecture' | 'key-studio' | 'workbench' | 'vault' | 'ai-lab' | 'advisory' | 'editorial';
-
 interface Props {
   title: string;
   description: string;
@@ -38,10 +33,6 @@ interface Props {
   /** Image de partage, chemin public (1200 × 630). */
   image?: string | undefined;
   imageAlt?: string | undefined;
-  /** Univers de couleur d'un produit (docs/CREATIVE_DIRECTION.md, section 4). */
-  universe?: 'key' | 'alma' | undefined;
-  /** Monde visuel attribué à la page. */
-  world?: WorldName | undefined;
   /** Type Open Graph ('website' par défaut, 'article' pour les guides). */
   ogType?: 'website' | 'article' | undefined;
   /** Nœud(s) Schema.org supplémentaires fusionnés dans @graph. */
@@ -54,14 +45,10 @@ const {
   crumbs = [],
   noindex = false,
   image = '/og/luxia-it.png',
-  imageAlt = 'LUXIA-IT, Identité & confiance : plateformes d’identité et de confiance pour les opérations critiques.',
-  world,
+  imageAlt = 'LUXIA-IT, Identité & confiance : architecture des identités et des accès, de Microsoft Entra ID aux agents IA.',
   ogType = 'website',
   schema,
 } = Astro.props;
-
-const resolvedWorld: WorldName =
-  world ?? (Astro.props.universe === 'key' ? 'key-studio' : Astro.props.universe === 'alma' ? 'ai-lab' : 'editorial');
 
 const site = Astro.site ?? new URL(facts.brand.origin);
 const path = Astro.url.pathname;
@@ -99,7 +86,7 @@ const organization = {
     'Segregation of Duties',
     'Zero Trust Architecture',
     'Microsoft Entra ID',
-    'Azure Sovereign Cloud Architecture',
+    'Microsoft Azure Architecture',
     'DevSecOps',
     'AI Agent Governance',
   ],
@@ -142,7 +129,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 ---
 
 <!doctype html>
-<html lang={localeMeta[locale].lang} data-universe={Astro.props.universe}>
+<html lang={localeMeta[locale].lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -156,10 +143,8 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     {xDefault && <link rel="alternate" hreflang="x-default" href={new URL(xDefault.path, site).href} />}
     <link rel="preload" href={robotoLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interTightLatin} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#07090d" />
-    <meta name="color-scheme" content="dark" />
-    <!-- Sens des transitions de page : doit précéder le premier rendu -->
-    <script is:inline src="/scripts/transitions.js"></script>
+    <meta name="theme-color" content="#f5f8fc" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -187,32 +172,19 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
-  <body data-world={resolvedWorld}>
-    <canvas class="spatial-field" data-spatial-field aria-hidden="true"></canvas>
+  <body>
     <a class="skip-link" href="#contenu">{t.skip}</a>
-    <div class="beam" aria-hidden="true"></div>
     <Header />
     <main id="contenu" tabindex="-1">
       <slot />
     </main>
-    <Footer />
-    <DemoDrawer />
     <ChatWidget />
+    <Footer />
     <script>
       import { initTabs } from '../scripts/tabs';
-      import { initWorlds } from '../scripts/worlds';
-      import { initFlipCards } from '../scripts/flipcards';
-      import { initSpatialField } from '../scripts/spatial-field';
-      import { initDrawer } from '../scripts/drawer';
       import { initChatWidget } from '../scripts/chat';
-      import { initSpotlight } from '../scripts/spotlight';
       initTabs();
-      initWorlds();
-      initFlipCards();
-      initSpatialField();
-      initDrawer();
       initChatWidget();
-      initSpotlight();
     </script>
   </body>
 </html>
