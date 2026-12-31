@@ -21,7 +21,7 @@ const ratio = (a, b) => {
 test('textes lisibles sur chaque fond', () => {
   const pairs = [
     ...['ink', 'ink-2', 'ink-3', 'link', 'error', 'success'].flatMap((t) => ['paper', 'paper-2', 'surface', 'surface-2'].map((b) => [t, b])),
-    ['white', 'blue'], ['white', 'blue-hover'], ['on-dark', 'dark'], ['on-dark-2', 'dark'], ['blue-light', 'dark'],
+    ['white', 'blue'], ['white', 'blue-hover'], ['on-dark', 'dark'], ['on-dark-2', 'dark'], ['blue-light', 'dark'], ['blue-tint', 'blue'],
     ['ochre-text', 'ochre-tint'], ['terra-text', 'terra-tint'], ['sage-text', 'sage-tint'], ['link', 'blue-tint'], ['error', 'terra-tint'], ['ink', 'tint-blue'],
   ];
   for (const [text, background] of pairs) assert.ok(ratio(text, background) >= 4.5, `--${text} sur --${background} : ${ratio(text, background).toFixed(2)}`);

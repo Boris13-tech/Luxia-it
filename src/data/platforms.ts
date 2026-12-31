@@ -188,7 +188,7 @@ const identity: Platform = {
   integrations: [
     { name: 'Passkeys (WebAuthn)', level: 'production', note: 'Comptes locaux LUXIA.' },
     { name: 'Microsoft Entra ID', level: 'production', note: 'Par locataire, après consentement de son administrateur.' },
-    { name: 'Fournisseurs OIDC', level: 'designed', note: 'Moteur générique en cours de revue.' },
+    { name: 'Fournisseurs OIDC', level: 'designed', note: 'Moteur commun à tous les fournisseurs, au stade de la conception.' },
     { name: 'Google', level: 'target', note: 'Par le même moteur.' },
     { name: 'LDAP, Active Directory', level: 'target', note: 'Annuaires d’entreprise.' },
     { name: 'SAML, SCIM', level: 'target', note: 'Après les connexions OIDC.' },
@@ -284,7 +284,7 @@ const identity: Platform = {
     'Pas d’authentification unique (SSO) vers des applications tierces à ce jour : la plateforme gouverne les identités, les accès et leur trace.',
     'Aucune certification de sécurité, aucun audit externe ni test d’intrusion à ce jour.',
     'Hébergement actuel aux États-Unis ; le passage dans l’Union européenne est répété, pas encore effectué.',
-    'Supervision applicative en cours de mise en place.',
+    'Supervision applicative conçue, pas encore en service.',
   ],
 };
 
@@ -542,7 +542,7 @@ export const milestones: readonly { date: string; title: string; text: string; l
   {
     date: '2026-10-14',
     title: 'Connexion Microsoft Entra ID',
-    text: 'Le cœur OIDC générique est vérifié en production par une connexion réelle.',
+    text: 'Connexion réelle d’une organisation par Microsoft Entra ID, vérifiée en production.',
     level: 'production',
   },
   {

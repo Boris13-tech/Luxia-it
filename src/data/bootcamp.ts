@@ -44,7 +44,7 @@ export const pricing = [
   },
   {
     tier: 'Entreprise',
-    audience: 'ETI, éditeurs SaaS B2B, ESN (50 à 1 000 personnes)',
+    audience: 'ETI, éditeurs SaaS B2B, ESN (50 à 1\u00a0000 personnes)',
     price: '15 000 € HT',
     scope: 'Le Bootcamp complet, la suite Promptfoo intégrée en CI/CD et un point de suivi à 30 jours.',
   },

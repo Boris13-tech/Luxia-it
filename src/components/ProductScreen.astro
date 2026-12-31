@@ -40,7 +40,7 @@ const nav: { id: ScreenName | 'org' | 'auth' | 'resources'; label: string; icon:
 
 const people = [
   { name: 'Camille Laurent', type: 'Personne', state: 'Active', tone: 'ok', actions: ['Suspendre', 'Départ définitif'] },
-  { name: 'Inès Moreau', type: 'Personne', state: 'En création', tone: 'wait', actions: ['Activer', 'Départ définitif'] },
+  { name: 'Nora Lambert', type: 'Personne', state: 'En création', tone: 'wait', actions: ['Activer', 'Départ définitif'] },
   { name: 'Thomas Petit', type: 'Personne', state: 'Suspendue', tone: 'warn', actions: ['Activer', 'Départ définitif'] },
   { name: 'Agent de rapprochement bancaire', type: 'Agent IA', state: 'Active', tone: 'ok', actions: ['Suspendre', 'Départ définitif'] },
   { name: 'Traitement de la paie', type: 'Charge de travail', state: 'Active', tone: 'ok', actions: ['Suspendre', 'Départ définitif'] },
@@ -53,7 +53,7 @@ const journal = [
   { date: '24/10/2026 08:57:19', event: 'Accès retiré après revue', ok: true, detail: '', actor: 'Camille Laurent', target: 'Thomas Petit' },
   { date: '24/10/2026 08:41:02', event: 'Connexion refusée', ok: false, detail: 'Microsoft Entra ID, identité non active', actor: 'Julien Roux', target: '' },
   { date: '23/10/2026 18:20:37', event: 'Session révoquée', ok: true, detail: '', actor: 'Hugo Bernard', target: 'Thomas Petit' },
-  { date: '23/10/2026 17:48:10', event: 'Identité créée', ok: true, detail: '', actor: 'Hugo Bernard', target: 'Inès Moreau' },
+  { date: '23/10/2026 17:48:10', event: 'Identité créée', ok: true, detail: '', actor: 'Hugo Bernard', target: 'Nora Lambert' },
 ] as const;
 
 const active = nav.some((n) => n.id === screen) ? screen : 'overview';
@@ -173,7 +173,7 @@ const active = nav.some((n) => n.id === screen) ? screen : 'overview';
                     <p class="ps-panel__h">
                       <Icon name="scale" size={15} /> Gouvernance
                     </p>
-                    <div class="ps-grid">
+                    <div class="ps-grid ps-grid--2">
                       <div class="ps-w"><span>Attributions bloquées (30 jours)</span><b>3</b></div>
                       <div class="ps-w ps-w--list">
                         <span>Campagnes de revue</span>
@@ -182,7 +182,6 @@ const active = nav.some((n) => n.id === screen) ? screen : 'overview';
                           <li>Terminées <b>4</b></li>
                         </ul>
                       </div>
-                      <div class="ps-w"><span>Conflits parmi les accès existants</span><b>0</b></div>
                     </div>
                   </div>
                 </>
@@ -1037,6 +1036,10 @@ const active = nav.some((n) => n.id === screen) ? screen : 'overview';
 
     .ps-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ps-grid--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

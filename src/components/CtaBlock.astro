@@ -38,8 +38,35 @@ const { title, text, href, label, secondary } = Astro.props;
 <style>
   .cta {
     padding-block: clamp(48px, 6vw, 80px);
-    background-color: var(--surface);
-    border-block: 1px solid var(--line);
+    --ink: var(--white);
+    --ink-2: var(--blue-tint);
+    background-color: var(--blue);
+  }
+
+  .cta .btn {
+    border-color: var(--white);
+  }
+
+  .cta .btn--primary {
+    background-color: var(--white);
+    color: var(--dark);
+  }
+
+  .cta .btn--primary:hover {
+    background-color: var(--blue-tint);
+  }
+
+  .cta .btn--secondary {
+    background-color: transparent;
+    color: var(--white);
+  }
+
+  .cta .btn--secondary:hover {
+    background-color: var(--blue-hover);
+  }
+
+  .cta :focus-visible {
+    outline-color: var(--white);
   }
 
   .cta__inner {

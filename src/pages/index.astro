@@ -60,7 +60,7 @@ const functions = [
   title="Architecture des identités et des accès"
   description="Luxia-IT conçoit et remet en ordre les identités et les accès des entreprises, de Microsoft Entra ID aux agents IA. Conseil, Bootcamp 5 jours et LUXIA Identity."
 >
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero night" aria-labelledby="hero-title">
     <div class="wrap hero__grid">
       <div class="hero__text">
         <h1 class="t-display" id="hero-title">Qui a accès à{"\u00a0"}quoi, et comment le prouver</h1>
@@ -73,7 +73,7 @@ const functions = [
           <a class="btn btn--secondary" href={href('bootcamp')}>Voir le Bootcamp 5 jours</a>
         </div>
       </div>
-      <div class="hero__register">
+      <div class="hero__register sheet">
         <h2 class="hero__register-title">Extrait de notre registre de preuves</h2>
         <ClaimList claims={extract} compact />
         <a class="more" href={href('trust')}>Lire tout le registre <Icon name="arrow-right" size={16} /></a>
@@ -229,9 +229,7 @@ const functions = [
 
 <style>
   .hero {
-    padding-block: clamp(40px, 6vw, 88px);
-    background-color: var(--surface);
-    border-bottom: 1px solid var(--line);
+    padding-block: clamp(48px, 7vw, 104px);
   }
 
   .hero__grid {

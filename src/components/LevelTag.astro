@@ -22,6 +22,11 @@ const { level } = Astro.props;
 <style>
   /* Contrastes vérifiés par tests/contrast.test.mjs */
   .lvl {
+    /* Étiquette claire, même sur fond bleu nuit */
+    --ink-2: #46556e;
+    --ink-3: #56657d;
+    --link: #1a52a6;
+    --surface-2: #eef3f9;
     display: inline-flex;
     /* Taille du contenu, même dans un conteneur flex étiré */
     width: fit-content;

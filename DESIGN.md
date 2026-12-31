@@ -20,7 +20,7 @@ typography:
   h1: { fontFamily: "Inter Tight", fontSize: "clamp(2.125rem, 1.6rem + 2.1vw, 3.375rem)" }
   h2: { fontFamily: "Inter Tight", fontSize: "clamp(1.625rem, 1.38rem + 1vw, 2.25rem)" }
   body: { fontFamily: "Roboto Variable", fontSize: "1.0625rem" }
-  data: { fontFamily: "JetBrains Mono", fontSize: "0.875rem" }
+  data: { fontFamily: "Roboto Variable", fontSize: "0.875rem" }
 rounded:
   default: "4px"
   small: "2px"
@@ -38,11 +38,11 @@ Le site ressemble à ce qu'il vend : un registre tenu à jour. Le motif est la *
 
 - Fond clair froid, encre bleu nuit. Le cobalt sert aux actions, aux liens, au focus et à l'étape active, jamais au décor.
 - Vert, ocre et terre servent aux niveaux de preuve et aux états.
-- Sombre : pied de page et écrans de la console seulement.
+- Bleu nuit : ouverture de chaque page (`.night`, avec le sigle en grand), pied de page et écrans de la console. L'appel final est en cobalt plein.
 
 ## Typographie
 
-- Titres en Inter Tight, texte en Roboto. JetBrains Mono pour les données (dates, protocoles, clés de tableau).
+- Titres en Inter Tight, texte en Roboto. Les données (dates, protocoles) restent en Roboto, plus petites.
 - Pas de petite étiquette au-dessus d'un titre : le titre suffit.
 
 ## Composition
