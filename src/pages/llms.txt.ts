@@ -27,7 +27,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [Preuves et limites](${abs('/confiance/')}): Sécurité, exploitation, hébergement. Aucune certification ni audit externe à ce jour.`,
     '',
     '## Labs : prototypes, sans offre',
-    `- [Labs](${abs('/labs/')}): Agents IA gouvernés et journaux vérifiables.`,
+    `- [Labs](${abs('/labs/')}): Agents IA gouvernés, présence et accord d’une personne, journaux vérifiables.`,
     `- [${key.name}](${abs('/plateformes/luxia-key/')}): ${key.summary}`,
     `- [${alma.name}](${abs('/plateformes/alma/')}): ${alma.summary}`,
     '',

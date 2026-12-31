@@ -95,6 +95,9 @@ test('assistant : chaque question suggérée reçoit une réponse précise et de
   for (const q of suggestions) assert.notEqual(localAnswer(q).reply, generic, q);
   assert.match(localAnswer('Combien coûte le Bootcamp ?').reply, /8 500 €/);
   assert.match(localAnswer('LUXIA Identity est-elle disponible ?').reply, /bêta privée se prépare/);
+  assert.match(localAnswer('Combien coûte LUXIA Identity ?').reply, /n’est pas commercialisée/);
+  assert.match(localAnswer('LUXIA Identity est-elle certifiée ?').reply, /aucune certification/);
+  assert.match(localAnswer('Où est hébergée LUXIA Identity ?').reply, /États-Unis/);
   assert.match(localAnswer('Où sont hébergées les données ?').reply, /États-Unis/);
   assert.equal(localAnswer('Ma maison est orageuse').reply, generic, 'mots entiers seulement');
 });

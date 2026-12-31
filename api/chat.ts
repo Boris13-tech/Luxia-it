@@ -95,7 +95,7 @@ const KNOWLEDGE_BASE: readonly KnowledgeEntry[] = [
   {
     keywords: ['bootcamp', '5 jours', 'cinq jours', 'forfait', 'prix', 'tarif', 'tarifs', 'cout', 'couts', 'coute', 'combien', 'devis'],
     answer:
-      'Le Bootcamp 5 jours traite un cas réel et se termine par des livrables écrits. Prix HT : 8 500 € pour les deux premiers dossiers, 15 000 € pour une entreprise, 24 000 € pour un secteur régulé. Les autres missions sont chiffrées après un échange de cadrage.',
+      'Le Bootcamp 5 jours traite un cas réel et se termine par des livrables écrits. Prix HT : 8 500 € pour les deux premiers dossiers, 15 000 € pour une entreprise, 24 000 € pour un secteur régulé. Les autres missions sont chiffrées après un échange de cadrage. LUXIA Identity n’est pas commercialisée à ce jour.',
     links: [
       { label: 'Voir le Bootcamp', href: '/bootcamp-5-jours/' },
       { label: 'Demander un cadrage', href: '/contact/?sujet=cadrage' },
@@ -119,6 +119,16 @@ const KNOWLEDGE_BASE: readonly KnowledgeEntry[] = [
       { label: 'ALMA, prototype', href: '/plateformes/alma/' },
     ],
   },
+  // Avant LUXIA Identity : à score égal, la première entrée l'emporte (« LUXIA Identity est-elle certifiée ? »).
+  {
+    keywords: ['securite', 'confiance', 'preuve', 'certification', 'certifie', 'certifiee', 'rgpd', 'cookie', 'conformite', 'iso', 'hebergement', 'heberge', 'hebergee', 'hebergees', 'donnees'],
+    answer:
+      'Chaque mesure de sécurité est publiée avec son niveau de preuve. À ce jour : aucune certification, aucun audit externe ni test d’intrusion. LUXIA Identity est hébergée aux États-Unis, avec des sauvegardes chiffrées dans l’Union européenne. Ce site ne dépose aucun cookie.',
+    links: [
+      { label: 'Preuves et limites', href: '/confiance/' },
+      { label: 'Confidentialité', href: '/confidentialite/' },
+    ],
+  },
   {
     keywords: ['identity', 'annuaire', 'habilitation', 'revue', 'revues', 'sod', 'separation des taches', 'acces', 'journal', 'sso', 'saml', 'scim'],
     answer:
@@ -135,15 +145,6 @@ const KNOWLEDGE_BASE: readonly KnowledgeEntry[] = [
     links: [
       { label: 'Conseil et missions', href: '/services/' },
       { label: 'Architectures', href: '/architectures/' },
-    ],
-  },
-  {
-    keywords: ['securite', 'confiance', 'preuve', 'certification', 'certifie', 'certifiee', 'rgpd', 'cookie', 'conformite', 'iso', 'hebergement', 'heberge', 'hebergees', 'donnees'],
-    answer:
-      'Chaque mesure de sécurité est publiée avec son niveau de preuve. À ce jour : aucune certification, aucun audit externe ni test d’intrusion. LUXIA Identity est hébergée aux États-Unis, avec des sauvegardes chiffrées dans l’Union européenne. Ce site ne dépose aucun cookie.',
-    links: [
-      { label: 'Preuves et limites', href: '/confiance/' },
-      { label: 'Confidentialité', href: '/confidentialite/' },
     ],
   },
   {
