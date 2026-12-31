@@ -1,6 +1,6 @@
 // Sert dist/ en local avec les en-têtes de sécurité de production (lus dans
-// public/_headers) et la vraie fonction du formulaire (api/contact.ts), pour
-// vérifier la CSP et le parcours de contact avant déploiement.
+// public/_headers) et les vraies fonctions du formulaire et de l'assistant (api/),
+// pour vérifier la CSP et ces deux parcours avant déploiement.
 // Usage : npm run build && npm run preview:secure
 // Par défaut, le formulaire fonctionne en mode « log » : rien n'est envoyé.
 
@@ -8,6 +8,7 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { brotliCompressSync, constants } from 'node:zlib';
+import { handleChat } from '../api/chat.ts';
 import { handleContact } from '../api/contact.ts';
 
 const root = resolve('dist');
@@ -84,10 +85,11 @@ createServer(async (req, res) => {
   for (const [k, v] of Object.entries(securityHeaders)) res.setHeader(k, v);
   const url = new URL(req.url ?? '/', origin);
 
-  if (url.pathname === '/api/contact' || url.pathname === '/api/contact/') {
+  const api = { '/api/contact': handleContact, '/api/chat': handleChat }[url.pathname.replace(/\/$/, '')];
+  if (api) {
     const body = req.method === 'POST' ? await readBody(req) : undefined;
     const request = new Request(url, { method: req.method, headers: req.headers, body });
-    const response = await handleContact(request, contactEnv);
+    const response = await api(request, contactEnv);
     res.writeHead(response.status, Object.fromEntries(response.headers));
     res.end(Buffer.from(await response.arrayBuffer()));
     return;

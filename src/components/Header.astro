@@ -1,13 +1,11 @@
 ---
 /**
- * En-tête flottant : une barre en pastille, translucide, au-dessus du contenu.
- * Navigation plate sur grand écran (aucun menu au survol, critère 1.4.13).
- * Le bouton « Explorer » ouvre le navigateur d'univers, un menu plein écran
- * modal ; sur petit écran, c'est lui qui porte toute la navigation.
+ * En-tête : navigation plate sur grand écran, la même liste dans un panneau
+ * natif (attribut popover) sur petit écran. Échap, clic extérieur et retour du
+ * focus sont gérés par le navigateur, sans JavaScript.
  */
 import Logo from './Logo.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import UniverseNavigator from './UniverseNavigator.astro';
 import { localeFromPath } from '../i18n/config';
 import { href } from '../i18n/routes';
 import { ui } from '../i18n/ui';
@@ -15,56 +13,40 @@ import { ui } from '../i18n/ui';
 const path = Astro.url.pathname;
 const locale = localeFromPath(path);
 const t = ui[locale];
-const home = href('home', locale);
+const contact = href('contact', locale);
 const items = t.navItems.map((item) => ({ ...item, href: href(item.id, locale) }));
-const isCurrent = (target: string) => target !== home && path.startsWith(target);
 ---
 
-<header class="hdr" data-header>
-  <div class="wrap">
-    <div class="hdr__bar">
-      <a class="hdr__brand" href={home}>
-        <Logo />
-        <span class="visually-hidden">{t.homeSuffix}</span>
-      </a>
+<header class="hdr">
+  <div class="wrap hdr__bar">
+    <a class="hdr__brand" href={href('home', locale)}>
+      <Logo />
+      <span class="visually-hidden">{t.homeSuffix}</span>
+    </a>
 
-      <nav class="hdr__nav" aria-label={t.nav}>
-        <ul class="hdr__menu">
-          {
-            items.map((item) => (
-              <li>
-                <a class="hdr__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
+    <nav class="hdr__nav" id="menu" popover aria-label={t.nav}>
+      <ul class="hdr__menu">
+        {
+          items.map((item) => (
+            <li>
+              <a class="hdr__link" href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="hdr__menu-cta">
+          <a class="btn btn--primary" href={contact}>{t.cta}</a>
+        </li>
+      </ul>
+    </nav>
 
-      <div class="hdr__end">
-        <LanguageSwitcher />
-        <a class="btn btn--primary btn--sm hdr__cta" href={`${href('contact', locale)}?sujet=demo`}>{t.cta}</a>
-        <button
-          class="hdr__explore"
-          type="button"
-          commandfor="univers"
-          command="show-modal"
-          aria-haspopup="dialog"
-          aria-expanded="false"
-          aria-controls="univers"
-          data-universe-open
-        >
-          <span class="hdr__explore-label">Explorer</span>
-          <span class="visually-hidden">l’écosystème et toutes les pages</span>
-          <span class="hdr__explore-icon" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
-        </button>
-      </div>
+    <div class="hdr__end">
+      <LanguageSwitcher />
+      <a class="btn btn--primary btn--sm hdr__cta" href={contact}>{t.cta}</a>
+      <button class="btn btn--secondary btn--sm hdr__toggle" type="button" popovertarget="menu">{t.menu}</button>
     </div>
   </div>
-  <UniverseNavigator />
 </header>
 
 <style>
@@ -72,74 +54,40 @@ const isCurrent = (target: string) => target !== home && path.startsWith(target)
     position: sticky;
     top: 0;
     z-index: 100;
-    isolation: isolate;
-    padding-top: 14px;
-    /* L'en-tête reste en place pendant les transitions de page */
-    view-transition-name: site-header;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--line);
   }
 
   .hdr__bar {
     display: flex;
     align-items: center;
-    gap: 14px;
-    max-width: min(1140px, 100%);
-    margin-inline: auto;
+    gap: 16px;
     height: var(--header-h);
-    padding: 0 10px 0 18px;
-    border: 1px solid rgb(125 185 255 / 0.22);
-    border-radius: 999px;
-    background: rgb(4 16 36 / 0.72);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow:
-      0 20px 44px -18px rgb(0 0 0 / 0.82),
-      inset 0 1px 0 rgb(255 255 255 / 0.08);
-    transition:
-      background-color 320ms var(--ease),
-      border-color 320ms var(--ease),
-      color 320ms var(--ease);
   }
 
   .hdr__brand {
     flex: none;
     display: inline-flex;
     margin-right: auto;
-    border-radius: 8px;
-  }
-
-  .hdr__nav {
-    display: none;
-  }
-
-  .hdr__menu {
-    display: flex;
-    align-items: center;
-    gap: 2px;
   }
 
   .hdr__link {
-    position: relative;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    min-height: 38px;
-    padding: 0 13px;
-    border-radius: 999px;
-    font-size: 0.9rem;
+    min-height: 48px;
     font-weight: 500;
-    color: var(--ink-2);
-    transition:
-      color var(--dur) var(--ease),
-      background-color var(--dur) var(--ease);
+    color: var(--ink);
   }
 
   .hdr__link:hover {
-    color: var(--ink);
-    background-color: rgb(255 255 255 / 0.06);
+    color: var(--link);
   }
 
   .hdr__link[aria-current='page'] {
-    color: var(--ink);
-    background-color: rgb(91 155 255 / 0.12);
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
 
   .hdr__end {
@@ -151,100 +99,66 @@ const isCurrent = (target: string) => target !== home && path.startsWith(target)
   .hdr__cta {
     display: none;
     white-space: nowrap;
-    border-radius: 999px;
   }
 
-  .hdr__explore {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 40px;
-    padding: 0 8px 0 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 500;
+  /* Panneau ouvert, sous l'en-tête */
+  .hdr__nav:popover-open {
+    position: fixed;
+    inset: var(--header-h) 0 auto 0;
+    width: 100%;
+    max-height: calc(100dvh - var(--header-h));
+    margin: 0;
+    padding: 8px var(--gutter) 24px;
+    overflow-y: auto;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background-color: var(--surface);
     color: var(--ink);
-    transition:
-      border-color var(--dur) var(--ease),
-      background-color var(--dur) var(--ease);
   }
 
-  .hdr__explore:hover,
-  .hdr__explore[aria-expanded='true'] {
-    border-color: var(--electric);
-    background-color: rgb(91 155 255 / 0.1);
+  .hdr__nav:popover-open li + li {
+    border-top: 1px solid var(--line);
   }
 
-  /* Quatre points : la constellation, en miniature */
-  .hdr__explore-icon {
-    display: grid;
-    grid-template-columns: repeat(2, 5px);
-    gap: 4px;
-    place-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: rgb(91 155 255 / 0.14);
+  .hdr__nav:popover-open .hdr__menu-cta {
+    padding-top: 16px;
   }
 
-  .hdr__explore-icon span {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--electric);
-    transition: transform 320ms var(--ease);
+  .hdr__menu-cta .btn {
+    width: 100%;
   }
 
-  .hdr__explore:hover .hdr__explore-icon span:nth-child(1) {
-    transform: translate(-1px, -1px);
-  }
-
-  .hdr__explore:hover .hdr__explore-icon span:nth-child(2) {
-    transform: translate(1px, -1px);
-  }
-
-  .hdr__explore:hover .hdr__explore-icon span:nth-child(3) {
-    transform: translate(-1px, 1px);
-  }
-
-  .hdr__explore:hover .hdr__explore-icon span:nth-child(4) {
-    transform: translate(1px, 1px);
-  }
-
-  @media (max-width: 479.98px) {
-    .hdr__bar {
-      padding-left: 14px;
-    }
-
-    .hdr__explore-label {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-
-    .hdr__explore {
-      padding: 0 8px;
-    }
-  }
-
-  @media (min-width: 720px) {
+  @media (min-width: 560px) {
     .hdr__cta {
       display: inline-flex;
     }
   }
 
-  @media (min-width: 1240px) {
+  @media (min-width: 1100px) {
     .hdr__nav {
+      position: static;
       display: block;
+      width: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      overflow: visible;
+    }
+
+    .hdr__menu {
+      display: flex;
+      gap: 24px;
+      margin-right: 12px;
+    }
+
+    .hdr__link {
+      font-size: var(--fs-small);
+    }
+
+    .hdr__menu-cta,
+    .hdr__toggle {
+      display: none;
     }
   }
 </style>
-
-<script>
-  import { initUniverse } from '../scripts/universe';
-  initUniverse();
-</script>

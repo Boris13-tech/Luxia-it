@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { facts } from '../data/facts';
+import { pricing, tracks } from '../data/bootcamp';
 import { guideHref, guides } from '../data/guides';
 import { getPlatform } from '../data/platforms';
 
@@ -12,13 +13,8 @@ export const GET: APIRoute = ({ site }) => {
     `# ${facts.brand.name} — Documentation technique intégrale (${abs('/')})`,
     `> ${facts.brand.signature}. Ce document rassemble uniquement les faits vérifiés publiés sur luxia-it.com (preuves relues le ${facts.evidenceAsOf}).`,
     '',
-    '## 1. Architecture des 6 produits LUXIA',
-    '- **LUXIA Identity** : Registre canonique des identités et des accès (collaborateurs, administrateurs, partenaires, postes et agents IA).',
-    '- **LUXIA Policy** : Autorisation contextuelle en temps réel, moindre privilège et séparation préventive des tâches (SoD).',
-    '- **LUXIA Trust Graph** : Fédération contrôlée entre filiales, fournisseurs et partenaires via adaptateurs d’identité remplaçables.',
-    '- **LUXIA Sovereign Runtime & Edge** : Architecture cible de continuité hors ligne et reprise d’activité (siège, agences, datacenter local, cloud hybride).',
-    '- **LUXIA Trust Ledger** : Journaux d’audit en ajout seul (aucune modification ni suppression applicative) pour traçabilité forensique.',
-    '- **LUXIA AI Security (ALMA)** : Gouvernance des agents IA avec identité dédiée, outils bornés et approbation humaine explicite avant toute action sensible.',
+    '## 1. En bref',
+    'Luxia-IT est un cabinet d’architecture des identités et des accès, de Microsoft Entra ID aux agents IA. Il construit aussi une plateforme, LUXIA Identity. LUXIA Key et ALMA sont des prototypes des Labs, sans offre.',
     '',
     '## 2. Fiches détaillées des plateformes',
   ];
@@ -29,7 +25,7 @@ export const GET: APIRoute = ({ site }) => {
       `- Rôle : ${p.role}`,
       `- État actuel : ${p.stageNote}`,
       `- Résumé : ${p.lead}`,
-      '- Capacités vérifiées :',
+      '- Capacités, avec leur niveau de preuve :',
       ...p.capabilities.map((c) => `  - ${c.title} [${c.level}] : ${c.text}`),
       '- Limites actuelles déclarées :',
       ...p.limits.map((l) => `  - ${l}`),
@@ -38,11 +34,12 @@ export const GET: APIRoute = ({ site }) => {
   }
 
   blocks.push(
-    '## 3. Cabinet de conseil et d’ingénierie (4 pôles)',
-    '1. **Cybersécurité et gouvernance IAM** : Audit IAM, Microsoft Entra ID, accès conditionnel, PIM/PAM, séparation des tâches, déploiement FIDO2/WebAuthn.',
-    '2. **Architecture Cloud souverain et réseau critique** : Landing Zones Microsoft Azure, segmentation Hub-Spoke, Private Link, DNS hybride, BCDR et FinOps.',
-    '3. **Ingénierie logicielle et usines DevSecOps** : Infrastructure-as-Code Bicep/Terraform, pipelines CI/CD fédérés OIDC sans secret statique, durcissement Windows/Linux.',
-    '4. **Systèmes d’IA d’entreprise sous contrôle** : Architectures RAG isolées, agents outillés à privilèges minimaux et validation humaine.',
+    '## 3. Conseil',
+    'Cadrage, architecture, intégration, migration, exploitation et sécurité opérationnelle des identités et des accès, avec des livrables écrits.',
+    '',
+    '### Bootcamp 5 jours',
+    ...tracks.map((t) => `- **${t.title}** : ${t.goal} ${t.work}`),
+    ...pricing.map((x) => `- ${x.tier} (${x.audience}) : ${x.price}. ${x.scope}`),
     '',
     '## 4. Guides méthodologiques',
   );
@@ -59,7 +56,7 @@ export const GET: APIRoute = ({ site }) => {
 
   blocks.push(
     '## 5. Contact et coordonnées vérifiées',
-    `- Page contact et démonstration : ${abs('/contact/?sujet=demo')}`,
+    `- Page contact : ${abs('/contact/')}`,
     `- E-mail : ${facts.contact.email}`,
     `- Téléphone : ${facts.contact.phone}`,
     '',

@@ -60,19 +60,11 @@ const continuity: Claim[] = [
   title="Architectures de référence"
   description="Architectures de référence Luxia-IT : fédération multi-fournisseurs, comparaison des modèles opéré, sur site et souverain, continuité. Ce qui est en service et ce qui est visé."
   crumbs={[{ label: 'Architectures' }]}
-  world="architecture"
 >
   <PageHead
     crumbs={[{ label: 'Architectures' }]}
-    kicker="Architectures de référence"
     title="Des architectures décrites telles qu’elles sont"
     lead="Pour chaque architecture : ce qui est en service, ce qui est visé, et qui en a la charge. Une architecture visée est nommée comme telle."
-    photo={{
-      src: '/images/phase-architecture-team.jpg',
-      alt: 'Un architecte principal présente le découpage multi-couches à deux ingénieurs en atelier d’architecture.',
-      caption: 'Comparaison structurée des modèles opéré, sur site client et périmètre isolé.',
-      focal: 'top',
-    }}
   >
     <nav class="toc" aria-label="Sur cette page">
       <ol>
@@ -88,8 +80,6 @@ const continuity: Claim[] = [
     <div class="wrap">
       <SectionHead
         id="federation-title"
-        index="01"
-        kicker="Fédération multi-fournisseurs"
         title="Les fournisseurs se branchent sur le registre"
         lead="Plusieurs populations accèdent aux mêmes ressources avec des identités d’origines différentes. LUXIA Identity reste le registre ; chaque fournisseur est un adaptateur remplaçable."
       />
@@ -102,7 +92,7 @@ const continuity: Claim[] = [
         links={{ in: 'Connexion', out: 'Décisions tracées', base: 'Preuve d’identité' }}
       />
       <div class="block">
-        <ClaimList claims={federation} columns={3} />
+        <ClaimList claims={federation} />
       </div>
       <details class="disclosure">
         <summary>Fournisseurs et protocoles, avec leur niveau de preuve</summary>
@@ -125,8 +115,6 @@ const continuity: Claim[] = [
     <div class="wrap">
       <SectionHead
         id="modeles-title"
-        index="02"
-        kicker="Modèles de déploiement"
         title="Un modèle en service, deux modèles visés"
         lead="Choisissez un modèle : le schéma et les six aspects se mettent à jour. Les responsabilités sont précisées par contrat ; seul le modèle opéré existe aujourd’hui."
       >
@@ -142,12 +130,10 @@ const continuity: Claim[] = [
     <div class="wrap">
       <SectionHead
         id="continuite-title"
-        index="03"
-        kicker="Continuité"
         title="Disponibilité, sauvegarde et reprise"
         lead="Une sauvegarde ne compte que si sa restauration a été démontrée. Les mesures ci-dessous viennent d’exercices datés."
       />
-      <ClaimList claims={continuity} columns={2} />
+      <ClaimList claims={continuity} />
     </div>
   </section>
 

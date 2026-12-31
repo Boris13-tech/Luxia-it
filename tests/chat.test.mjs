@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { ChatRateLimiter, handleChat } from '../api/chat.ts';
 
@@ -29,7 +30,7 @@ test('assistant : disponibilité GET renvoie ready=true', async () => {
 });
 
 test('assistant : répond depuis la base locale sans clé LLM', async () => {
-  const res = await handleChat(makePost({ message: 'Quels sont les 6 produits LUXIA ?' }), {}, silentDeps);
+  const res = await handleChat(makePost({ message: 'Quels sont les produits LUXIA ?' }), {}, silentDeps);
   assert.equal(res.status, 200);
   const json = await res.json();
   assert.equal(json.ok, true);
@@ -82,5 +83,18 @@ test('assistant : comprend les requêtes françaises avec ou sans accents', asyn
   assert.equal(res.status, 200);
   const json = await res.json();
   assert.equal(json.ok, true);
-  assert.match(json.reply, /LUXIA Identity|sécurité/i);
+  assert.match(json.reply, /LUXIA Identity/);
+});
+
+test('assistant : chaque question suggérée reçoit une réponse précise et des liens valides', async () => {
+  const { localAnswer } = await import('../api/chat.ts');
+  const generic = localAnswer('zzz').reply;
+  const widget = readFileSync('src/components/ChatWidget.astro', 'utf8');
+  const suggestions = widget.match(/const suggestions = \[([\s\S]*?)\]/)[1].match(/'([^']+)'/g).map((s) => s.slice(1, -1));
+  assert.equal(suggestions.length, 4);
+  for (const q of suggestions) assert.notEqual(localAnswer(q).reply, generic, q);
+  assert.match(localAnswer('Combien coûte le Bootcamp ?').reply, /8 500 €/);
+  assert.match(localAnswer('LUXIA Identity est-elle disponible ?').reply, /bêta privée se prépare/);
+  assert.match(localAnswer('Où sont hébergées les données ?').reply, /États-Unis/);
+  assert.equal(localAnswer('Ma maison est orageuse').reply, generic, 'mots entiers seulement');
 });

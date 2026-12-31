@@ -26,17 +26,15 @@ const contactSchema = {
 ---
 
 <BaseLayout
-  title="Contact"
-  description="Écrire à Luxia-IT : échange de cadrage, présentation de LUXIA Identity, LUXIA Key ou ALMA, services. E-mail, téléphone et formulaire."
+  title="Contact : parler à un architecte"
+  description="Parler à un architecte Luxia-IT : mission de conseil, Bootcamp 5 jours ou démonstration de LUXIA Identity. E-mail, téléphone et formulaire."
   crumbs={[{ label: 'Contact' }]}
-  world="advisory"
   schema={contactSchema}
 >
   <PageHead
     crumbs={[{ label: 'Contact' }]}
-    kicker="Contact"
-    title="Écrire à Luxia-IT"
-    lead="Décrivez votre contexte : fournisseurs d’identité, applications, contraintes de déploiement. Nous répondons à l’adresse que vous indiquez."
+    title="Parler à un architecte"
+    lead="Quelques lignes suffisent : vos fournisseurs d’identité, vos applications, votre échéance. Nous répondons à l’adresse que vous indiquez."
   />
 
   <section class="section" aria-label="Coordonnées et formulaire">
@@ -85,7 +83,7 @@ const contactSchema = {
         </div>
 
         <form class="form" method="post" action="/api/contact" data-contact-form aria-labelledby="form-title">
-          <h2 class="t-h3" id="form-title">Formulaire</h2>
+          <h2 class="t-h3" id="form-title">Votre demande</h2>
           <p class="t-small">Tous les champs sont obligatoires, sauf mention « facultatif ».</p>
 
           <div class="summary" role="alert" tabindex="-1" data-summary hidden>

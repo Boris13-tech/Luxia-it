@@ -1,32 +1,82 @@
 ---
-/** Liste d'affirmations, chacune avec son niveau de preuve. */
+/**
+ * Le registre : une affirmation par ligne, son niveau de preuve et, si elle
+ * est connue, la date de la preuve. Motif central du site.
+ */
 import LevelTag from './LevelTag.astro';
-import type { Claim } from '../data/platforms';
+import type { Level } from '../data/evidence';
+import { formatDate } from '../data/facts';
 
 interface Props {
-  claims: readonly Claim[];
-  columns?: 2 | 3 | undefined;
+  claims: readonly { title: string; text?: string | undefined; level: Level; date?: string | undefined }[];
   /** Niveau des titres de la liste. */
   as?: 'h3' | 'h4' | undefined;
+  /** Colonne étroite : le niveau passe sous l'affirmation. */
+  compact?: boolean | undefined;
 }
 
-const { claims, columns = 2, as: Heading = 'h3' } = Astro.props;
+const { claims, as: Heading = 'h3', compact = false } = Astro.props;
 ---
 
-<ul class:list={['ruled', `ruled--${columns}`, 'claims']}>
+<ul class:list={['reg', compact && 'reg--compact']}>
   {
     claims.map((c) => (
-      <li>
-        <LevelTag level={c.level} />
-        <Heading class="ruled__title claims__title">{c.title}</Heading>
-        <p class="ruled__text">{c.text}</p>
+      <li class="reg__row">
+        <Heading class="reg__title">{c.title}</Heading>
+        {c.text && <p class="reg__text">{c.text}</p>}
+        <div class="reg__proof">
+          <LevelTag level={c.level} />
+          {c.date && <time datetime={c.date}>{formatDate(c.date)}</time>}
+        </div>
       </li>
     ))
   }
 </ul>
 
 <style>
-  .claims__title {
-    margin-top: 14px;
+  .reg {
+    border-top: 2px solid var(--ink);
+  }
+
+  .reg__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px var(--gap);
+    padding-block: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .reg__title {
+    font-size: var(--fs-h4);
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+  }
+
+  .reg__proof {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    font-size: var(--fs-meta);
+    color: var(--ink-3);
+  }
+
+  .reg--compact .reg__row {
+    padding-block: 14px;
+  }
+
+  .reg--compact .reg__title {
+    font-size: 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .reg:not(.reg--compact) .reg__row {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 3fr);
+      align-items: baseline;
+    }
+
+    .reg:not(.reg--compact) .reg__proof {
+      grid-column: 3;
+    }
   }
 </style>

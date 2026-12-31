@@ -64,7 +64,7 @@ export const tour: readonly TourItem[] = [
   {
     id: 'visite-journal',
     tab: 'Journal d’audit',
-    title: 'Un journal que personne ne peut réécrire',
+    title: 'Un journal que l’application ne peut pas réécrire',
     text: 'Connexions et actions d’administration sont réunies dans un même journal, de la plus récente à la plus ancienne : qui, quoi, pour qui, avec quel moyen de connexion, et avec quel résultat.',
     points: [
       'Ajout seul : l’application ne peut ni modifier ni supprimer une entrée.',

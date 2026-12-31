@@ -20,7 +20,7 @@ const { level } = Astro.props;
 </span>
 
 <style>
-  /* Contrastes texte/fond sur thème sombre : 5,8 à 9,4:1 (vérifiés) */
+  /* Contrastes vérifiés par tests/contrast.test.mjs */
   .lvl {
     display: inline-flex;
     /* Taille du contenu, même dans un conteneur flex étiré */
@@ -35,7 +35,7 @@ const { level } = Astro.props;
     font-weight: 600;
     line-height: 1.3;
     color: var(--ink-2);
-    background-color: #1a2233;
+    background-color: var(--surface-2);
   }
 
   .lvl__mark {
@@ -63,7 +63,7 @@ const { level } = Astro.props;
 
   .lvl--target {
     color: var(--ink-3);
-    background-color: #161d2b;
+    background-color: var(--surface-2);
   }
 
   .lvl--target .lvl__mark {

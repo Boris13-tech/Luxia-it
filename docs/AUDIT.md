@@ -1,3 +1,5 @@
+> **Historique.** Audit préalable à la version sombre, remplacée le 31 décembre 2026 (voir [`CREATIVE_DIRECTION.md`](CREATIVE_DIRECTION.md)).
+
 # Audit — expérience cinématique (25 octobre 2026)
 
 Point de départ : `main` à `a0665f9`, déployé sur https://luxia-it.com.

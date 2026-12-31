@@ -1,5 +1,5 @@
 ---
-/** Étapes numérotées d'une méthode, sur filets. */
+/** Étapes d'une méthode, dans l'ordre, sur filets. */
 interface Props {
   steps: readonly { title: string; text: string }[];
 }
@@ -11,7 +11,6 @@ const { steps } = Astro.props;
   {
     steps.map((s) => (
       <li class="method__step">
-        <span class="method__dot" aria-hidden="true" />
         <h3 class="method__title">{s.title}</h3>
         <p class="method__text">{s.text}</p>
       </li>
@@ -24,33 +23,14 @@ const { steps } = Astro.props;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0 var(--gap);
-    counter-reset: step;
   }
 
   .method__step {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding-block: 24px 28px;
-    border-top: 1px solid var(--line);
-  }
-
-  .method__dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background-color: var(--blue);
-    box-shadow: 0 0 0 5px var(--blue-tint);
-  }
-
-  .method__step:nth-child(3n + 2) .method__dot {
-    background-color: var(--terra);
-    box-shadow: 0 0 0 5px var(--terra-tint);
-  }
-
-  .method__step:nth-child(3n) .method__dot {
-    background-color: var(--sage);
-    box-shadow: 0 0 0 5px var(--sage-tint);
+    padding-block: 18px 28px;
+    border-top: 2px solid var(--blue);
   }
 
   .method__title {

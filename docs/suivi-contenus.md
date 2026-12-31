@@ -94,6 +94,8 @@ Ils engagent Luxia-IT et doivent être relus avant publication.
 | Solutions et visite guidée | Accueil, Solutions, LUXIA Identity | `src/data/product.ts` : fonctions tirées du code de la console ; limites signalées (séparation des tâches préventive seulement, export et journal vérifiable prévus). |
 | Guides pratiques | Ressources | `src/data/guides.ts` : méthodes générales, signées Luxia-IT. Relire le fond, en particulier la référence à ISO/IEC 27001:2022 (mesure 5.18). |
 | Pages légales | Mentions légales, Confidentialité, Divulgation responsable | Base légale, durée de conservation (proposée : 3 ans après le dernier échange) et destinataires : à faire relire par un juriste. |
+| Bootcamp : prix et formules | Accueil, Bootcamp, assistant | `src/data/bootcamp.ts` : 8 500, 15 000 et 24 000 € HT. À confirmer par le propriétaire. |
+| Aucun client, audit ou test d'intrusion | Accueil, Entreprise, Preuves | Affirmé le 31 décembre 2026 faute de preuve contraire. Corriger dès qu'une référence peut être citée avec accord écrit. |
 
 ## 4. Internationalisation
 

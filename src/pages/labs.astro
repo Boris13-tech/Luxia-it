@@ -16,30 +16,23 @@ import { getPlatform, platformHref } from '../data/platforms';
 import { href } from '../i18n/routes';
 
 const alma = getPlatform('alma');
+const key = getPlatform('luxia-key');
 ---
 
 <BaseLayout
-  title="Labs"
-  description="Luxia-IT Labs : recherche appliquée sur les agents IA gouvernés (ALMA) et les journaux vérifiables. Chaque travail indique son étape : recherche, prototype ou produit."
+  title="Labs : recherche appliquée"
+  description="Luxia-IT Labs : recherche appliquée sur les agents IA (ALMA), l’authentification (LUXIA Key) et les journaux vérifiables. Chaque travail indique son étape : recherche, prototype ou produit."
   crumbs={[{ label: 'Labs' }]}
-  world="ai-lab"
 >
   <PageHead
     crumbs={[{ label: 'Labs' }]}
-    kicker="Labs"
     title="Recherche appliquée, distinguée du produit"
     lead="Les Labs explorent ce que l’identité devra couvrir demain. Chaque travail indique son étape : recherche, prototype ou produit. Aucun n’est un produit à ce jour."
-    photo={{
-      src: '/images/phase-ai-governance-human.jpg',
-      alt: 'Une responsable sécurité et un ingénieur IA examinent ensemble un point de contrôle humain avant d’autoriser une action critique.',
-      caption: 'Travaux appliqués ALMA : encadrement des agents outillés et approbation explicite avant action irréversible.',
-      focal: 'top',
-    }}
   />
 
   <section class="section" aria-labelledby="axes-title">
     <div class="wrap">
-      <SectionHead id="axes-title" index="01" kicker="Axes" title="Deux axes poursuivis" />
+      <SectionHead id="axes-title" title="Trois travaux en cours" />
       <ol class="axes">
         <li class="axes__item">
           <div class="axes__id">
@@ -55,6 +48,20 @@ const alma = getPlatform('alma');
             </p>
             <a class="more" href={platformHref(alma.slug)}>
               ALMA : capacités et limites
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+        </li>
+        <li class="axes__item">
+          <div class="axes__id">
+            <h3 class="t-h3">Présence et accord d’une personne</h3>
+            <StageTag stage={key.stage} />
+          </div>
+          <div class="axes__body">
+            <p class="t-lead">{key.summary}</p>
+            <p>{key.stageNote}</p>
+            <a class="more" href={platformHref(key.slug)}>
+              LUXIA Key : capacités et limites
               <Icon name="arrow-right" size={16} />
             </a>
           </div>
@@ -83,8 +90,6 @@ const alma = getPlatform('alma');
     <div class="wrap">
       <SectionHead
         id="etapes-title"
-        index="02"
-        kicker="Lecture"
         title="Recherche, prototype, produit"
         lead="Un travail des Labs ne devient une capacité de plateforme qu’en montant l’échelle de preuve, comme le reste."
       />

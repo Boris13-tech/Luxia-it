@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { facts } from '../data/facts';
+import { tracks } from '../data/bootcamp';
 import { guideHref, guides } from '../data/guides';
 import { getPlatform } from '../data/platforms';
 
@@ -12,29 +13,30 @@ export const GET: APIRoute = ({ site }) => {
 
   const lines = [
     `# ${facts.brand.name} — ${facts.brand.signature}`,
-    `> Plateformes souveraines d’identité, de politique d’accès, de piste d’audit immuable et de gouvernance des agents IA, accompagnées d’un cabinet de conseil en cybersécurité, Cloud Azure et DevSecOps.`,
+    '> Cabinet d’architecture des identités et des accès, de Microsoft Entra ID aux agents IA. Luxia-IT construit aussi LUXIA Identity et publie le niveau de preuve de chaque capacité.',
     '',
-    '## Plateformes et produits',
-    `- [Vue d’ensemble des 6 produits LUXIA](${abs('/plateformes/')}): Architecture unifiée Identity, Policy, Trust Graph, Sovereign Runtime & Edge, Trust Ledger et AI Security (ALMA).`,
-    `- [${identity.name}](${abs('/plateformes/luxia-identity/')}): ${identity.summary}`,
+    '## Conseil',
+    `- [Conseil et missions](${abs('/services/')}): Cadrage, architecture, intégration, migration, exploitation et sécurité opérationnelle des identités et des accès.`,
+    `- [Bootcamp 5 jours](${abs('/bootcamp-5-jours/')}): Un cas réel en cinq jours ouvrés, prix publiés. Parcours : ${tracks.map((t) => t.title.toLowerCase().replace('ia ', 'IA ')).join(', ')}.`,
+    `- [Architectures de référence](${abs('/architectures/')}): Modèles opéré, sur site et souverain, avec ce qui est en service et ce qui est visé.`,
+    '',
+    '## LUXIA Identity',
+    `- [${identity.name}](${abs('/plateformes/luxia-identity/')}): ${identity.summary} ${identity.stageNote}`,
+    `- [Périmètre et état](${abs('/plateformes/')}): Ce qui est en production, conçu ou visé.`,
+    `- [Cas d’usage](${abs('/solutions/')}): Arrivées et départs, revues d’accès, séparation des tâches, connexion sans mot de passe, preuve pour l’audit.`,
+    `- [Preuves et limites](${abs('/confiance/')}): Sécurité, exploitation, hébergement. Aucune certification ni audit externe à ce jour.`,
+    '',
+    '## Labs : prototypes, sans offre',
+    `- [Labs](${abs('/labs/')}): Agents IA gouvernés et journaux vérifiables.`,
     `- [${key.name}](${abs('/plateformes/luxia-key/')}): ${key.summary}`,
     `- [${alma.name}](${abs('/plateformes/alma/')}): ${alma.summary}`,
-    `- [Architecture d’exécution souveraine](${abs('/architectures/plateforme-execution/')}): Continuité hybride, sites distants et reprise d’activité.`,
-    '',
-    '## Conseil, architectures et cas d’usage',
-    `- [Bootcamp Luxia 5 Jours](${abs('/bootcamp-5-jours/')}): Offre forfaitaire en 5 jours ouvrés (réversibilité cloud souverain NIS2/DORA, gouvernance et Red-Team d’agents IA Promptfoo, ou Zero-Trust IAM/OIDC) avec preuves vérifiables.`,
-    `- [Services et missions d’architecture](${abs('/services/')}): Cadrage, architecture, intégration, migration, exploitation et sécurité opérationnelle (IAM, Microsoft Entra ID, Azure Landing Zones, DevSecOps OIDC, IA gouvernée).`,
-    `- [Cas d’usage opérationnels](${abs('/solutions/')}): Réponses techniques aux risques d’accès, comptes à privilèges, séparation des tâches et agents IA.`,
-    `- [Modèles de déploiement et d’architecture](${abs('/architectures/')}): Comparaison factuelle des modes opéré, hybride et sur site.`,
-    `- [Dossier de confiance](${abs('/confiance/')}): Isolation des données, journal en ajout seul, sauvegardes et niveaux de preuve.`,
-    `- [Labs Luxia-IT](${abs('/labs/')}): Travaux de recherche appliquée sur l’authentification sans mot de passe et la gouvernance des agents IA.`,
     '',
     '## Guides pratiques',
     ...guides.map((g) => `- [${g.title}](${abs(guideHref(g.slug))}): ${g.description}`),
     '',
     '## Documentation complète et contact',
     `- [Spécification complète en texte brut](${abs('/llms-full.txt')}): Synthèse détaillée des produits, garanties de sécurité et guides techniques.`,
-    `- [Contacter un architecte ou demander une démonstration](${abs('/contact/')}): ${facts.contact.email} · ${facts.contact.phone}`,
+    `- [Parler à un architecte](${abs('/contact/')}): ${facts.contact.email} · ${facts.contact.phone}`,
     `- [Divulgation responsable des vulnérabilités](${abs('/securite/')}): Politique de signalement sécurité et fichier /.well-known/security.txt.`,
     '',
   ];

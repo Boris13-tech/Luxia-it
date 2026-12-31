@@ -11,12 +11,12 @@ import EvidenceScale from '../components/EvidenceScale.astro';
 import Timeline from '../components/Timeline.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import { facts } from '../data/facts';
-import { platforms } from '../data/platforms';
+import { milestones } from '../data/platforms';
 import { href } from '../i18n/routes';
 
 const beliefs = [
   {
-    title: 'Souveraineté, au sens technique',
+    title: 'Autonomie, au sens technique',
     text: 'Le cœur doit pouvoir identifier une personne et évaluer un accès sans dépendre d’un fournisseur externe.',
   },
   {
@@ -35,60 +35,16 @@ const rules = [
   'Ce qui manque est consigné, pas dissimulé.',
 ];
 
-const milestones = [
-  {
-    date: '2026-09-20',
-    title: 'Décision d’architecture : un registre d’identité souverain',
-    text: 'Identité canonique au cœur, fournisseurs remplaçables, un seul code pour le cloud, l’hybride et le souverain.',
-  },
-  {
-    date: '2026-10-10',
-    title: 'Ressources, habilitations et revues d’accès',
-    text: 'Ressources, droits, séparation des tâches et revues d’accès vérifiés de bout en bout en production.',
-    level: 'production' as const,
-  },
-  {
-    date: '2026-10-11',
-    title: 'Inscription des organisations',
-    text: 'Une organisation s’inscrit, son fondateur se connecte avec une passkey ; plusieurs organisations coexistent.',
-    level: 'production' as const,
-  },
-  {
-    date: '2026-10-13',
-    title: 'Journal en ajout seul et restauration démontrée',
-    text: 'L’application ne peut plus modifier ni supprimer le journal ; la base est reconstruite à partir d’une sauvegarde indépendante.',
-    level: 'production' as const,
-  },
-  {
-    date: '2026-10-14',
-    title: 'Connexion Microsoft Entra ID',
-    text: 'Le cœur OIDC générique est vérifié en production par une connexion réelle.',
-    level: 'production' as const,
-  },
-  {
-    date: '2026-10-15',
-    title: 'Connexions de fournisseurs pilotées',
-    text: 'Cycle de vie, coupure d’urgence et isolation des connexions vérifiés en production.',
-    level: 'production' as const,
-  },
-  {
-    date: '2026-10-18',
-    title: 'Bascule répétée dans la région cible',
-    text: 'Restauration de données réelles à Francfort et bascule de l’application vers une base restaurée.',
-    level: 'ci' as const,
-  },
-];
-
 const certifications = facts.company.certifications;
 const notClaimed = [
-  certifications.length === 0 ? 'Certifications formelles (ISO 27001, SOC 2) en trajectoire avec les déploiements pilotes, non encore délivrées à date.' : null,
-  'Audits de sécurité externes et tests d’intrusion indépendants programmés en amont des ouvertures clients.',
-  'Les références clients restent confidentielles par clause contractuelle et ne sont pas affichées publiquement.',
+  certifications.length === 0 ? 'Aucune certification (ISO 27001, SOC 2 ou autre) à ce jour.' : null,
+  'Aucun audit externe ni test d’intrusion indépendant à ce jour.',
+  'Aucune référence client publiée à ce jour.',
 ].filter((s): s is string => s !== null);
 
 const landmarks = [
-  { key: 'Activité', value: 'Cabinet de conseil et d’ingénierie technologique (cybersécurité, identité, cloud, IA) & éditeur de la suite LUXIA' },
-  { key: 'Plateformes', value: platforms.map((p) => p.name).join(', ') },
+  { key: 'Activité', value: 'Conseil en architecture des identités et des accès ; construction de LUXIA Identity' },
+  { key: 'Prototypes des Labs', value: 'LUXIA Key, ALMA' },
   { key: 'Création', value: facts.company.founded },
   { key: 'Siège', value: facts.company.headquarters },
   { key: 'Forme juridique', value: facts.publisher.legalForm },
@@ -98,32 +54,22 @@ const landmarks = [
 ---
 
 <BaseLayout
-  title="Entreprise"
-  description="Luxia-IT conçoit des plateformes d’identité et de confiance. Conviction, méthode de preuve, jalons vérifiés et ce que nous ne revendiquons pas."
+  title="Entreprise : méthode et jalons"
+  description="Luxia-IT, cabinet d’architecture des identités et des accès, construit aussi LUXIA Identity. Conviction, méthode de preuve, jalons vérifiés et ce que nous ne revendiquons pas."
   crumbs={[{ label: 'Entreprise' }]}
-  world="advisory"
 >
   <PageHead
     crumbs={[{ label: 'Entreprise' }]}
-    kicker="Entreprise"
-    title="Luxia-IT conçoit des plateformes d’identité et de confiance"
-    lead="Pour les organisations dont les opérations dépendent de qui accède à quoi. Nous construisons peu de choses, et nous disons exactement où elles en sont."
-    photo={{
-      src: '/images/phase-advisory-studio.jpg',
-      alt: 'Deux dirigeants techniques préparent des spécifications d’architecture et des dossiers d’audit sur table.',
-      caption: 'Ingénierie sobre : transparence sur ce qui est exploité, ce qui est répété et ce qui est en conception.',
-      focal: 'top',
-    }}
+    title="Un cabinet d’architecture qui construit aussi sa plateforme"
+    lead="Luxia-IT conseille les entreprises sur leurs identités et leurs accès. Nous construisons aussi notre propre plateforme, LUXIA Identity, et nous disons exactement où elle en est."
   />
 
   <section class="section" id="vision" aria-labelledby="vision-title">
     <div class="wrap">
       <SectionHead
         id="vision-title"
-        index="01"
-        kicker="Conviction"
         title="L’identité d’une organisation doit lui appartenir"
-        lead="Un fournisseur d’identité prouve qui est une personne ; il ne devrait posséder ni son compte, ni ses droits, ni son historique. Nos plateformes gardent ce registre au cœur et traitent chaque fournisseur comme un adaptateur remplaçable."
+        lead="Un fournisseur d’identité prouve qui est une personne ; il ne devrait posséder ni son compte, ni ses droits, ni son historique. LUXIA Identity garde ce registre au cœur et traite chaque fournisseur comme un adaptateur remplaçable."
       />
       <ul class="ruled ruled--3">
         {
@@ -142,12 +88,10 @@ const landmarks = [
     <div class="wrap">
       <SectionHead
         id="preuve-title"
-        index="02"
-        kicker="Méthode"
         title="Une échelle de preuve, appliquée à tout"
         lead="Nos dépôts suivent chaque capacité sur une échelle de maturité. Ce site en reprend les niveaux, sans les arrondir."
       >
-        <ul class="rules">{rules.map((r) => <li>{r}</li>)}</ul>
+        <ul class="plain">{rules.map((r) => <li>{r}</li>)}</ul>
       </SectionHead>
       <EvidenceScale />
     </div>
@@ -157,8 +101,6 @@ const landmarks = [
     <div class="wrap">
       <SectionHead
         id="jalons-title"
-        index="03"
-        kicker="Jalons"
         title="Ce qui a été démontré, et quand"
         lead="Les jalons de LUXIA Identity, avec le niveau de preuve de chacun."
       />
@@ -168,7 +110,7 @@ const landmarks = [
 
   <section class="section section--alt" id="limites" aria-labelledby="limites-title">
     <div class="wrap">
-      <SectionHead id="limites-title" index="04" kicker="Sans détour" title="Ce que nous ne revendiquons pas">
+      <SectionHead id="limites-title" title="Ce que nous ne revendiquons pas">
         <ul class="plain">{notClaimed.map((n) => <li>{n}</li>)}</ul>
         {
           certifications.length > 0 && (
@@ -184,7 +126,7 @@ const landmarks = [
 
   <section class="section" id="reperes" aria-labelledby="reperes-title">
     <div class="wrap">
-      <SectionHead id="reperes-title" index="05" kicker="Repères" title="Luxia-IT en bref">
+      <SectionHead id="reperes-title" title="Luxia-IT en bref">
         <dl class="facts">
           {
             landmarks.map((l) => (
@@ -218,24 +160,12 @@ const landmarks = [
     title="Travailler avec Luxia-IT"
     text="Un projet d’identité, une question d’architecture ou une candidature : écrivez-nous."
     href={href('contact')}
-    label="Nous écrire"
+    label="Parler à un architecte"
     secondary={{ href: href('careers'), label: 'Carrières' }}
   />
 </BaseLayout>
 
 <style>
-  .rules,
-  .plain {
-    border-top: 1px solid var(--line);
-  }
-
-  .rules li,
-  .plain li {
-    padding-block: 12px;
-    border-bottom: 1px solid var(--line);
-    color: var(--ink);
-  }
-
   .facts {
     border-top: 2px solid var(--ink);
   }

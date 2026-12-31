@@ -22,7 +22,7 @@ const skills = [
     text: 'La manière de livrer : revue de code, tests, contrôles de sécurité et retour arrière écrit à chaque changement ; des pipelines sans secret stocké, par fédération d’identité.',
   },
   {
-    title: 'IA appliquée et sécurisée',
+    title: 'Agents IA',
     text: 'La question suivante de l’identité : un agent IA qui agit doit recevoir des droits explicites, limités et journalisés, comme toute identité de service.',
   },
 ];
@@ -94,8 +94,8 @@ const servicesUrl = new URL('/services/', siteOrigin).href;
 const servicesSchema = {
   '@type': 'Service',
   '@id': `${servicesUrl}#service`,
-  name: 'Conseil et ingénierie technologique Luxia-IT',
-  serviceType: 'Cybersécurité, gouvernance IAM, architecture Cloud souverain, DevSecOps et IA d’entreprise',
+  name: 'Conseil Luxia-IT en architecture des identités et des accès',
+  serviceType: 'Architecture des identités et des accès, Microsoft Entra ID, Azure, DevSecOps et agents IA',
   url: servicesUrl,
   provider: { '@id': new URL('/#organisation', siteOrigin).href },
   hasOfferCatalog: {
@@ -114,23 +114,15 @@ const servicesSchema = {
 ---
 
 <BaseLayout
-  title="Services"
-  description="Services Luxia-IT : cadrage, architecture, intégration, migration, exploitation et sécurité opérationnelle des identités. Livrables et responsabilités."
-  crumbs={[{ label: 'Services' }]}
-  world="advisory"
+  title="Conseil en identités et accès"
+  description="Missions Luxia-IT : cadrage, architecture, intégration, migration, exploitation et sécurité opérationnelle des identités. Livrables et responsabilités."
+  crumbs={[{ label: 'Conseil' }]}
   schema={servicesSchema}
 >
   <PageHead
-    crumbs={[{ label: 'Services' }]}
-    kicker="Services"
-    title="Cabinet de conseil et d’ingénierie technologique"
-    lead="Luxia-IT accompagne les entreprises sur l’ensemble de leurs enjeux critiques : cybersécurité, gouvernance des identités (Entra ID, IAM), architecture Cloud souveraine, usines DevSecOps et développement de solutions d’IA sur mesure."
-    photo={{
-      src: '/images/phase-advisory-studio.jpg',
-      alt: 'Deux architectes principaux analysent des schémas techniques et des dossiers d’architecture dans un bureau vitré.',
-      caption: 'Équipe d’architecture : cadrage technique, sécurité réseau, gouvernance IAM et déploiement encadré.',
-      focal: 'top',
-    }}
+    crumbs={[{ label: 'Conseil' }]}
+    title="Remettre les identités et les accès en ordre"
+    lead="Savoir qui a accès à quoi, décider qui devrait l’avoir, puis le faire tenir dans la durée. Chaque mission se termine par des livrables écrits que vous gardez."
   >
     <Fragment slot="actions">
       <a class="btn btn--primary" href={`${href('contact')}?sujet=services`}>Décrire votre projet</a>
@@ -142,10 +134,8 @@ const servicesSchema = {
     <div class="wrap">
       <SectionHead
         id="competences-title"
-        index="01"
-        kicker="Compétences"
-        title="Quatre pôles d’ingénierie et de conseil"
-        lead="Des équipes d’architectes capables de déployer la plateforme LUXIA comme de concevoir, sécuriser et opérer vos propres architectures cloud, réseau et IA."
+        title="Ce que nous savons faire"
+        lead="L’identité est le point de départ. Le cloud, la livraison et les agents IA sont les endroits où elle se joue."
       />
       <ul class="ruled ruled--4">
         {
@@ -162,7 +152,7 @@ const servicesSchema = {
 
   <section class="section section--alt" aria-labelledby="services-title">
     <div class="wrap">
-      <SectionHead id="services-title" index="02" kicker="Services" title="Six services, des livrables écrits" />
+      <SectionHead id="services-title" title="Six missions, seules ou à la suite" />
       <ol class="svc">
         {
           services.map((s) => (
@@ -196,8 +186,6 @@ const servicesSchema = {
     <div class="wrap">
       <SectionHead
         id="responsabilites-title"
-        index="03"
-        kicker="Responsabilités"
         title="Ce qui revient à Luxia-IT, ce qui revient au client"
         lead="La répartition est précisée par contrat pour chaque mission. Aucun délai d’intervention n’est promis ici : il se fixe avec chaque client, avant le démarrage."
       />
@@ -217,8 +205,6 @@ const servicesSchema = {
     <div class="wrap">
       <SectionHead
         id="mission-title"
-        index="04"
-        kicker="Déroulé"
         title="Chaque étape se termine par une preuve"
         lead="Une mission avance d’étape en étape ; chacune se clôt sur un élément vérifiable, pas sur une date."
       />
@@ -230,8 +216,8 @@ const servicesSchema = {
     title="Décrivez votre environnement"
     text="Fournisseurs d’identité, applications, contraintes de localisation et échéances : nous revenons avec une proposition de cadrage."
     href={`${href('contact')}?sujet=services`}
-    label="Nous écrire"
-    secondary={{ href: href('architectures'), label: 'Architectures de référence' }}
+    label="Parler à un architecte"
+    secondary={{ href: href('bootcamp'), label: 'Voir le Bootcamp 5 jours' }}
   />
 </BaseLayout>
 

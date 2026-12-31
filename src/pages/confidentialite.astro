@@ -6,6 +6,9 @@
  *   d'adresse IP en mémoire seulement, fonction exécutée à Francfort (fra1) ;
  * - tests/e2e.test.mjs : aucun cookie, aucun stockage local, aucune requête
  *   vers un autre domaine.
+ * - api/chat.ts : réponses tirées d'une base locale. Si une clé de fournisseur
+ *   d'IA est configurée un jour, les questions lui seraient transmises : mettre
+ *   cette page à jour AVANT.
  * Identité du responsable, autorité compétente et durée de conservation :
  * en attente des documents officiels (docs/suivi-contenus.md) ; texte à faire relire par un juriste.
  */
@@ -17,7 +20,7 @@ const controller = [publisher.legalName, publisher.legalForm, publisher.address]
 const processors = [
   {
     name: siteHost.name,
-    purpose: 'Hébergement du site et exécution du formulaire',
+    purpose: 'Hébergement du site, exécution du formulaire et de l’assistant',
     country: 'Société établie aux États-Unis ; la fonction du formulaire est exécutée dans l’Union européenne (Francfort). Vercel déclare adhérer au Data Privacy Framework UE–États-Unis.',
     url: siteHost.url,
   },
@@ -43,9 +46,10 @@ const toc = [
   title="Confidentialité et cookies"
   description="Données traitées par le site luxia-it.com : formulaire de contact sans conservation, aucun cookie, aucune mesure d’audience. Vos droits."
   lead="Ce site ne dépose aucun cookie et ne mesure pas votre navigation. Le formulaire transmet votre message par e-mail, sans le conserver."
-  updated="2026-10-24"
+  updated="2026-12-31"
   toc={toc}
   history={[
+    { date: '2026-12-31', text: 'Ajout de l’assistant du site.' },
     { date: '2026-10-24', text: 'Précisions : champs obligatoires et facultatifs, région d’exécution du formulaire, absence de décision automatisée ; sommaire et historique.' },
     { date: '2026-10-23', text: 'Première version : formulaire sans conservation par le site, aucun cookie ni mesure d’audience.' },
   ]}
@@ -75,6 +79,12 @@ const toc = [
     Le formulaire n’accepte ni pièce jointe ni champ supplémentaire, et refuse un message qui semble contenir un secret
     (clé, jeton ou mot de passe).
   </p>
+  <h3>Assistant du site</h3>
+  <p>
+    Votre question est envoyée au site, qui y répond par des textes préparés à l’avance. Elle n’est transmise à aucun
+    service d’intelligence artificielle et n’est pas conservée. Le journal technique indique seulement qu’une réponse a
+    été donnée. N’y indiquez aucune donnée confidentielle.
+  </p>
   <h3>Navigation</h3>
   <p>
     Le site n’utilise ni cookie, ni stockage dans votre navigateur, ni mesure d’audience, ni traceur, ni contenu tiers.
@@ -93,7 +103,7 @@ const toc = [
       </dd>
     </div>
     <div>
-      <dt>Protéger le formulaire</dt>
+      <dt>Protéger le formulaire et l’assistant</dt>
       <dd>Intérêt légitime à limiter les envois abusifs, par une empreinte temporaire de l’adresse IP.</dd>
     </div>
     <div>

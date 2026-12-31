@@ -60,7 +60,7 @@ const identity: Platform = {
   summary:
     'Le registre des identités et des accès d’une organisation : qui existe, comment chacun se connecte, à quoi chacun a droit, et la trace de chaque décision.',
   stage: 'development',
-  stageNote: 'Bêta privée sur invitation : architecture cœur, compagnon LUXIA Key et intégration Entra ID en programme d’évaluation accompagné.',
+  stageNote: 'Bêta privée en préparation. Aucune offre commerciale à ce jour.',
   brief: {
     problem:
       'Des identités dispersées entre annuaires, fournisseurs et comptes locaux, sans registre qui fasse autorité ni trace que l’on ne puisse réécrire.',
@@ -291,23 +291,23 @@ const identity: Platform = {
 const key: Platform = {
   slug: 'luxia-key',
   name: 'LUXIA Key',
-  role: 'Authentificateur · Entreprise & Utilisateur',
+  role: 'Authentificateur, prototype des Labs',
   summary:
-    'Compagnon d’authentification de LUXIA Identity en entreprise et avec LUXIA Key for User : passkeys sans mot de passe, validation contextuelle des connexions sensibles et protection multi-appareils. LUXIA Key prouve ; LUXIA Identity gouverne.',
+    'Prototype d’authentificateur par passkey. LUXIA Key prouverait la présence et l’accord d’une personne ; LUXIA Identity garderait la décision.',
   stage: 'prototype',
-  stageNote: 'Serveur WebAuthn validé en intégration continue ; interfaces LUXIA Key for User et intégration à LUXIA Identity en démonstration technique et déploiement pilote préparatoire.',
+  stageNote: 'Serveur WebAuthn vérifié par tests automatisés. Interface à l’état de maquette, aucun déploiement, aucune version distribuée.',
   brief: {
     problem:
       'Prouver qu’une personne est présente et approuve une action précise, sans serveur capable de fabriquer une preuve à sa place.',
     deployment: {
-      title: 'Validation cryptographique isolée',
-      text: 'Le serveur WebAuthn est vérifié par tests automatisés en intégration continue ; aucun environnement tiers ouvert en production à date.',
+      title: 'Aucun déploiement',
+      text: 'Le serveur WebAuthn est vérifié par tests automatisés en intégration continue ; aucun environnement n’est ouvert.',
       level: 'ci',
     },
   },
   description:
-    'LUXIA Key : authentificateur sans mot de passe (entreprise et LUXIA Key for User) compagnon de LUXIA Identity. Validation géolocalisée des accès et passkeys WebAuthn.',
-  lead: 'Une seule identité, un quotidien plus sûr. LUXIA Key accompagne la première brique de LUXIA Identity et étend le même contrôle cryptographique aux usages quotidiens avec LUXIA Key for User.',
+    'LUXIA Key, prototype des Labs Luxia-IT : serveur WebAuthn vérifié en intégration continue, interface en maquette, intégration à LUXIA Identity en conception.',
+  lead: 'Un prototype pour répondre à une question : comment prouver qu’une personne est présente et approuve une action précise, sans serveur capable de fabriquer cette preuve à sa place ?',
   problem: {
     intro:
       'Une connexion réussie ne dit pas tout. Pour une action sensible, il faut savoir que la bonne personne est présente et qu’elle approuve cette opération précise, pas seulement qu’une session est ouverte.',
@@ -416,23 +416,23 @@ const key: Platform = {
 const alma: Platform = {
   slug: 'alma',
   name: 'ALMA',
-  role: 'Agents IA gouvernés · Niveau 6 AI Security',
+  role: 'Agents IA gouvernés, prototype des Labs',
   summary:
-    'Brique de gouvernance des agents IA (Niveau 6 LUXIA AI Security) : chaque agent opère sous une identité propre avec des outils déclarés, une délégation bornée et une validation humaine avant toute action critique.',
+    'Prototype d’agent IA gouverné : des outils déclarés, un accord explicite avant toute action irréversible, un journal des actions.',
   stage: 'prototype',
-  stageNote: 'Prototype fonctionnel issu des Labs Luxia-IT ; démonstration et étude d’architecture disponibles pour les déploiements d’agents IA en entreprise.',
+  stageNote: 'Prototype des Labs : un assistant personnel vocal en français. Ni produit, ni offre.',
   brief: {
     problem:
       'Confier une action à un agent IA sans lui donner toute l’autorité de la personne qui l’a lancé, et prouver ce qu’il a fait.',
     deployment: {
-      title: 'Prototype d’architecture vérifié',
-      text: 'Moteur de délégation implémenté en laboratoire : outils déclarés, accord explicite avant toute action irréversible, journal des actions.',
+      title: 'Prototype de laboratoire',
+      text: 'Outils déclarés, accord explicite avant toute action irréversible, journal des actions.',
       level: 'implemented',
     },
   },
   description:
-    'ALMA : gouvernance des agents IA au sein de la suite LUXIA (Niveau 6 AI Security). Outils déclarés, approbation humaine explicite et journal d’audit.',
-  lead: 'Un agent IA qui agit est une identité qui agit. ALMA applique le cycle Analyser → Planifier → Exécuter → Demander approbation → Action validée sous contrôle humain.',
+    'ALMA, prototype des Labs Luxia-IT : un agent IA avec des outils déclarés, un accord humain avant l’irréversible et un journal des actions. Capacités et limites.',
+  lead: 'Un agent IA qui agit est une identité qui agit. ALMA est le terrain d’étude où nous éprouvons les règles qui doivent l’encadrer.',
   problem: {
     intro:
       'Les agents IA ne se contentent plus de répondre : ils envoient, suppriment, réservent. Chaque action engage quelqu’un. Sans règles explicites, un agent agit avec toute l’autorité de la personne qui l’a lancé.',
@@ -480,7 +480,7 @@ const alma: Platform = {
   ],
   next: [
     {
-      title: 'Intégrations validées avec de vrais comptes',
+      title: 'Validation des intégrations avec de vrais comptes',
       text: 'Agenda, messagerie et e-mail : le parcours de connexion réel reste à valider.',
       level: 'implemented',
     },
@@ -510,6 +510,54 @@ const alma: Platform = {
   },
   limits: ['Ni produit, ni offre : un terrain d’étude des Labs.', 'Les intégrations externes ne sont pas encore validées avec de vrais comptes.'],
 };
+
+/**
+ * Jalons datés de LUXIA Identity (ENTERPRISE-READINESS.md et rapports cités),
+ * repris par l'accueil et la page Entreprise.
+ */
+export const milestones: readonly { date: string; title: string; text: string; level?: Level | undefined }[] = [
+  {
+    date: '2026-09-20',
+    title: 'Décision d’architecture : un registre d’identité souverain',
+    text: 'Identité canonique au cœur, fournisseurs remplaçables, un seul code pour le cloud, l’hybride et le souverain.',
+  },
+  {
+    date: '2026-10-10',
+    title: 'Ressources, habilitations et revues d’accès',
+    text: 'Ressources, droits, séparation des tâches et revues d’accès vérifiés de bout en bout en production.',
+    level: 'production',
+  },
+  {
+    date: '2026-10-11',
+    title: 'Inscription des organisations',
+    text: 'Une organisation s’inscrit, son fondateur se connecte avec une passkey ; plusieurs organisations coexistent.',
+    level: 'production',
+  },
+  {
+    date: '2026-10-13',
+    title: 'Journal en ajout seul et restauration démontrée',
+    text: 'L’application ne peut plus modifier ni supprimer le journal ; la base est reconstruite à partir d’une sauvegarde indépendante.',
+    level: 'production',
+  },
+  {
+    date: '2026-10-14',
+    title: 'Connexion Microsoft Entra ID',
+    text: 'Le cœur OIDC générique est vérifié en production par une connexion réelle.',
+    level: 'production',
+  },
+  {
+    date: '2026-10-15',
+    title: 'Connexions de fournisseurs pilotées',
+    text: 'Cycle de vie, coupure d’urgence et isolation des connexions vérifiés en production.',
+    level: 'production',
+  },
+  {
+    date: '2026-10-18',
+    title: 'Bascule répétée dans la région cible',
+    text: 'Restauration de données réelles à Francfort et bascule de l’application vers une base restaurée.',
+    level: 'ci',
+  },
+];
 
 export const platforms: readonly Platform[] = [identity, key, alma];
 

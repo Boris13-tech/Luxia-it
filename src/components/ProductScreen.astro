@@ -22,12 +22,10 @@ interface Props {
   screen: ScreenName;
   /** Ce que montre l'écran, pour la légende (lue par tous). */
   caption: string;
-  /** Écran principal de la page : plus grand, sans ombre portée réduite. */
-  hero?: boolean | undefined;
   class?: string | undefined;
 }
 
-const { screen, caption, hero = false, class: className } = Astro.props;
+const { screen, caption, class: className } = Astro.props;
 
 const nav: { id: ScreenName | 'org' | 'auth' | 'resources'; label: string; icon: IconName }[] = [
   { id: 'overview', label: 'Vue d’ensemble', icon: 'gauge' },
@@ -61,7 +59,7 @@ const journal = [
 const active = nav.some((n) => n.id === screen) ? screen : 'overview';
 ---
 
-<figure class:list={['pshot', hero && 'pshot--hero', className]}>
+<figure class:list={['pshot', className]}>
   <div class="pshot__window" aria-hidden="true">
     <div class="pshot__chrome">
       <span class="pshot__dot"></span><span class="pshot__dot"></span><span class="pshot__dot"></span>
@@ -332,23 +330,12 @@ const active = nav.some((n) => n.id === screen) ? screen : 'overview';
     container-type: inline-size;
     overflow: hidden;
     border: 1px solid #253047;
-    border-radius: 14px;
+    border-radius: 8px;
     background: #111723;
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.3),
-      0 18px 40px -18px rgb(0 0 0 / 0.8);
     font-family: var(--font);
     color: #e8edf5;
     line-height: 1.4;
     text-align: left;
-  }
-
-  /* Écran principal d'une page : il passe d'une page à l'autre (src/styles/transitions.css) */
-  .pshot--hero .pshot__window {
-    view-transition-name: product-screen;
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.3),
-      0 40px 80px -32px rgb(0 0 0 / 0.8);
   }
 
   .pshot__chrome {

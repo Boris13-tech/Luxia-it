@@ -1,45 +1,27 @@
 ---
-/**
- * En-tête de section : repère numéroté et libellé à gauche (4/12), titre et
- * chapeau à droite (8/12). Le contenu en slot se place sous le chapeau.
- */
+/** En-tête de section : titre, chapeau, puis le contenu en slot. */
 interface Props {
   title: string;
   id: string;
-  index?: string | undefined;
-  kicker?: string | undefined;
   lead?: string | undefined;
 }
 
-// `index` est conservé pour compatibilité, mais n'est plus affiché : le site
-// ne numérote plus ses sections.
-const { title, id, kicker: _kicker, lead } = Astro.props;
+const { title, id, lead } = Astro.props;
 ---
 
 <div class="shead">
-  <div class="shead__main">
-    <h2 class="t-h2" id={id}>{title}</h2>
-    {lead && <p class="t-lead shead__lead">{lead}</p>}
-    <slot />
-  </div>
+  <h2 class="t-h2" id={id}>{title}</h2>
+  {lead && <p class="t-lead">{lead}</p>}
+  <slot />
 </div>
 
 <style>
   .shead {
-    margin-bottom: clamp(36px, 5vw, 64px);
+    max-width: 52rem;
+    margin-bottom: clamp(28px, 4vw, 48px);
   }
 
-  .shead__label {
-    display: flex;
-    gap: 16px;
-    padding-top: 0.6em;
-  }
-
-  .shead__lead {
-    margin-top: 20px;
-  }
-
-  .shead__main > :global(* + *) {
-    margin-top: 20px;
+  .shead > :global(* + *) {
+    margin-top: 18px;
   }
 </style>

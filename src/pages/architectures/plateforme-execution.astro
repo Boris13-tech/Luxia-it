@@ -120,22 +120,14 @@ const spec: { domain: string; items: { name: string; measure: string; why: strin
 ---
 
 <BaseLayout
-  title="Plateforme d’exécution"
+  title="Plateforme d’exécution et Kubernetes"
   description="LUXIA Identity s’exécute sur une plateforme managée. Quand Kubernetes se justifie, et l’architecture Kubernetes visée, non disponible à ce jour."
   crumbs={[{ label: 'Architectures', href: href('architectures') }, { label: 'Plateforme d’exécution' }]}
-  world="architecture"
 >
   <PageHead
     crumbs={[{ label: 'Architectures', href: href('architectures') }, { label: 'Plateforme d’exécution' }]}
-    kicker="Plateforme d’exécution"
     title="Kubernetes quand il se justifie, une plateforme managée quand elle suffit"
     lead="LUXIA Identity s’exécute aujourd’hui sur une plateforme managée. Cette page décrit cette exécution réelle, les critères qui justifieraient Kubernetes, et l’architecture visée pour les déploiements sur site et souverains."
-    photo={{
-      src: '/images/phase-vault-audit.jpg',
-      alt: 'Un ingénieur systèmes configure un poste durci devant des baies d’infrastructure sécurisées.',
-      caption: 'Isolation, continuité et critères de bascule entre infrastructure managée et grappes dédiées.',
-      focal: 'top',
-    }}
   >
     <p class="notice">
       <LevelTag level="target" />
@@ -147,8 +139,6 @@ const spec: { domain: string; items: { name: string; measure: string; why: strin
     <div class="wrap">
       <SectionHead
         id="today-title"
-        index="01"
-        kicker="Aujourd’hui"
         title="Une plateforme managée, par choix"
         lead="Pour une plateforme et ce volume, une plateforme managée apporte l’isolation, les correctifs, le chiffrement en transit et la montée en charge des fonctions, sans cluster à exploiter."
       />
@@ -167,8 +157,6 @@ const spec: { domain: string; items: { name: string; measure: string; why: strin
     <div class="wrap">
       <SectionHead
         id="flow-title"
-        index="02"
-        kicker="Parcours"
         title="Ce qui arrive à une requête, étape par étape"
         lead="Le chemin réel d’une requête dans LUXIA Identity aujourd’hui, de son arrivée à la reprise après incident. Chaque étape indique le composant qui agit et son niveau de preuve."
       />
@@ -180,8 +168,6 @@ const spec: { domain: string; items: { name: string; measure: string; why: strin
     <div class="wrap">
       <SectionHead
         id="choice-title"
-        index="03"
-        kicker="Décider"
         title="Kubernetes n’est pas un gage de sérieux"
         lead="Il ajoute une surface à sécuriser et à exploiter. Nous ne le retenons que si l’un des critères de droite s’applique."
       />
@@ -202,8 +188,6 @@ const spec: { domain: string; items: { name: string; measure: string; why: strin
     <div class="wrap">
       <SectionHead
         id="target-title"
-        index="04"
-        kicker="Architecture cible"
         title="Architecture de référence Kubernetes"
         lead="Visée pour les déploiements sur site et souverains. Chaque mesure ci-dessous est une cible : aucune n’est en service."
       />
@@ -236,8 +220,6 @@ const spec: { domain: string; items: { name: string; measure: string; why: strin
     <div class="wrap">
       <SectionHead
         id="slo-title"
-        index="05"
-        kicker="Objectifs"
         title="Aucun objectif de service n’est publié à ce jour"
         lead="Disponibilité, RTO et RPO se fixent avec chaque client, puis se vérifient par des exercices consignés. Les seules mesures publiées ici sont celles d’exercices datés, sur la plateforme actuelle."
       >
@@ -260,9 +242,8 @@ const spec: { domain: string; items: { name: string; measure: string; why: strin
     flex-direction: column;
     gap: 8px;
     padding: 16px 18px;
-    background-color: var(--surface);
-    border-left: 3px solid var(--terra);
-    border-radius: 0 var(--radius) var(--radius) 0;
+    background-color: var(--surface-2);
+    border-radius: var(--radius);
     color: var(--ink);
   }
 
