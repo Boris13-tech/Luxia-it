@@ -1,0 +1,352 @@
+---
+/**
+ * Carte des accès : chaque demande part d'une identité et passe par le
+ * registre ; un refus s'y arrête. Le filtre fonctionne sans JavaScript
+ * (boutons radio et :has()). Données fictives, annoncées comme telles.
+ */
+type Group = 'personnes' | 'machines' | 'agents';
+
+const identities: readonly { name: string; group: Group }[] = [
+  { name: 'Responsable paie', group: 'personnes' },
+  { name: 'Technicien réseau', group: 'personnes' },
+  { name: 'Prestataire', group: 'personnes' },
+  { name: 'Sauvegarde', group: 'machines' },
+  { name: 'Chaîne de livraison', group: 'machines' },
+  { name: 'Connecteur comptable', group: 'machines' },
+  { name: 'Agent de support', group: 'agents' },
+  { name: 'Agent comptable', group: 'agents' },
+  { name: 'Agent de veille', group: 'agents' },
+];
+const resources = ['Paie', 'Virements', 'Annuaire', 'Code source', 'Archives', 'Comptabilité', 'Base clients'];
+const requests: readonly { from: number; to: number; refused?: string }[] = [
+  { from: 0, to: 0 },
+  { from: 0, to: 1, refused: 'prépare la paie, ne peut donc pas valider les virements' },
+  { from: 1, to: 2 },
+  { from: 2, to: 3 },
+  { from: 3, to: 4 },
+  { from: 4, to: 3 },
+  { from: 5, to: 5 },
+  { from: 6, to: 6 },
+  { from: 7, to: 5 },
+  { from: 7, to: 1, refused: 'rapproche les comptes, ne peut donc pas valider les virements' },
+  { from: 8, to: 6, refused: 'aucun droit sur cette ressource' },
+];
+const filters = [
+  { id: 'tout', label: 'Tous les accès' },
+  { id: 'personnes', label: 'Personnes' },
+  { id: 'machines', label: 'Machines' },
+  { id: 'agents', label: 'Agents IA' },
+  { id: 'refus', label: 'Refus' },
+];
+
+const refusedCount = requests.filter((r) => r.refused).length;
+const mid = 50;
+const lines = requests.map((r) => {
+  const y1 = ((r.from + 0.5) / identities.length) * 100;
+  const y3 = ((r.to + 0.5) / resources.length) * 100;
+  // Point de passage au registre : entre le départ et l'arrivée
+  const y2 = y1 * 0.6 + y3 * 0.4;
+  const first = `M0 ${y1.toFixed(2)}C${mid * 0.5} ${y1.toFixed(2)} ${mid * 0.5} ${y2.toFixed(2)} ${mid} ${y2.toFixed(2)}`;
+  const second = `C${mid * 1.5} ${y2.toFixed(2)} ${mid * 1.5} ${y3.toFixed(2)} 100 ${y3.toFixed(2)}`;
+  return {
+    d: r.refused ? first : first + second,
+    y2,
+    refused: Boolean(r.refused),
+    tags: `${identities[r.from]!.group}${r.refused ? ' refus' : ''}`,
+  };
+});
+const tagsOf = (i: number) => [identities[i]!.group, requests.some((r) => r.from === i && r.refused) && 'refus'].filter(Boolean).join(' ');
+---
+
+<figure class="amap">
+  <fieldset class="amap__filter">
+    <legend class="visually-hidden">Accès affichés sur la carte</legend>
+    {
+      filters.map((f, i) => (
+        <label class="amap__choice">
+          <input type="radio" name="carte" value={f.id} checked={i === 0} />
+          <span>{f.label}</span>
+        </label>
+      ))
+    }
+  </fieldset>
+
+  <div class="amap__heads" aria-hidden="true">
+    <span>Identités</span>
+    <span>Registre</span>
+    <span>Ressources</span>
+  </div>
+
+  <div class="amap__plot" aria-hidden="true">
+    <ul class="amap__side">
+      {identities.map((n, i) => <li data-tags={tagsOf(i)}>{n.name}</li>)}
+    </ul>
+    <div class="amap__lines">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+        <line class="amap__register" x1={mid} x2={mid} y1="0" y2="100"></line>
+        {
+          lines.map((l) => (
+            <path class:list={['amap__line', l.refused && 'is-refused']} d={l.d} data-tags={l.tags} />
+          ))
+        }
+        {
+          lines.map((l) => (
+            <path class:list={['amap__dot', l.refused && 'is-refused']} d={`M${mid} ${l.y2.toFixed(2)}h0`} data-tags={l.tags} />
+          ))
+        }
+      </svg>
+    </div>
+    <ul class="amap__side amap__side--end">
+      {resources.map((r) => <li>{r}</li>)}
+    </ul>
+  </div>
+
+  <ul class="amap__why" aria-hidden="true">
+    {
+      requests
+        .filter((r) => r.refused)
+        .map((r) => (
+          <li>
+            <strong>
+              {identities[r.from]!.name} vers {resources[r.to]}
+            </strong>
+            <span>{r.refused}</span>
+          </li>
+        ))
+    }
+  </ul>
+
+  <figcaption class="amap__caption">
+    <p>
+      Une demande autorisée traverse le registre. Un refus s’y arrête : ici, {refusedCount} sur {requests.length}. Illustration,
+      données fictives.
+    </p>
+    <ul class="visually-hidden">
+      {
+        requests.map((r) => (
+          <li>
+            {identities[r.from]!.name}, vers {resources[r.to]} : {r.refused ? `refusé, ${r.refused}` : 'autorisé'}.
+          </li>
+        ))
+      }
+    </ul>
+  </figcaption>
+</figure>
+
+<style>
+  .amap {
+    --refus: #ff9a7d;
+    --pass: #8db3e8;
+  }
+
+  .amap__filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 clamp(24px, 3vw, 40px);
+    padding: 0;
+    border: 0;
+  }
+
+  .amap__choice {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .amap__choice input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .amap__choice span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--on-dark-line);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-small);
+    color: var(--on-dark-2);
+    transition:
+      color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
+      background-color var(--dur) var(--ease);
+  }
+
+  .amap__choice:hover span {
+    border-color: var(--line-strong);
+    color: var(--on-dark);
+  }
+
+  .amap__choice input:checked + span {
+    border-color: var(--on-dark);
+    background-color: var(--on-dark);
+    color: var(--dark);
+  }
+
+  .amap__choice input:focus-visible + span {
+    outline: 2px solid var(--blue-light);
+    outline-offset: 3px;
+  }
+
+  .amap__heads,
+  .amap__plot {
+    display: grid;
+    grid-template-columns: minmax(0, 6rem) minmax(0, 1fr) minmax(0, 5.25rem);
+    gap: 0 clamp(8px, 1.4vw, 20px);
+  }
+
+  .amap__heads {
+    padding-bottom: 12px;
+    font-size: var(--fs-meta);
+    color: var(--on-dark-2);
+  }
+
+  .amap__heads span:nth-child(2) {
+    text-align: center;
+  }
+
+  .amap__heads span:nth-child(3) {
+    text-align: right;
+  }
+
+  .amap__plot {
+    height: clamp(400px, 38vw, 540px);
+    border-block: 1px solid var(--on-dark-line);
+  }
+
+  .amap__side {
+    display: grid;
+    grid-auto-rows: minmax(0, 1fr);
+    font-size: clamp(0.8125rem, 0.72rem + 0.4vw, 1.0625rem);
+    line-height: 1.2;
+    color: var(--on-dark);
+  }
+
+  .amap__side li {
+    display: flex;
+    align-items: center;
+  }
+
+  .amap__side--end li {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .amap__lines {
+    position: relative;
+    min-height: 0;
+  }
+
+  .amap__lines svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .amap__register {
+    stroke: var(--on-dark);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .amap__line {
+    fill: none;
+    stroke: var(--pass);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .amap__line.is-refused {
+    stroke: var(--refus);
+    stroke-width: 2.5;
+  }
+
+  /* Point de passage : trait de longueur nulle, à bouts ronds, non déformé */
+  .amap__dot {
+    fill: none;
+    stroke: var(--on-dark);
+    stroke-width: 8;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .amap__dot.is-refused {
+    stroke: var(--refus);
+    stroke-width: 14;
+  }
+
+  /* Motifs de refus, affichés avec le filtre « Refus » */
+  .amap__why {
+    display: none;
+  }
+
+  .amap:has([value='refus']:checked) .amap__why {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 16px var(--gap);
+    padding-block: 20px;
+    border-bottom: 1px solid var(--on-dark-line);
+    font-size: var(--fs-small);
+  }
+
+  .amap__why strong {
+    display: block;
+    color: var(--refus);
+  }
+
+  .amap__line,
+  .amap__dot,
+  .amap__side li {
+    transition: opacity 320ms var(--ease);
+  }
+
+  /* Filtre : ce qui n'est pas choisi s'efface */
+  .amap:has([value='personnes']:checked) [data-tags]:not([data-tags~='personnes']),
+  .amap:has([value='machines']:checked) [data-tags]:not([data-tags~='machines']),
+  .amap:has([value='agents']:checked) [data-tags]:not([data-tags~='agents']),
+  .amap:has([value='refus']:checked) [data-tags]:not([data-tags~='refus']) {
+    opacity: 0.14;
+  }
+
+  .amap__caption {
+    margin-top: 16px;
+    font-size: var(--fs-small);
+    color: var(--on-dark-2);
+  }
+
+  @media (min-width: 720px) {
+    .amap__heads,
+    .amap__plot {
+      grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr) minmax(0, 7.5rem);
+    }
+  }
+
+  /* Un seul tracé à l'ouverture, puis plus rien ne bouge */
+  @media (prefers-reduced-motion: no-preference) {
+    .amap__line {
+      animation: amap-reveal 1.6s var(--ease-precise) both;
+    }
+
+    .amap__line.is-refused {
+      animation-duration: 0.9s;
+      animation-delay: 0.7s;
+    }
+
+    @keyframes amap-reveal {
+      from {
+        clip-path: inset(-10% 100% -10% 0);
+      }
+      to {
+        clip-path: inset(-10% -10% -10% 0);
+      }
+    }
+  }
+</style>
