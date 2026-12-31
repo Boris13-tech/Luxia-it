@@ -25,7 +25,7 @@ npm run build          # vérification TypeScript puis génération dans dist/
 npm run preview:secure # sert dist/ avec les en-têtes de sécurité de production : http://localhost:4400
 ```
 
-Node.js 22.12 ou plus récent est requis.
+Node.js 22.23.4 ou plus récent est requis.
 
 ## Structure
 
