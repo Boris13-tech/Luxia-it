@@ -20,7 +20,7 @@ const items = t.navItems.map((item) => ({ ...item, href: href(item.id, locale) }
 <header class="hdr">
   <div class="wrap hdr__bar">
     <a class="hdr__brand" href={href('home', locale)}>
-      <Logo />
+      <Logo tone="reverse" />
       <span class="visually-hidden">{t.homeSuffix}</span>
     </a>
 

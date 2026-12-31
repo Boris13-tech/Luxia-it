@@ -1,201 +1,109 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductScreen from '../components/ProductScreen.astro';
+import AccessMap from '../components/AccessMap.astro';
+import ProductTour from '../components/ProductTour.astro';
 import SectionHead from '../components/SectionHead.astro';
-import ClaimList from '../components/ClaimList.astro';
-import StageTag from '../components/StageTag.astro';
+import Thesis from '../components/Thesis.astro';
+import BigIndex from '../components/BigIndex.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import Icon from '../components/Icon.astro';
-import { pricing, tracks } from '../data/bootcamp';
 import { facts, formatDate } from '../data/facts';
 import { guideHref, guides, readingMinutes } from '../data/guides';
-import { getPlatform } from '../data/platforms';
+import { getPlatform, productIndex } from '../data/platforms';
+import { keyFacts } from '../data/product';
 import { href } from '../i18n/routes';
 
 const contact = href('contact');
 const identity = getPlatform('luxia-identity');
 
-// Extrait du registre : un exemple par niveau, avec la date de sa preuve.
-const extract = [
-  { title: 'Base de production reconstruite depuis une sauvegarde, en 81 secondes', level: 'production', date: '2026-10-13' },
-  { title: 'Connexion réelle avec Microsoft Entra ID', level: 'production', date: '2026-10-14' },
-  { title: 'Bascule vers un hébergement à Francfort, répétée', level: 'ci', date: '2026-10-18' },
-  { title: 'Connexions OIDC génériques', level: 'designed', date: facts.evidenceAsOf },
-  { title: 'Déploiement sur site ou souverain', level: 'target', date: facts.evidenceAsOf },
-] as const;
-
-const ways = [
-  {
-    title: 'Une mission de conseil',
-    when: 'Vos identités sont dispersées, un audit approche, ou une migration doit se faire sans interruption.',
-    result: 'Un inventaire des accès, des décisions d’architecture écrites et un plan par lots, chacun avec son retour arrière.',
-    href: href('services'),
-    link: 'Voir les missions',
-  },
-  {
-    title: 'Un Bootcamp de 5 jours',
-    when: 'Un sujet précis est bloqué : secrets stockés, agent IA à mettre en production, dépendance à un cloud.',
-    result: 'Un cas réel traité en une semaine, un livrable par jour et un prix connu d’avance.',
-    href: href('bootcamp'),
-    link: 'Voir le Bootcamp',
-  },
-  {
-    title: 'LUXIA Identity en avant-première',
-    when: 'Vous voulez un registre des accès à vous, au-dessus de vos fournisseurs d’identité.',
-    result: 'Une démonstration sur vos cas, y compris ce que la plateforme ne fait pas encore. Bêta privée en préparation.',
-    href: href('identity'),
-    link: 'Voir la plateforme',
-  },
-];
-
-const functions = [
-  { title: 'Arrivées et départs', text: 'Une identité suspendue ou partie ne peut plus se connecter.' },
-  { title: 'Revues d’accès', text: 'Chaque accès est conservé ou retiré, avec une justification.' },
-  { title: 'Séparation des tâches', text: 'Une nouvelle attribution qui créerait un conflit est refusée.' },
-  { title: 'Journal en ajout seul', text: 'L’application ne peut ni modifier ni supprimer une entrée.' },
+const offers = [
+  { name: 'Conseil', text: 'Inventorier les accès, décider l’architecture, migrer par lots.', state: 'Missions sur mesure', href: href('services') },
+  { name: 'Bootcamp', text: 'Un cas réel de votre organisation, tranché en cinq jours.', state: 'De 8 500 à 24 000 € HT', href: href('bootcamp') },
+  ...productIndex(),
 ];
 ---
 
 <BaseLayout
   title="Architecture des identités et des accès"
-  description="Luxia-IT conçoit et remet en ordre les identités et les accès des entreprises, de Microsoft Entra ID aux agents IA. Conseil, Bootcamp 5 jours et LUXIA Identity."
+  description="Luxia-IT établit qui a accès à quoi, remet les droits en ordre et en garde la preuve : personnes, machines et agents IA. Conseil, Bootcamp 5 jours et LUXIA Identity."
 >
-  <section class="hero night" aria-labelledby="hero-title">
-    <div class="wrap hero__grid">
-      <div class="hero__text">
-        <h1 class="t-display" id="hero-title">Qui a accès à{"\u00a0"}quoi, et comment le prouver</h1>
+  <section class="hero night night--plain" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 class="t-display hero__title" id="hero-title">Vos identités vous appartiennent</h1>
+      <div class="hero__row">
         <p class="t-lead">
-          Nous concevons et remettons en ordre les identités et les accès des entreprises, de Microsoft Entra ID aux
-          agents IA.
+          Personnes, machines, agents IA : Luxia-IT établit qui a accès à quoi, remet les droits en ordre et en garde la
+          preuve.
         </p>
         <div class="actions">
           <a class="btn btn--primary" href={contact}>Parler à un architecte <Icon name="arrow-right" size={18} /></a>
-          <a class="btn btn--secondary" href={href('bootcamp')}>Voir le Bootcamp 5 jours</a>
+          <a class="btn btn--secondary" href={href('identity')}>Voir la plateforme</a>
         </div>
       </div>
-      <div class="hero__register sheet">
-        <h2 class="hero__register-title">Extrait de notre registre de preuves</h2>
-        <ClaimList claims={extract} compact />
-        <a class="more" href={href('trust')}>Lire tout le registre <Icon name="arrow-right" size={16} /></a>
-      </div>
+      <AccessMap />
     </div>
   </section>
 
-  <section class="section" aria-labelledby="ways-title">
+  <Thesis
+    id="these-title"
+    set="Un fournisseur d’identité prouve qui est une personne."
+    claim="Il ne devrait posséder ni son compte, ni ses droits, ni son historique."
+  >
+    <p class="t-lead">
+      C’est l’objet de nos missions et le principe de notre plateforme : les comptes, les droits et l’historique restent
+      dans un registre à part. Changer de fournisseur ne les remet pas en cause.
+    </p>
+    <a class="more" href={href('company')}>Notre position <Icon name="arrow-right" size={18} /></a>
+  </Thesis>
+
+  <section class="offers" aria-labelledby="offers-title">
     <div class="wrap">
-      <SectionHead id="ways-title" title="Trois façons de travailler ensemble" />
-      <ul class="ways">
+      <h2 class="visually-hidden" id="offers-title">Ce que nous faisons</h2>
+      <BigIndex items={offers} />
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="tour-title">
+    <div class="wrap">
+      <SectionHead
+        id="tour-title"
+        title="Le registre, en fonctionnement"
+        lead={`LUXIA Identity garde les personnes, les droits, les revues et le journal. ${identity.stageNote}`}
+      />
+      <ProductTour />
+    </div>
+  </section>
+
+  <section class="section proof night night--plain" aria-labelledby="proof-title">
+    <div class="wrap">
+      <SectionHead
+        id="proof-title"
+        title="Prouvé en production, ou annoncé comme manquant"
+        lead="Chaque capacité porte son niveau de preuve. Les limites sont publiées au même endroit."
+      />
+      <ul class="figures">
         {
-          ways.map((w) => (
-            <li class="ways__row">
-              <h3 class="t-h3">{w.title}</h3>
-              <div>
-                <p class="kicker">Quand</p>
-                <p>{w.when}</p>
-              </div>
-              <div>
-                <p class="kicker">Ce que vous recevez</p>
-                <p>{w.result}</p>
-              </div>
-              <a class="more ways__link" href={w.href}>
-                {w.link} <Icon name="arrow-right" size={16} />
-              </a>
+          keyFacts.map((f) => (
+            <li>
+              <strong class="figures__value">{f.value}</strong>
+              <span class="figures__label">{f.label}</span>
             </li>
           ))
         }
       </ul>
-    </div>
-  </section>
-
-  <section class="section section--alt" aria-labelledby="bootcamp-title">
-    <div class="wrap boot">
-      <div class="boot__main">
-        <SectionHead
-          id="bootcamp-title"
-          title="Un cas réel, cinq jours, des livrables écrits"
-          lead="Vous choisissez un parcours. Chaque journée se termine par un document ou un test que vous gardez."
-        />
-        <ul class="ruled">
-          {
-            tracks.map((t) => (
-              <li>
-                <h3 class="ruled__title">
-                  <a class="title-link" href={`${href('bootcamp')}#${t.id}`}>
-                    {t.title}
-                  </a>
-                </h3>
-                <p>{t.goal}</p>
-              </li>
-            ))
-          }
+      <div class="missing">
+        <div>
+          <h3 class="t-h3">Ce qui manque aujourd’hui</h3>
+          <p class="t-small">
+            État relevé le <time datetime={facts.evidenceAsOf}>{formatDate(facts.evidenceAsOf)}</time>
+          </p>
+          <a class="more" href={href('trust')}>Toutes les preuves et limites <Icon name="arrow-right" size={18} /></a>
+        </div>
+        <ul class="missing__list">
+          {identity.limits.map((l) => <li>{l}</li>)}
+          <li>Aucune référence client n’est publiée à ce jour.</li>
         </ul>
       </div>
-      <div class="boot__price">
-        <h3 class="t-h4">Prix du Bootcamp</h3>
-        <dl>
-          {
-            pricing.map((p) => (
-              <div>
-                <dt>{p.tier}</dt>
-                <dd>{p.price}</dd>
-              </div>
-            ))
-          }
-        </dl>
-        <p class="t-small">Le pilote fondateur est réservé aux deux premiers dossiers, en échange d’une étude de cas.</p>
-        <a class="btn btn--primary" href={`${contact}?sujet=bootcamp`}>Demander un cadrage</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="identity-title">
-    <div class="wrap">
-      <div class="prod">
-        <div class="prod__text">
-          <h2 class="t-h2" id="identity-title">LUXIA Identity, le registre que nous construisons</h2>
-          <p class="t-lead">
-            Vos fournisseurs d’identité prouvent qui est une personne. Le registre garde ses droits, ses revues et
-            l’historique, même si vous changez de fournisseur.
-          </p>
-          <div class="prod__state">
-            <StageTag stage={identity.stage} />
-            <p>{identity.stageNote}</p>
-          </div>
-          <a class="more" href={href('identity')}>Voir la plateforme <Icon name="arrow-right" size={16} /></a>
-        </div>
-        <ProductScreen screen="overview" caption="La vue d’ensemble de la console LUXIA Identity." />
-      </div>
-      <ul class="ruled ruled--4 prod__functions">
-        {
-          functions.map((f) => (
-            <li>
-              <h3 class="ruled__title">{f.title}</h3>
-              <p class="ruled__text">{f.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section--alt" aria-labelledby="limits-title">
-    <div class="wrap limits">
-      <SectionHead
-        id="limits-title"
-        title="Nous publions aussi ce qui manque"
-        lead="Une capacité n’est annoncée qu’avec son niveau de preuve. Voici ce que vous devez savoir avant de nous écrire."
-      >
-        <p>
-          <a class="more" href={href('trust')}>Preuves et limites, en détail <Icon name="arrow-right" size={16} /></a>
-        </p>
-        <p class="t-small">
-          État relevé le <time datetime={facts.evidenceAsOf}>{formatDate(facts.evidenceAsOf)}</time>
-        </p>
-      </SectionHead>
-      <ul class="plain">
-        {identity.limits.map((l) => <li>{l}</li>)}
-        <li>Aucune référence client n’est publiée à ce jour.</li>
-      </ul>
     </div>
   </section>
 
@@ -206,10 +114,8 @@ const functions = [
         {
           guides.map((g) => (
             <li>
-              <h3 class="ruled__title">
-                <a class="title-link" href={guideHref(g.slug)}>
-                  {g.title}
-                </a>
+              <h3 class="t-h3 guide">
+                <a href={guideHref(g.slug)}>{g.title}</a>
               </h3>
               <p class="t-small">Guide, {readingMinutes(g)} min de lecture</p>
             </li>
@@ -220,148 +126,114 @@ const functions = [
   </section>
 
   <CtaBlock
-    title="Décrivez votre situation en quelques lignes"
-    text="Vos fournisseurs d’identité, vos applications, votre échéance. Nous vous dirons si nous sommes les bonnes personnes."
+    title="Qui a accès à quoi, chez vous ?"
+    text="Décrivez vos fournisseurs d’identité, vos applications et votre échéance. Nous vous dirons si nous sommes les bonnes personnes."
     href={contact}
     label="Parler à un architecte"
+    secondary={{ href: href('bootcamp'), label: 'Voir le Bootcamp 5 jours' }}
   />
 </BaseLayout>
 
 <style>
   .hero {
-    padding-block: clamp(48px, 7vw, 104px);
+    padding-block: clamp(48px, 6vw, 96px) clamp(40px, 5vw, 72px);
   }
 
-  .hero__grid {
+  .hero__title {
+    max-width: 12em;
+  }
+
+  .hero__row {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 48px clamp(32px, 6vw, 80px);
-    align-items: center;
+    gap: 28px var(--gap);
+    align-items: end;
+    margin-block: clamp(28px, 3.5vw, 52px) clamp(48px, 5vw, 80px);
   }
 
-  .hero__text {
+  .offers {
+    padding-bottom: var(--section-y);
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px var(--gap);
+  }
+
+  .figures li {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-strong);
   }
 
-  .hero__register-title {
-    margin-bottom: 14px;
-    font-size: 1rem;
-    letter-spacing: 0;
-  }
-
-  .hero__register .more {
-    margin-top: 16px;
-  }
-
-  .ways {
-    border-top: 2px solid var(--ink);
-  }
-
-  .ways__row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px var(--gap);
-    padding-block: 28px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .ways__link {
-    justify-self: start;
-  }
-
-  .boot {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px clamp(32px, 6vw, 80px);
-    align-items: start;
-  }
-
-  .boot__price {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: clamp(20px, 3vw, 32px);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background-color: var(--surface);
-  }
-
-  .boot__price dl > div {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 2px 16px;
-    padding-block: 12px;
-    border-top: 1px solid var(--line);
-  }
-
-  .boot__price dd {
-    font-family: var(--display);
-    font-size: var(--fs-h3);
-    font-weight: 600;
+  .figures__value {
+    font-size: clamp(3rem, 1.8rem + 3.6vw, 5.5rem);
+    font-weight: 420;
+    line-height: 1;
+    letter-spacing: -0.045em;
     white-space: nowrap;
-    color: var(--ink);
   }
 
-  .prod {
+  .figures__label {
+    max-width: 22rem;
+    font-size: var(--fs-small);
+  }
+
+  .missing {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px var(--gap);
-    align-items: center;
+    gap: 32px var(--gap);
+    margin-top: clamp(64px, 8vw, 120px);
   }
 
-  .prod__text {
+  .missing > div {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
+    gap: 14px;
   }
 
-  .prod__state {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+  .missing__list li {
+    padding-block: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
   }
 
-  .prod__functions {
-    margin-top: clamp(32px, 4vw, 56px);
+  .guide {
+    margin-bottom: 14px;
   }
 
-  .limits {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0 clamp(32px, 6vw, 80px);
-    align-items: start;
+  .guide a:hover {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
   }
 
-  @media (min-width: 900px) {
-    .ways__row {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr);
-    }
-
-    .ways__link {
-      grid-column: 3;
+  @media (min-width: 640px) {
+    .figures {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 1024px) {
-    .hero__grid {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    }
-
-    .boot {
+    .hero__row {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
 
-    .prod {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    .hero__row .actions {
+      justify-content: flex-end;
     }
 
-    .limits {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    .figures {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .missing {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     }
   }
 </style>

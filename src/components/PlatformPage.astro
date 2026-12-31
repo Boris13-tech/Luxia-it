@@ -12,11 +12,14 @@ import DataTable from './DataTable.astro';
 import EvidenceScale from './EvidenceScale.astro';
 import LevelTag from './LevelTag.astro';
 import StageTag from './StageTag.astro';
+import Thesis from './Thesis.astro';
+import Gate from './Gate.astro';
+import BigIndex from './BigIndex.astro';
 import CtaBlock from './CtaBlock.astro';
 import Tabs from './Tabs.astro';
 import Icon from './Icon.astro';
 import { facts, formatDate } from '../data/facts';
-import { getPlatform, type Platform } from '../data/platforms';
+import { getPlatform, productIndex, type Platform } from '../data/platforms';
 import { href } from '../i18n/routes';
 
 interface Props {
@@ -49,7 +52,7 @@ const sections = [
   { id: 'confiance', show: p.security.length + p.operations.length + p.deployment.length > 0 },
   { id: 'limites', show: p.limits.length > 0 },
 ].filter((s) => s.show);
-const alt = (id: string) => sections.findIndex((s) => s.id === id) % 2 === 1;
+const alt = (id: string) => sections.findIndex((s) => s.id === id) % 2 === 0;
 const siteOrigin = Astro.site ?? new URL(facts.brand.origin);
 const platformUrl = new URL(Astro.url.pathname, siteOrigin).href;
 const softwareSchema = {
@@ -90,11 +93,23 @@ const softwareSchema = {
         <dd><time datetime={facts.evidenceAsOf}>{formatDate(facts.evidenceAsOf)}</time></dd>
       </div>
     </dl>
+    {p.gate && <Gate slot="aside" {...p.gate} />}
     <Fragment slot="actions">
       <a class="btn btn--primary" href={contact}>Nous en parler</a>
       <a class="more" href="#echelle">Lire les niveaux de preuve <Icon name="arrow-down" size={16} /></a>
     </Fragment>
   </PageHead>
+
+  <Thesis id="these-title" {...p.thesis}>
+    {
+      p.principle && (
+        <div class="principle">
+          <p class="t-lead">{p.principle.text}</p>
+          <LevelTag level={p.principle.level} />
+        </div>
+      )
+    }
+  </Thesis>
 
   <section class:list={['section', alt('probleme') && 'section--alt']} id="probleme" aria-labelledby="probleme-title">
     <div class="wrap">
@@ -109,15 +124,6 @@ const softwareSchema = {
           ))
         }
       </ul>
-      {
-        p.principle && (
-          <figure class="principle">
-            <LevelTag level={p.principle.level} />
-            <p class="principle__title">{p.principle.title}</p>
-            <p class="principle__text">{p.principle.text}</p>
-          </figure>
-        )
-      }
     </div>
   </section>
 
@@ -250,7 +256,7 @@ const softwareSchema = {
     )
   }
 
-  <section class="section section--alt" id="echelle" aria-labelledby="echelle-title">
+  <section class:list={['section', sections.length % 2 === 0 && 'section--alt']} id="echelle" aria-labelledby="echelle-title">
     <div class="wrap">
       <SectionHead id="echelle-title" title="Comment lire les niveaux de preuve" />
       <details class="disclosure">
@@ -259,6 +265,13 @@ const softwareSchema = {
           <EvidenceScale />
         </div>
       </details>
+    </div>
+  </section>
+
+  <section class:list={['section', sections.length % 2 === 1 && 'section--alt']} aria-labelledby="vision-title">
+    <div class="wrap">
+      <SectionHead id="vision-title" title="La même vision, ailleurs" />
+      <BigIndex items={productIndex(p.slug)} />
     </div>
   </section>
 
@@ -301,23 +314,7 @@ const softwareSchema = {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
-    border-radius: var(--radius);
-    margin-top: clamp(40px, 5vw, 64px);
-    padding: clamp(24px, 3vw, 40px);
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-  }
-
-  .principle__title {
-    font-size: var(--fs-h3);
-    font-weight: 500;
-    line-height: 1.25;
-    color: var(--ink);
-  }
-
-  .principle__text {
-    max-width: 50rem;
+    gap: 20px;
   }
 
   .group-lead {

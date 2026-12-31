@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import SectionHead from '../components/SectionHead.astro';
 import DataTable from '../components/DataTable.astro';
-import Method from '../components/Method.astro';
+import Thesis from '../components/Thesis.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import Icon from '../components/Icon.astro';
 import { href } from '../i18n/routes';
@@ -81,14 +81,6 @@ const responsibilities = [
   { service: 'Sécurité opérationnelle', luxia: 'Analyse, recommande, rédige les procédures.', client: 'Décide des remédiations, les applique ou les confie.' },
 ];
 
-const mission = [
-  { title: 'Cadrer', text: 'Se termine par un périmètre et des critères de réussite validés.' },
-  { title: 'Concevoir', text: 'Se termine par des décisions d’architecture écrites et arbitrées.' },
-  { title: 'Intégrer', text: 'Se termine par une recette prouvée sur des scénarios écrits.' },
-  { title: 'Migrer', text: 'Chaque lot se termine par un bilan, ou par un retour arrière déjà répété.' },
-  { title: 'Exploiter', text: 'Chaque période se termine par un compte rendu et une restauration démontrée.' },
-];
-
 const siteOrigin = Astro.site ?? new URL('https://luxia-it.com');
 const servicesUrl = new URL('/services/', siteOrigin).href;
 const servicesSchema = {
@@ -126,39 +118,34 @@ const servicesSchema = {
   >
     <Fragment slot="actions">
       <a class="btn btn--primary" href={`${href('contact')}?sujet=services`}>Décrire votre projet</a>
-      <a class="more" href="#responsabilites">Qui fait quoi <Icon name="arrow-down" size={16} /></a>
+      <a class="more" href="#missions">Voir les six missions <Icon name="arrow-down" size={16} /></a>
     </Fragment>
   </PageHead>
 
-  <section class="section" aria-labelledby="competences-title">
+  <Thesis
+    id="these-title"
+    set="Chaque arrivée, chaque projet, chaque agent IA ajoute des accès."
+    claim="Retrouver ceux que plus rien ne justifie, c’est notre métier."
+  >
+    <p class="t-lead">
+      L’identité est le point de départ. Le cloud, la livraison logicielle et les agents IA sont les endroits où elle se
+      joue.
+    </p>
+  </Thesis>
+
+  <section class="section section--alt" id="missions" aria-labelledby="services-title">
     <div class="wrap">
       <SectionHead
-        id="competences-title"
-        title="Ce que nous savons faire"
-        lead="L’identité est le point de départ. Le cloud, la livraison et les agents IA sont les endroits où elle se joue."
+        id="services-title"
+        title="Six missions, seules ou à la suite"
+        lead="Chacune se clôt sur un élément vérifiable, pas sur une date."
       />
-      <ul class="ruled ruled--4">
-        {
-          skills.map((s) => (
-            <li>
-              <h3 class="ruled__title">{s.title}</h3>
-              <p class="ruled__text">{s.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section--alt" aria-labelledby="services-title">
-    <div class="wrap">
-      <SectionHead id="services-title" title="Six missions, seules ou à la suite" />
       <ol class="svc">
         {
           services.map((s) => (
             <li class="svc__item" id={s.id}>
               <div class="svc__id">
-                <h3 class="t-h3">{s.title}</h3>
+                <h3 class="svc__name">{s.title}</h3>
                 <p class="svc__goal">{s.goal}</p>
               </div>
               <div class="svc__body">
@@ -179,36 +166,43 @@ const servicesSchema = {
           ))
         }
       </ol>
+      <details class="disclosure roles">
+        <summary>Qui fait quoi, mission par mission</summary>
+        <div class="disclosure__body">
+          <p class="roles__note">
+            La répartition est précisée par contrat. Aucun délai d’intervention n’est promis ici : il se fixe avec chaque
+            client, avant le démarrage.
+          </p>
+          <DataTable
+            caption="Répartition des responsabilités par mission"
+            columns={[
+              { key: 'service', label: 'Mission' },
+              { key: 'luxia', label: 'Luxia-IT' },
+              { key: 'client', label: 'Client' },
+            ]}
+            rows={responsibilities}
+          />
+        </div>
+      </details>
     </div>
   </section>
 
-  <section class="section" id="responsabilites" aria-labelledby="responsabilites-title">
+  <section class="section" aria-labelledby="competences-title">
     <div class="wrap">
       <SectionHead
-        id="responsabilites-title"
-        title="Ce qui revient à Luxia-IT, ce qui revient au client"
-        lead="La répartition est précisée par contrat pour chaque mission. Aucun délai d’intervention n’est promis ici : il se fixe avec chaque client, avant le démarrage."
+        id="competences-title"
+        title="Ce que nous savons faire"
       />
-      <DataTable
-        caption="Répartition des responsabilités par service"
-        columns={[
-          { key: 'service', label: 'Service' },
-          { key: 'luxia', label: 'Luxia-IT' },
-          { key: 'client', label: 'Client' },
-        ]}
-        rows={responsibilities}
-      />
-    </div>
-  </section>
-
-  <section class="section section--alt" aria-labelledby="mission-title">
-    <div class="wrap">
-      <SectionHead
-        id="mission-title"
-        title="Chaque étape se termine par une preuve"
-        lead="Une mission avance d’étape en étape ; chacune se clôt sur un élément vérifiable, pas sur une date."
-      />
-      <Method steps={mission} />
+      <ul class="ruled ruled--4">
+        {
+          skills.map((s) => (
+            <li>
+              <h3 class="ruled__title">{s.title}</h3>
+              <p class="ruled__text">{s.text}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -226,7 +220,7 @@ const servicesSchema = {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 20px var(--gap);
-    padding-block: 32px 36px;
+    padding-block: clamp(32px, 4vw, 56px);
     border-top: 1px solid var(--line);
   }
 
@@ -244,7 +238,22 @@ const servicesSchema = {
     display: flex;
     flex-direction: column;
     gap: 20px;
+  }
+
+  .svc__name {
+    font-size: var(--fs-h2);
+    font-weight: 440;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  .roles {
+    margin-top: 40px;
+  }
+
+  .roles__note {
     max-width: 46rem;
+    margin-bottom: 24px;
   }
 
   .svc__label {
@@ -272,7 +281,13 @@ const servicesSchema = {
 
   @media (min-width: 1024px) {
     .svc__item {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .svc__body {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--gap);
     }
   }
 </style>

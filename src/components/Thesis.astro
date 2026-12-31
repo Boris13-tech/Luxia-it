@@ -1,0 +1,52 @@
+---
+/** La position, en très grand : ce qui est admis en gris, ce que nous en concluons en noir. Suite dans le slot. */
+interface Props {
+  id: string;
+  set: string;
+  claim: string;
+}
+const { id, set, claim } = Astro.props;
+---
+
+<section class="section" aria-labelledby={id}>
+  <div class="wrap">
+    <h2 class="these" id={id}><span class="these__set">{set}</span> {claim}</h2>
+    <div class="these__row"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .these {
+    max-width: 21em;
+    font-size: clamp(2rem, 1.2rem + 3.4vw, 4.5rem);
+    font-weight: 440;
+    line-height: 1.08;
+    letter-spacing: -0.034em;
+  }
+
+  .these__set {
+    color: var(--ink-3);
+  }
+
+  .these__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px var(--gap);
+    margin-top: clamp(36px, 5vw, 72px);
+  }
+
+  .these__row :global(.more) {
+    justify-self: start;
+  }
+
+  @media (min-width: 1024px) {
+    .these__row {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+    }
+
+    .these__row :global(.more) {
+      justify-self: end;
+    }
+  }
+</style>

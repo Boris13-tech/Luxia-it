@@ -9,7 +9,7 @@
  * - ALMA : dépôt Boris13-tech/alma (README, docs/ARCHITECTURE.md).
  * Toute modification de statut doit s'appuyer sur une preuve équivalente.
  */
-import type { Level, Stage } from './evidence';
+import { stages, type Level, type Stage } from './evidence';
 
 export interface Claim {
   title: string;
@@ -40,6 +40,12 @@ export interface Platform {
   description: string;
   lead: string;
   problem: { intro: string; points: readonly { title: string; text: string }[] };
+  /** La vision appliquée à ce produit : ce qui est admis, puis ce que nous en concluons. */
+  thesis: { set: string; claim: string };
+  /** La même idée en une ligne, pour les index. */
+  promise: string;
+  /** Prototypes : ce que le contrôle laisse passer ou arrête. */
+  gate?: { label: string; cases: readonly { what: string; passes: boolean; outcome: string }[]; caption: string } | undefined;
   principle?: { title: string; text: string; level: Level } | undefined;
   capabilities: readonly Claim[];
   /** Ce qui n'est pas disponible aujourd'hui, avec son niveau réel. */
@@ -91,6 +97,11 @@ const identity: Platform = {
       },
     ],
   },
+  thesis: {
+    set: 'Vos fournisseurs d’identité peuvent changer.',
+    claim: 'Vos comptes, vos droits et votre historique restent.',
+  },
+  promise: 'Vos accès : le registre de qui a droit à quoi, au-dessus de vos fournisseurs.',
   principle: {
     title: 'Les fournisseurs se branchent sur LUXIA, jamais l’inverse',
     text: 'L’identité canonique, l’état des droits et l’historique restent dans le cœur de la plateforme. Chaque fournisseur d’identité est un adaptateur remplaçable : il prouve une identité, il ne la possède pas.',
@@ -326,6 +337,21 @@ const key: Platform = {
       },
     ],
   },
+  thesis: {
+    set: 'Une session ouverte ne prouve pas qu’une personne est là.',
+    claim: 'Son accord doit venir d’elle, et de personne d’autre.',
+  },
+  promise: 'Votre accord : prouver qu’une personne est présente et approuve une action précise.',
+  gate: {
+    label: 'LUXIA Identity vérifie chaque preuve',
+    cases: [
+      { what: 'La personne approuve cette opération', passes: true, outcome: 'Acceptée' },
+      { what: 'Une session volée, sans la personne', passes: false, outcome: 'Refusée' },
+      { what: 'Une preuve donnée pour une autre opération', passes: false, outcome: 'Refusée' },
+      { what: 'Une preuve fabriquée par le serveur LUXIA Key', passes: false, outcome: 'Refusée' },
+    ],
+    caption: 'Principe retenu, au stade de la conception : LUXIA Key n’est pas encore relié à LUXIA Identity.',
+  },
   principle: {
     title: 'Aucune racine de confiance dans LUXIA Key',
     text: 'LUXIA Identity vérifiera elle-même chaque preuve, contre une clé publique qu’elle a enrôlée par une cérémonie vérifiée, sur un défi qu’elle a émis pour l’opération. Un serveur LUXIA Key compromis pourrait refuser le service ; il ne pourrait pas forger une preuve.',
@@ -432,7 +458,7 @@ const alma: Platform = {
   },
   description:
     'ALMA, prototype des Labs Luxia-IT : un agent IA avec des outils déclarés, un accord humain avant l’irréversible et un journal des actions. Capacités et limites.',
-  lead: 'Un agent IA qui agit est une identité qui agit. ALMA est le terrain d’étude où nous éprouvons les règles qui doivent l’encadrer.',
+  lead: 'Un prototype pour répondre à une question : comment laisser un agent IA agir sans lui donner toute l’autorité de la personne qui l’a lancé ?',
   problem: {
     intro:
       'Les agents IA ne se contentent plus de répondre : ils envoient, suppriment, réservent. Chaque action engage quelqu’un. Sans règles explicites, un agent agit avec toute l’autorité de la personne qui l’a lancé.',
@@ -450,6 +476,20 @@ const alma: Platform = {
         text: 'Un agent qui hérite de tous les droits de son utilisateur peut faire plus que ce qui lui a été demandé.',
       },
     ],
+  },
+  thesis: {
+    set: 'Un agent IA qui agit est une identité qui agit.',
+    claim: 'Il lui faut ses propres droits, jamais ceux de la personne qui l’a lancé.',
+  },
+  promise: 'Vos agents IA : aucune action irréversible sans votre accord explicite.',
+  gate: {
+    label: 'ALMA attend votre accord avant l’irréversible',
+    cases: [
+      { what: 'Envoyer un e-mail, avec votre accord', passes: true, outcome: 'Exécuté' },
+      { what: 'Envoyer un e-mail, sans votre accord', passes: false, outcome: 'En attente' },
+      { what: 'Supprimer une donnée, sans votre accord', passes: false, outcome: 'En attente' },
+    ],
+    caption: 'Règle codée dans le prototype, quel que soit le niveau d’autonomie choisi. Les comptes réels restent à valider.',
   },
   principle: {
     title: 'Un agent agit avec des droits explicites, limités et datés',
@@ -560,6 +600,12 @@ export const milestones: readonly { date: string; title: string; text: string; l
 ];
 
 export const platforms: readonly Platform[] = [identity, key, alma];
+
+/** Les trois produits pour un index ; `except` retire celui de la page courante. */
+export const productIndex = (except?: Platform['slug']) =>
+  platforms
+    .filter((p) => p.slug !== except)
+    .map((p) => ({ name: p.name, text: p.promise, state: stages[p.stage].label, href: platformHref(p.slug) }));
 
 export const platformHref = (slug: Platform['slug']) => `/plateformes/${slug}/`;
 

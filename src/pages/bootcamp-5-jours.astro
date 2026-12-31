@@ -9,11 +9,11 @@ import { pricing, tracks } from '../data/bootcamp';
 import { href } from '../i18n/routes';
 
 const schedule = [
-  { title: 'Jour 1, cadrer', text: 'Périmètre du cas, contraintes applicables (ISO 27001, ISO 42001, NIS2, règlement européen sur l’IA) et écarts constatés.' },
-  { title: 'Jour 2, inventorier', text: 'Identités, permissions et secrets concernés, avec un plan pour éliminer les secrets stockés.' },
-  { title: 'Jour 3, concevoir', text: 'Modélisation des menaces, décisions d’architecture écrites et pilote isolé, sans secret statique.' },
-  { title: 'Jour 4, éprouver', text: 'Tests adverses en laboratoire, sur données synthétiques, et essai de la procédure d’incident.' },
-  { title: 'Jour 5, décider', text: 'Démonstration, preuves avant et après, trois scénarios de coût et feuille de route à 30, 60 et 90 jours.' },
+  { mark: 'Jour 1', title: 'Cadrer', text: 'Périmètre du cas, contraintes applicables (ISO 27001, ISO 42001, NIS2, règlement européen sur l’IA) et écarts constatés.' },
+  { mark: 'Jour 2', title: 'Inventorier', text: 'Identités, permissions et secrets concernés, avec un plan pour éliminer les secrets stockés.' },
+  { mark: 'Jour 3', title: 'Concevoir', text: 'Modélisation des menaces, décisions d’architecture écrites et pilote isolé, sans secret statique.' },
+  { mark: 'Jour 4', title: 'Éprouver', text: 'Tests adverses en laboratoire, sur données synthétiques, et essai de la procédure d’incident.' },
+  { mark: 'Jour 5', title: 'Décider', text: 'Démonstration, preuves avant et après, trois scénarios de coût et feuille de route à 30, 60 et 90 jours.' },
 ];
 
 const guardrails = [
@@ -70,7 +70,7 @@ const bootcampSchema = {
       <a class="btn btn--primary" href={`${href('contact')}?sujet=bootcamp`}>Demander un cadrage</a>
       <a class="more" href="#tarifs">Voir les prix <Icon name="arrow-down" size={16} /></a>
     </Fragment>
-    <dl class="facts sheet" slot="aside">
+    <dl class="facts" slot="aside">
       <div>
         <dt class="t-small">Durée</dt>
         <dd>5 jours, sur un cas réel</dd>
@@ -97,7 +97,7 @@ const bootcampSchema = {
           tracks.map((t) => (
             <li class="boot__item" id={t.id}>
               <div class="boot__id">
-                <h3 class="t-h3">{t.title}</h3>
+                <h3 class="boot__name">{t.title}</h3>
                 <p class="boot__goal">{t.goal}</p>
               </div>
               <div class="boot__body">
@@ -121,11 +121,11 @@ const bootcampSchema = {
     </div>
   </section>
 
-  <section class="section" aria-labelledby="deroule-title">
+  <section class="section night night--plain" aria-labelledby="deroule-title">
     <div class="wrap">
       <SectionHead
         id="deroule-title"
-        title="Le déroulé"
+        title="Cinq jours, cinq résultats"
         lead="Chaque journée se termine par un document écrit ou un test exécuté."
       />
       <Method steps={schedule} />
@@ -187,7 +187,7 @@ const bootcampSchema = {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 20px var(--gap);
-    padding-block: 32px 36px;
+    padding-block: clamp(32px, 4vw, 56px);
     border-top: 1px solid var(--line);
   }
 
@@ -195,6 +195,13 @@ const bootcampSchema = {
     display: flex;
     flex-direction: column;
     gap: 10px;
+  }
+
+  .boot__name {
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+    font-weight: 440;
+    line-height: 1.06;
+    letter-spacing: -0.032em;
   }
 
   .boot__goal {
@@ -205,7 +212,6 @@ const bootcampSchema = {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    max-width: 46rem;
   }
 
   .boot__label {
@@ -251,10 +257,10 @@ const bootcampSchema = {
 
   .price__amount {
     font-family: var(--display);
-    font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem);
-    font-weight: 600;
+    font-size: clamp(2.25rem, 1.4rem + 2.2vw, 3.5rem);
+    font-weight: 440;
     line-height: 1.1;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.04em;
     white-space: nowrap;
     color: var(--ink);
   }
@@ -270,18 +276,18 @@ const bootcampSchema = {
   }
 
   .facts > div {
-    padding-block: 14px;
+    padding-block: 22px;
   }
 
-  .facts > div + div {
-    border-top: 1px solid var(--line);
+  .facts > div {
+    border-top: 1px solid var(--line-strong);
   }
 
   .facts dd {
     margin-top: 2px;
     font-family: var(--display);
-    font-size: var(--fs-h3);
-    font-weight: 580;
+    font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+    font-weight: 440;
     line-height: 1.3;
     color: var(--ink);
   }
@@ -299,7 +305,13 @@ const bootcampSchema = {
 
   @media (min-width: 1024px) {
     .boot__item {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .boot__body {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--gap);
     }
   }
 </style>

@@ -1,0 +1,107 @@
+---
+/**
+ * Contrôle d'un prototype, dans le langage de la carte des accès (AccessMap) :
+ * ce qui est accordé traverse le trait, le reste s'y arrête. Se lit aussi
+ * sans image : chaque ligne porte son issue en toutes lettres.
+ */
+import type { Platform } from '../data/platforms';
+
+type Props = NonNullable<Platform['gate']>;
+const { label, cases, caption } = Astro.props;
+---
+
+<figure class="gate">
+  <p class="gate__label">{label}</p>
+  <ul>
+    {
+      cases.map((c) => (
+        <li class:list={['gate__case', !c.passes && 'is-stopped']}>
+          <span class="gate__what">{c.what}</span>
+          <span class="gate__line" aria-hidden="true" />
+          <strong class="gate__out">{c.outcome}</strong>
+        </li>
+      ))
+    }
+  </ul>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .gate {
+    --flow: #8db3e8;
+    --bar: 55%;
+  }
+
+  .gate__label {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-small);
+    color: var(--ink-3);
+  }
+
+  .gate__case {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px 20px;
+    padding-top: 22px;
+  }
+
+  .gate__case.is-stopped {
+    --flow: #ff9a7d;
+  }
+
+  .gate__what {
+    color: var(--ink);
+  }
+
+  .gate__out {
+    font-weight: 500;
+    color: var(--flow);
+  }
+
+  .gate__line {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 34px;
+  }
+
+  /* Le parcours : entier si accordé, coupé au trait sinon */
+  .gate__line::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--flow);
+  }
+
+  .is-stopped .gate__line::before {
+    width: var(--bar);
+  }
+
+  /* Le trait du contrôle et son point de passage */
+  .gate__line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: var(--bar);
+    width: 2px;
+    height: 100%;
+    background-color: var(--ink);
+  }
+
+  .is-stopped .gate__line::after {
+    background-color: var(--flow);
+    box-shadow: 0 0 0 1px var(--flow);
+  }
+
+  .gate figcaption {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-small);
+    color: var(--ink-3);
+  }
+</style>
