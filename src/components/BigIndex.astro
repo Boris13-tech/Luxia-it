@@ -1,0 +1,101 @@
+---
+/** Index en très grands noms : une ligne entière cliquable, un seul lien pour le clavier. */
+import Icon from './Icon.astro';
+
+export interface IndexItem {
+  name: string;
+  text: string;
+  state: string;
+  href: string;
+}
+interface Props {
+  items: readonly IndexItem[];
+}
+const { items } = Astro.props;
+---
+
+<ul>
+  {
+    items.map((o) => (
+      <li class="offer">
+        <h3 class="offer__name">
+          <a href={o.href}>{o.name}</a>
+        </h3>
+        <p class="offer__text">{o.text}</p>
+        <p class="offer__state">{o.state}</p>
+        <Icon name="arrow-right" size={28} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .offer {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 24px;
+    align-items: center;
+    padding-block: clamp(24px, 3vw, 44px);
+    border-top: 1px solid var(--line);
+  }
+
+  .offer:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .offer__name {
+    font-size: clamp(2.25rem, 1.4rem + 3.7vw, 5rem);
+    font-weight: 440;
+    line-height: 1;
+    letter-spacing: -0.042em;
+    transition: transform 320ms var(--ease);
+  }
+
+  /* Toute la ligne est cliquable, un seul lien pour le clavier */
+  .offer__name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .offer__text,
+  .offer__state {
+    grid-column: 1;
+  }
+
+  .offer__state {
+    font-size: var(--fs-small);
+    color: var(--ink-3);
+  }
+
+  .offer > :global(svg) {
+    grid-column: 2;
+    grid-row: 1;
+    color: var(--blue);
+    transition: transform 320ms var(--ease);
+  }
+
+  .offer:hover .offer__name {
+    color: var(--link);
+  }
+
+  .offer:hover > :global(svg) {
+    transform: translateX(8px);
+  }
+
+  @media (min-width: 1024px) {
+    .offer {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) minmax(0, 2fr) auto;
+    }
+
+    .offer__text,
+    .offer__state {
+      grid-column: auto;
+    }
+
+    .offer > :global(svg) {
+      grid-column: 4;
+    }
+  }
+</style>

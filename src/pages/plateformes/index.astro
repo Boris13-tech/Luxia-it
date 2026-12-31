@@ -5,14 +5,14 @@ import PageHead from '../../components/PageHead.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import ClaimList from '../../components/ClaimList.astro';
 import StageTag from '../../components/StageTag.astro';
+import Thesis from '../../components/Thesis.astro';
+import BigIndex from '../../components/BigIndex.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
-import Icon from '../../components/Icon.astro';
 import { facts, formatDate } from '../../data/facts';
-import { getPlatform, platformHref, type Claim } from '../../data/platforms';
+import { getPlatform, productIndex, type Claim } from '../../data/platforms';
 import { href } from '../../i18n/routes';
 
 const identity = getPlatform('luxia-identity');
-const prototypes = [getPlatform('luxia-key'), getPlatform('alma')];
 
 const functions: readonly Claim[] = [
   {
@@ -60,16 +60,34 @@ const functions: readonly Claim[] = [
 >
   <PageHead
     crumbs={[{ label: 'Plateformes' }]}
-    title="Une plateforme, deux prototypes"
-    lead="LUXIA Identity est la plateforme que nous construisons. LUXIA Key et ALMA sont des travaux des Labs. Cette page dit ce que chacun fait réellement."
+    title="Vos accès, votre accord, vos agents"
+    lead="Une plateforme en développement et deux prototypes, tirés de la même idée : ce qui agit en votre nom doit vous rendre des comptes."
   >
     <Fragment slot="actions">
       <a class="btn btn--primary" href={href('identity')}>Voir LUXIA Identity</a>
-      <a class="btn btn--secondary" href="#labs">Voir les prototypes</a>
+      <a class="btn btn--secondary" href="#etat">Voir l’état des fonctions</a>
     </Fragment>
   </PageHead>
 
-  <section class="section" id="etat" aria-labelledby="etat-title">
+  <Thesis
+    id="these-title"
+    set="Une identité qui agit peut être une personne, une machine ou un agent IA."
+    claim="Dans tous les cas, c’est à vous de décider ce qu’elle peut faire."
+  >
+    <p class="t-lead">
+      LUXIA Identity tient le registre. LUXIA Key et ALMA sont des prototypes des Labs : ils éprouvent l’accord d’une
+      personne et les limites d’un agent. Aucun n’est distribué ni proposé à la vente.
+    </p>
+  </Thesis>
+
+  <section class="produits" id="produits" aria-labelledby="produits-title">
+    <div class="wrap">
+      <h2 class="visually-hidden" id="produits-title">La plateforme et les prototypes</h2>
+      <BigIndex items={productIndex()} />
+    </div>
+  </section>
+
+  <section class="section section--alt" id="etat" aria-labelledby="etat-title">
     <div class="wrap">
       <SectionHead id="etat-title" title="LUXIA Identity, fonction par fonction" lead={identity.summary}>
         <StageTag stage={identity.stage} />
@@ -81,31 +99,6 @@ const functions: readonly Claim[] = [
         Identity, pas des produits séparés. Preuves lues le{' '}
         <time datetime={facts.evidenceAsOf}>{formatDate(facts.evidenceAsOf)}</time>.
       </p>
-    </div>
-  </section>
-
-  <section class="section section--alt" id="labs" aria-labelledby="labs-title">
-    <div class="wrap">
-      <SectionHead
-        id="labs-title"
-        title="Les prototypes des Labs"
-        lead="Ils servent à éprouver des idées. Aucun n’est distribué ni proposé à la vente."
-      />
-      <ul class="ruled ruled--2">
-        {
-          prototypes.map((p) => (
-            <li class="proto">
-              <h3 class="t-h3">{p.name}</h3>
-              <StageTag stage={p.stage} />
-              <p>{p.summary}</p>
-              <p class="t-small">{p.stageNote}</p>
-              <a class="more" href={platformHref(p.slug)}>
-                {p.name}, capacités et limites <Icon name="arrow-right" size={16} />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </section>
 
@@ -124,10 +117,7 @@ const functions: readonly Claim[] = [
     margin-top: 20px;
   }
 
-  .proto {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+  .produits {
+    padding-bottom: var(--section-y);
   }
 </style>

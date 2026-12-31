@@ -3,11 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AccessMap from '../components/AccessMap.astro';
 import ProductTour from '../components/ProductTour.astro';
 import SectionHead from '../components/SectionHead.astro';
+import Thesis from '../components/Thesis.astro';
+import BigIndex from '../components/BigIndex.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import Icon from '../components/Icon.astro';
 import { facts, formatDate } from '../data/facts';
 import { guideHref, guides, readingMinutes } from '../data/guides';
-import { getPlatform } from '../data/platforms';
+import { getPlatform, productIndex } from '../data/platforms';
 import { keyFacts } from '../data/product';
 import { href } from '../i18n/routes';
 
@@ -17,8 +19,7 @@ const identity = getPlatform('luxia-identity');
 const offers = [
   { name: 'Conseil', text: 'Inventorier les accès, décider l’architecture, migrer par lots.', state: 'Missions sur mesure', href: href('services') },
   { name: 'Bootcamp', text: 'Un cas réel de votre organisation, tranché en cinq jours.', state: 'De 8 500 à 24 000 € HT', href: href('bootcamp') },
-  { name: 'LUXIA Identity', text: 'Notre plateforme : le registre des identités et des accès, au-dessus de vos fournisseurs.', state: 'En développement', href: href('identity') },
-  { name: 'Labs', text: 'Prouver la présence d’une personne, encadrer un agent IA.', state: 'Prototypes', href: href('labs') },
+  ...productIndex(),
 ];
 ---
 
@@ -43,39 +44,22 @@ const offers = [
     </div>
   </section>
 
-  <section class="section" aria-labelledby="these-title">
-    <div class="wrap">
-      <h2 class="these" id="these-title">
-        <span class="these__set">Un fournisseur d’identité prouve qui est une personne.</span> Il ne devrait posséder ni son
-        compte, ni ses droits, ni son historique.
-      </h2>
-      <div class="these__row">
-        <p class="t-lead">
-          C’est l’objet de nos missions et le principe de notre plateforme : les comptes, les droits et
-          l’historique restent dans un registre à part. Changer de fournisseur ne les remet pas en cause.
-        </p>
-        <a class="more" href={href('company')}>Notre position <Icon name="arrow-right" size={18} /></a>
-      </div>
-    </div>
-  </section>
+  <Thesis
+    id="these-title"
+    set="Un fournisseur d’identité prouve qui est une personne."
+    claim="Il ne devrait posséder ni son compte, ni ses droits, ni son historique."
+  >
+    <p class="t-lead">
+      C’est l’objet de nos missions et le principe de notre plateforme : les comptes, les droits et l’historique restent
+      dans un registre à part. Changer de fournisseur ne les remet pas en cause.
+    </p>
+    <a class="more" href={href('company')}>Notre position <Icon name="arrow-right" size={18} /></a>
+  </Thesis>
 
   <section class="offers" aria-labelledby="offers-title">
     <div class="wrap">
       <h2 class="visually-hidden" id="offers-title">Ce que nous faisons</h2>
-      <ul>
-        {
-          offers.map((o) => (
-            <li class="offer">
-              <h3 class="offer__name">
-                <a href={o.href}>{o.name}</a>
-              </h3>
-              <p class="offer__text">{o.text}</p>
-              <p class="offer__state">{o.state}</p>
-              <Icon name="arrow-right" size={28} />
-            </li>
-          ))
-        }
-      </ul>
+      <BigIndex items={offers} />
     </div>
   </section>
 
@@ -167,85 +151,8 @@ const offers = [
     margin-block: clamp(28px, 3.5vw, 52px) clamp(48px, 5vw, 80px);
   }
 
-  .these {
-    max-width: 21em;
-    font-size: clamp(2rem, 1.2rem + 3.4vw, 4.5rem);
-    font-weight: 440;
-    line-height: 1.08;
-    letter-spacing: -0.034em;
-  }
-
-  .these__set {
-    color: var(--ink-3);
-  }
-
-  .these__row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px var(--gap);
-    margin-top: clamp(36px, 5vw, 72px);
-  }
-
-  .these__row .more {
-    justify-self: start;
-  }
-
   .offers {
     padding-bottom: var(--section-y);
-  }
-
-  .offer {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 10px 24px;
-    align-items: center;
-    padding-block: clamp(24px, 3vw, 44px);
-    border-top: 1px solid var(--line);
-  }
-
-  .offer:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .offer__name {
-    font-size: clamp(2.25rem, 1.4rem + 3.7vw, 5rem);
-    font-weight: 440;
-    line-height: 1;
-    letter-spacing: -0.042em;
-    transition: transform 320ms var(--ease);
-  }
-
-  /* Toute la ligne est cliquable, un seul lien pour le clavier */
-  .offer__name a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
-
-  .offer__text,
-  .offer__state {
-    grid-column: 1;
-  }
-
-  .offer__state {
-    font-size: var(--fs-small);
-    color: var(--ink-3);
-  }
-
-  .offer > :global(svg) {
-    grid-column: 2;
-    grid-row: 1;
-    color: var(--blue);
-    transition: transform 320ms var(--ease);
-  }
-
-  .offer:hover .offer__name {
-    color: var(--link);
-  }
-
-  .offer:hover > :global(svg) {
-    transform: translateX(8px);
   }
 
   .figures {
@@ -319,28 +226,6 @@ const offers = [
 
     .hero__row .actions {
       justify-content: flex-end;
-    }
-
-    .these__row {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      align-items: end;
-    }
-
-    .these__row .more {
-      justify-self: end;
-    }
-
-    .offer {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) minmax(0, 2fr) auto;
-    }
-
-    .offer__text,
-    .offer__state {
-      grid-column: auto;
-    }
-
-    .offer > :global(svg) {
-      grid-column: 4;
     }
 
     .figures {

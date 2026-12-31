@@ -10,6 +10,10 @@ Un cabinet d'architecture des identités et des accès, de Microsoft Entra ID au
 
 LUXIA Policy, Trust Graph, Trust Ledger et Sovereign Runtime sont des **fonctions ou architectures de LUXIA Identity**, pas des produits. LUXIA Key et ALMA sont des **prototypes des Labs**, ni distribués ni vendus.
 
+## Vision
+
+« Vos identités vous appartiennent. » Chaque produit en est une application, écrite dans `thesis` et `promise` (`src/data/platforms.ts`) : vos accès (LUXIA Identity), votre accord (LUXIA Key), vos agents (ALMA).
+
 ## Public et action principale
 
 - **Public** : RSSI, DSI, architectes, responsables conformité et audit.

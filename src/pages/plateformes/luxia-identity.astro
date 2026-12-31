@@ -12,9 +12,11 @@ import ArchDiagram from '../../components/ArchDiagram.astro';
 import ClaimList from '../../components/ClaimList.astro';
 import PageHead from '../../components/PageHead.astro';
 import SectionHead from '../../components/SectionHead.astro';
+import Thesis from '../../components/Thesis.astro';
+import BigIndex from '../../components/BigIndex.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import Icon from '../../components/Icon.astro';
-import { getPlatform } from '../../data/platforms';
+import { getPlatform, productIndex } from '../../data/platforms';
 import { href } from '../../i18n/routes';
 
 const p = getPlatform('luxia-identity');
@@ -81,6 +83,13 @@ const softwareSchema = {
     />
   </PageHead>
 
+  <Thesis id="these-title" {...p.thesis}>
+    <p class="t-lead">
+      Changer de fournisseur, en ajouter un ou le couper en urgence ne remet en cause ni les comptes, ni les droits, ni
+      l’historique : ils restent dans votre registre.
+    </p>
+  </Thesis>
+
   <KeyFacts />
 
   <section class="section" id="fonctions" aria-labelledby="fonctions-title">
@@ -92,12 +101,7 @@ const softwareSchema = {
 
   <section class="section section--alt" aria-labelledby="principe-title">
     <div class="wrap">
-      <SectionHead id="principe-title" title={p.principle?.title ?? ''} lead={p.principle?.text}>
-        <p>
-          Changer de fournisseur, en ajouter un ou le couper en urgence ne remet en cause ni les comptes, ni les droits, ni
-          l’historique : ils restent dans votre registre.
-        </p>
-      </SectionHead>
+      <SectionHead id="principe-title" title={p.principle?.title ?? ''} lead={p.principle?.text} />
       <ArchDiagram title={`Architecture de ${p.name}`} {...p.diagram} />
     </div>
   </section>
@@ -161,6 +165,13 @@ const softwareSchema = {
           ))
         }
       </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="vision-title">
+    <div class="wrap">
+      <SectionHead id="vision-title" title="La même vision, ailleurs" />
+      <BigIndex items={productIndex(p.slug)} />
     </div>
   </section>
 
